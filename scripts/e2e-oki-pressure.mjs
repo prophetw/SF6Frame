@@ -242,6 +242,7 @@ try {
     await overheadMetrics('27F', '28~34F', '不可直防', true);
     assert.match(await page.$eval('.mobile-result-card .di-guard-status', node => node.textContent), /不可直防/);
     await screenshot('mobile-di-boundary.png', '.mobile-result-card');
+    await clickCentered('.custom-moves-section > summary');
     const saved = await page.$$('.saved-moves-grid .knockdown-card');
     let selected = false;
     for (const card of saved) {
@@ -471,69 +472,82 @@ try {
     await screenshot('desktop-33f-bait-whiffs.png', '.oki-results-table');
   });
 
-  await check('Luke counter knockdown presets select the actual wakeup frame', async () => {
+  await check('Luke knockdown picker groups variants and applies the exact wakeup frame', async () => {
     await page.select('select.character-select', 'luke');
-    await page.waitForFunction(() => Array.from(document.querySelectorAll('.knockdown-grid .move-name'))
-      .some(node => node.textContent.trim() === '战壕破坏者'));
-    await fill('.preset-search-input', '236');
-    const cardSelector = '.knockdown-grid .knockdown-card';
-    const readCards = () => page.$$eval(cardSelector, cards => cards.map(card => ({
-      input: card.querySelector('.move-input').textContent.trim(),
-      text: card.innerText,
-    })));
+    const toggle = '.knockdown-toggle';
+    const search = '.preset-search-input';
     const wakeup = () => page.$eval('.oki-context-summary strong', node => node.textContent.trim());
-    const presets = await readCards();
-    for (const [input, bounds] of [['236LP', /32.*37/], ['236MP', /35.*41/], ['236HP', /38.*47/]]) {
-      const card = presets.find(preset => preset.input === input);
-      assert.ok(card, `${input} must appear in Luke's knockdown presets`);
-      assert.match(card.text, /CH\/PC/);
-      assert.match(card.text, bounds);
+    const framePicker = input => `.knockdown-option select[aria-label^="${input} "]`;
+    const fixedFrame = (input, frames) => `button.knockdown-option[aria-label^="${input} "][aria-label$=" +${frames}F"]`;
+    const availableFrames = input => page.$$eval(`${framePicker(input)} option:not(:disabled)`,
+      options => options.map(option => Number(option.value)));
+
+    async function browse(term) {
+      if (await page.$eval(toggle, node => node.getAttribute('aria-expanded')) === 'false') {
+        await clickCentered(toggle);
+      }
+      await fill(search, term);
     }
 
-    async function chooseCard(input, label) {
-      const cards = await page.$$(cardSelector);
-      const card = (await readCards()).findIndex(item => item.input === input && item.text.includes(label));
-      assert.ok(card >= 0, `Missing ${input} ${label}`);
-      await cards[card].click();
+    async function assertSelection(input, frames) {
+      assert.equal(await page.$eval(toggle, node => node.getAttribute('aria-expanded')), 'false');
+      assert.equal(await page.$eval('.knockdown-value code', node => node.textContent.trim()), input);
+      assert.equal(await page.$eval('.knockdown-value strong', node => node.textContent.trim()), `+${frames}F`);
+      assert.equal(await wakeup(), `${frames + 1}F`);
     }
 
-    await chooseCard('236MP', 'CH/PC');
-    assert.equal(await wakeup(), '36F');
-    assert.deepEqual(await page.$$eval('.preset-frame-select option', options => options.map(option => Number(option.value))),
-      [35, 36, 37, 38, 39, 40, 41]);
-    await page.select('.preset-frame-select', '39');
-    assert.equal(await wakeup(), '40F');
-    await page.select('.preset-frame-select', '41');
-    assert.equal(await wakeup(), '42F');
+    await page.waitForSelector(toggle, { visible: true });
+    assert.equal(await page.$(search), null);
+    await browse('236');
+    for (const [input, start, end] of [['236LP', 32, 37], ['236MP', 35, 41], ['236HP', 38, 47]]) {
+      assert.match(await page.$eval(framePicker(input), node => node.getAttribute('aria-label')), /CH\/PC/);
+      assert.deepEqual(await availableFrames(input), Array.from({ length: end - start + 1 }, (_, i) => start + i));
+    }
+    await page.select(framePicker('236MP'), '39');
+    await assertSelection('236MP', 39);
+    await browse('236MP');
+    assert.equal(await page.$eval(framePicker('236MP'), node => node.value), '39');
+    await page.select(framePicker('236MP'), '41');
+    await assertSelection('236MP', 41);
     assert.equal(await page.$eval('.oki-results-table .oki-wakeup-frame', node => node.textContent.trim()), '42F');
-    await screenshot('luke-counter-knockdown.png', '.oki-section:has(.knockdown-grid)');
 
-    await chooseCard('236PP', '+41F');
-    assert.equal(await wakeup(), '42F');
-    assert.equal(await page.$('.preset-frame-select'), null);
+    await browse('2hk');
+    assert.equal((await page.$$('.knockdown-row')).length, 1);
+    assert.equal((await page.$$('.knockdown-row .knockdown-option')).length, 2);
+    await clickCentered(fixedFrame('2HK', 47));
+    await assertSelection('2HK', 47);
+    await browse('2HK');
+    await clickCentered(fixedFrame('2HK', 40));
+    await assertSelection('2HK', 40);
 
-    await fill('.preset-search-input', '2HK');
-    await chooseCard('2HK', 'PC');
-    assert.equal(await wakeup(), '48F');
-    await chooseCard('2HK', '+40F');
-    assert.equal(await wakeup(), '41F');
+    await browse('+55F');
+    assert.deepEqual(await availableFrames('5HK'), [49, 55]);
+    await page.select(framePicker('5HK'), '55');
+    await assertSelection('5HK', 55);
 
-    await fill('.preset-search-input', '5HK');
-    await chooseCard('5HK', 'PC');
-    assert.deepEqual(await page.$$eval('.preset-frame-select option', options => options.map(option => Number(option.value))),
-      [49, 55]);
-    await page.select('.preset-frame-select', '55');
-    assert.equal(await wakeup(), '56F');
+    await browse('214lp');
+    const holdRow = '.knockdown-row:has([aria-label="pf.214[LP] 完美 +56F"])';
+    assert.match(await page.$eval(holdRow, row => row.innerText), /蓄力\s*\+54F[\s\S]*完美\s*\+56F/);
+    await screenshot('desktop-knockdown-picker.png', '.knockdown-picker');
+    await clickCentered(fixedFrame('pf.214[LP]', 56));
+    await assertSelection('pf.214[LP]', 56);
+    await browse('invalid input');
+    await page.waitForSelector('.knockdown-empty', { visible: true });
+    assert.equal(await wakeup(), '57F');
+    await page.focus(search);
+    await page.keyboard.press('Escape');
+    await assertSelection('pf.214[LP]', 56);
 
     await page.setViewport({ width: 390, height: 844, deviceScaleFactor: 1 });
-    await fill('.preset-search-input', '236HP');
-    await chooseCard('236HP', 'CH/PC');
-    await page.select('.preset-frame-select', '47');
-    assert.equal(await wakeup(), '48F');
+    await browse('236HP');
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    await screenshot('mobile-knockdown-picker.png', '.knockdown-picker');
+    await page.select(framePicker('236HP'), '47');
+    await assertSelection('236HP', 47);
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     await page.select('select.character-select', 'ryu');
     await page.waitForFunction(() => !document.querySelector('.results-section')
-      && !document.querySelector('.preset-frame-select'));
+      && document.querySelector('.knockdown-toggle')?.getAttribute('aria-expanded') === 'false');
   });
 
   await check('Ryu loop prioritizes the plus strike/throw and shows heavy Shoryuken follow-ups', async () => {
@@ -565,7 +579,7 @@ try {
     await page.setViewport({ width: 390, height: 844, deviceScaleFactor: 1 });
     const strikeThrow = '.oki-loop-recommendations [data-kind="strikeThrow"]';
     await page.click(`${strikeThrow} .loop-throw-next button`);
-    await page.waitForFunction(() => document.querySelector('.knockdown-card.active .move-input')?.textContent === 'LPLK'
+    await page.waitForFunction(() => document.querySelector('.knockdown-value code')?.textContent === 'LPLK'
       && document.querySelector('.oki-context-summary strong')?.textContent === '18F');
     assert.match(await page.$eval(strikeThrow, node => node.innerText), /LPLK \+17F\s+重复本轮/);
     assert.match(await page.$eval('[data-kind="overhead"]', node => node.innerText), /暂无可确认的击倒收尾/);
@@ -573,7 +587,7 @@ try {
     await screenshot('mobile-loop-throw.png', strikeThrow);
 
     await page.click(`${strikeThrow} .loop-next:not(.loop-throw-next) button`);
-    await page.waitForFunction(() => document.querySelector('.knockdown-card.active .move-input')?.textContent === '623HP'
+    await page.waitForFunction(() => document.querySelector('.knockdown-value code')?.textContent === '623HP'
       && document.querySelector('.oki-context-summary strong')?.textContent === '38F');
     assert.match(await page.$eval('[data-kind="checkMash"]', node => node.innerText), /623HP \+37F\s+复现击倒后重复本轮/);
     await page.click('.corner-filter input');
@@ -596,7 +610,7 @@ try {
   await check('Luke light Flash Knuckle remains a hit confirm finisher without being recommended at -12F', async () => {
     await page.setViewport({ width: 1440, height: 1000, deviceScaleFactor: 1 });
     await page.goto(`${report.url}?character=luke&move=214LP&advantage=36`);
-    await page.waitForFunction(() => document.querySelector('.knockdown-card.active .move-input')?.textContent === '214LP'
+    await page.waitForFunction(() => document.querySelector('.knockdown-value code')?.textContent === '214LP'
       && document.querySelector('.loop-header strong')?.textContent === '+36F');
     if (await page.$eval('.corner-filter input', node => node.checked)) await page.click('.corner-filter input');
     if (await page.$eval('.safe-bait-filter input', node => node.checked)) await page.click('.safe-bait-filter input');
@@ -738,7 +752,7 @@ try {
   await check('Ryu +35F recommends the plus-on-block Hashogeki before negative hit confirms', async () => {
     await page.setViewport({ width: 1440, height: 1000, deviceScaleFactor: 1 });
     await page.goto(`${report.url}?character=ryu&move=214LK&advantage=35`);
-    await page.waitForFunction(() => document.querySelector('.knockdown-card.active .move-input')?.textContent === '214LK'
+    await page.waitForFunction(() => document.querySelector('.knockdown-value code')?.textContent === '214LK'
       && document.querySelector('.loop-header p strong')?.textContent === '+35F');
     await page.click('.loop-position-switch [data-position="midscreen"]');
     await page.click('.loop-mode-switch [data-mode="meterless"]');
@@ -760,7 +774,7 @@ try {
   await check('corner shares the three modes and remembers its selection independently', async () => {
     await page.setViewport({ width: 390, height: 844, deviceScaleFactor: 1 });
     await page.goto(`${report.url}?character=luke&move=214LP&advantage=36`);
-    await page.waitForFunction(() => document.querySelector('.knockdown-card.active .move-input')?.textContent === '214LP'
+    await page.waitForFunction(() => document.querySelector('.knockdown-value code')?.textContent === '214LP'
       && document.querySelector('.loop-header p strong')?.textContent === '+36F');
     const corner = '.loop-position-switch [data-position="corner"]';
     const midscreen = '.loop-position-switch [data-position="midscreen"]';
@@ -816,7 +830,7 @@ try {
     await page.setViewport({ width: 1440, height: 1000, deviceScaleFactor: 1 });
     await page.goto(`${report.url}?character=luke&move=623LP&advantage=28`);
     await page.reload();
-    await page.waitForFunction(() => document.querySelector('.knockdown-card.active .move-input')?.textContent === '623LP'
+    await page.waitForFunction(() => document.querySelector('.knockdown-value code')?.textContent === '623LP'
       && document.querySelector('.loop-header p strong')?.textContent === '+28F');
     await clickCentered('.loop-position-switch [data-position="corner"]');
     await clickCentered('.loop-mode-switch [data-mode="unrestricted"]');
