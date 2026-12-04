@@ -44,6 +44,7 @@
     {
       "difficulty": "中等",
       "when": "把对手压在版边，贴近挡住起身斗气反击时，用蹲中拳确反接重迅雷脚。前重脚派生挑起后用轻升龙收尾。",
+      "cornerOnly": true,
       "input": "2MP → 236HK~6HK → 623LP",
       "source": {
         "label": "Year 4 攻略",
@@ -79,6 +80,7 @@
     {
       "difficulty": "高级",
       "when": "已经靠近版边，蹲中脚绿冲想多取伤害时，练急停接蹲中拳这条。",
+      "cornerOnly": true,
       "input": "2MK → DRC → 2HP → KK~LK → 2MP → 214LK → 623MP"
     }
   ],

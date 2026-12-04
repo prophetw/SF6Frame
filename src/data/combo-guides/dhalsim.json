@@ -40,6 +40,7 @@
     {
       "difficulty": "高级",
       "when": "已把对手逼在版边、需要花一格超必杀收回合时，用重脚追击 OD 烈焰的浮空。",
+      "cornerOnly": true,
       "input": "5HK → 1HP → 63214PP → 5HK → 236236HP"
     }
   ],

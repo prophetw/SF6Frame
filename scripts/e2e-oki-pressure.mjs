@@ -567,7 +567,7 @@ try {
     await page.goto(`${report.url}?character=jamie&move=623LK&advantage=42`);
     await page.waitForFunction(() => document.querySelector('.loop-header p')?.textContent.includes('优先收尾 623LK +42F'));
     const checkMash = '[data-kind="checkMash"]';
-    assert.match(await page.$eval(checkMash, node => node.innerText), /前冲x2 → 2LP[\s\S]*2LP → 5LK~LK → 623LK/);
+    assert.match(await page.$eval(checkMash, node => node.innerText), /前冲x2 → 2LP[\s\S]*命中续连\s+5LK~LK → 623LK/);
     await page.click(`${checkMash} summary`);
     assert.match(await page.$eval(`${checkMash} .loop-details`, node => node.innerText), /后受身尚未经训练场验证/);
     assert.match(await page.$eval('[data-kind="overhead"]', node => node.innerText), /6MK[\s\S]*暂无可确认的击倒收尾/);
@@ -588,11 +588,36 @@ try {
 
     const checkMash = '[data-kind="checkMash"]';
     assert.doesNotMatch(await page.$eval(`${checkMash} .loop-setup`, node => node.innerText), /→ 214LP$/);
-    assert.match(await page.$eval(checkMash, node => node.innerText), /命中续连\s+2LK → 2LP → 214LP/);
+    assert.match(await page.$eval(checkMash, node => node.innerText), /命中续连\s+2LP → 214LP/);
     const onBlock = await page.$eval(`${checkMash} .loop-on-block`, node => node.innerText);
     assert.match(onBlock, /^被防 [+-]?\d+F$/);
     assert.ok(Number(onBlock.match(/[+-]?\d+/)[0]) >= -3, onBlock);
     await screenshot('desktop-luke-safe-loop.png', '.oki-loop-recommendations');
+  });
+
+  await check('Luke corner and midscreen recommendations use different approaches', async () => {
+    const corner = '.loop-position-switch [data-position="corner"]';
+    const midscreen = '.loop-position-switch [data-position="midscreen"]';
+    const checkMash = '[data-kind="checkMash"]';
+    assert.equal(await page.$eval(corner, node => node.getAttribute('aria-pressed')), 'true');
+    const cornerSetup = await page.$eval(`${checkMash} .loop-setup`, node => node.innerText);
+    assert.equal(cornerSetup, 'Stand HK → 2LK');
+
+    await page.click(midscreen);
+    assert.equal(await page.$eval(midscreen, node => node.getAttribute('aria-pressed')), 'true');
+    assert.equal(await page.$eval(`${checkMash} .loop-setup`, node => node.innerText), '前冲 + 绿冲 → 2MP');
+    assert.equal(await page.$eval(`${checkMash} .loop-on-block`, node => node.innerText), '被防 +6F');
+    assert.match(await page.$eval(checkMash, node => node.innerText), /命中续连\s+2LP → 214LP[\s\S]*重复本轮/);
+    assert.match(await page.$eval('[data-kind="baitReversal"] .loop-setup', node => node.innerText), /前冲x2 → 按住后防御/);
+    assert.doesNotMatch(await page.$eval('.loop-grid', node => node.innerText), /版边限定|Stand HK/);
+    assert.match(await page.$eval('.loop-footnote', node => node.innerText), /后受身的命中距离待实测/);
+    await screenshot('desktop-luke-midscreen-loop.png', '.oki-loop-recommendations');
+
+    await page.setViewport({ width: 390, height: 844, deviceScaleFactor: 1 });
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    await page.click(corner);
+    assert.equal(await page.$eval(`${checkMash} .loop-setup`, node => node.innerText), cornerSetup);
+    assert.equal(await page.$eval('.loop-header p strong', node => node.innerText), '+36F');
   });
 
   await check('no visible UI errors, console errors or failed HTTP requests', async () => {

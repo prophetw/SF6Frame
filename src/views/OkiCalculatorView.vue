@@ -15,7 +15,7 @@ import {
 } from '../utils/okiPressure';
 import OkiRouteMemory from '../components/OkiRouteMemory.vue';
 import OkiLoopRecommendations from '../components/OkiLoopRecommendations.vue';
-import { getOkiLoopRecommendations, getOkiNormalThrow, isOkiGroundOverhead, type OkiLoopStrike } from '../utils/okiLoopRecommendations';
+import { getOkiLoopRecommendations, getOkiNormalThrow, isOkiGroundOverhead, type OkiLoopPosition, type OkiLoopStrike } from '../utils/okiLoopRecommendations';
 import {
   calculateMoveTotalFrames as calculateUnifiedMoveTotalFrames,
   parseActiveWindowFrames as parseKnownActiveWindowFrames,
@@ -119,6 +119,7 @@ const newPreferredMoveNote = ref('');
 const onlyShowPreferred = ref(false);
 const onlyShowSafeBait = ref(false);
 const excludeCornerResults = ref(false);
+const loopPosition = ref<OkiLoopPosition>('corner');
 const invincibleStartup = ref<number>(DEFAULT_INVINCIBLE_STARTUP);
 const normalizedInvincibleStartup = computed(() => Math.max(1, Math.trunc(invincibleStartup.value || DEFAULT_INVINCIBLE_STARTUP)));
 const showAllBaitResults = ref(false);
@@ -905,6 +906,7 @@ interface ExtendedOkiResult {
   driveReversalSafetyMargin: number;
   toleranceFrames?: number;
   coversOpponent: boolean;
+  hasApproach?: boolean;
   isTrade: boolean;
   calculatedOnBlock?: number | string;
   calculatedOnHit?: number | string;
@@ -1109,10 +1111,10 @@ const allOkiResults = computed<ExtendedOkiResult[]>(() => {
   });
 
   // Default prefixes (Dashes)
-  const prefixes: { name: string; frames: number; input?: string; isCorner?: boolean }[] = [
+  const prefixes: { name: string; frames: number; input?: string; isCorner?: boolean; isForwardDash?: boolean }[] = [
     { name: '', frames: 0, isCorner: false },
-    { name: '前冲', frames: stats.value.forwardDash, isCorner: false },
-    { name: '前冲x2', frames: stats.value.forwardDash * 2, isCorner: false },
+    { name: '前冲', frames: stats.value.forwardDash, isForwardDash: true },
+    { name: '前冲x2', frames: stats.value.forwardDash * 2, isForwardDash: true },
   ];
 
   if (attackerCharId.value === 'ken') {
@@ -1374,6 +1376,7 @@ const allOkiResults = computed<ExtendedOkiResult[]>(() => {
           driveReversalSafetyMargin: recoveryTiming.driveReversalSafetyMargin,
           toleranceFrames,
           coversOpponent: isSuccessMatch,
+          hasApproach: prefix.isForwardDash,
           isTrade: isTradeMatch,
           calculatedOnBlock: calcBlock,
           calculatedOnHit: calcHit,
@@ -1536,6 +1539,7 @@ const allOkiResults = computed<ExtendedOkiResult[]>(() => {
           driveReversalSafetyMargin: recoveryTiming.driveReversalSafetyMargin,
           toleranceFrames,
           coversOpponent: isSuccessMatch,
+          hasApproach: !prefix.name || prefix.isForwardDash,
           isTrade: isTradeMatch,
           calculatedOnBlock: calcBlock,
           calculatedOnHit: calcHit,
@@ -1562,9 +1566,9 @@ const allOkiResults = computed<ExtendedOkiResult[]>(() => {
   return results;
 });
 
-function isExcludedOkiResult(result: Pick<ExtendedOkiResult, 'move' | 'isDriveRush' | 'prefix'>, exclusions: ExcludedMove[]): boolean {
+function isExcludedOkiResult(result: { prefix: string; move?: Move; isDriveRush?: boolean }, exclusions: ExcludedMove[]): boolean {
   return exclusions.some(exc => {
-    if (exc.moveName === result.move.name || exc.moveInput === result.move.input) return true;
+    if (result.move && (exc.moveName === result.move.name || exc.moveInput === result.move.input)) return true;
     const isDrExc = exc.moveName.includes('绿冲') || exc.moveInput.includes('绿冲') || exc.moveInput.toLowerCase() === 'dr';
     if (isDrExc && result.isDriveRush) return true;
     const isDashExc = exc.moveName.includes('前冲') || exc.moveInput.includes('前冲') || exc.moveInput.toLowerCase() === 'dash';
@@ -1576,11 +1580,13 @@ const loopRecommendations = computed(() => {
   const data = attackerFrameData.value;
   if (!data || effectiveKnockdownAdv.value <= 0) return null;
 
+  const midscreen = loopPosition.value === 'midscreen';
   const wakeupFrame = opponentWakeupFrame.value;
   const exclusions = excludedMoves.value.filter(move => move.characterId === data.character.id);
   const candidates = allOkiResults.value.filter(result => !isExcludedOkiResult(result, exclusions)
     && result.move.category !== 'throw' && result.move.category !== 'super'
-    && (!excludeCornerResults.value || !result.tags?.includes(CORNER_ROUTE_TAG)));
+    && (!midscreen || result.hasApproach)
+    && (!(midscreen || excludeCornerResults.value) || !result.tags?.includes(CORNER_ROUTE_TAG)));
   const normalThrow = getOkiNormalThrow(data.moves);
   const normalThrowStartup = normalThrow ? parseStartup(normalThrow.startup) : 0;
   const normalThrowActive = parseKnownActiveWindowFrames(normalThrow?.active) ?? 0;
@@ -1635,15 +1641,25 @@ const loopRecommendations = computed(() => {
       || Number(Boolean(a.isDriveRush)) - Number(Boolean(b.isDriveRush))
       || (b.invincibleGuard.safetyMargin ?? 0) - (a.invincibleGuard.safetyMargin ?? 0));
 
+  const dashGuard = midscreen ? getAltPrefixes().reverse().find(prefix => (prefix.name === '前冲' || prefix.name === '前冲x2')
+    && !isExcludedOkiResult({ prefix: prefix.name }, exclusions)
+    && calculateWakeupInvincibleGuard({
+      opponentWakeupFrame: wakeupFrame,
+      invincibleStartup: normalizedInvincibleStartup.value,
+      totalFrames: prefix.frames,
+    }).canBlock) : undefined;
+
   return getOkiLoopRecommendations({
     characterId: data.character.id,
     moves: data.moves,
     guide: attackerComboGuide.value,
     strikes,
     bait: {
-      setup: safeWhiff ? `${getOkiRouteLabel(safeWhiff)}（挥空） → 按住后防御` : '按住后防御',
-      cornerOnly: Boolean(safeWhiff?.tags?.includes(CORNER_ROUTE_TAG)),
+      setup: dashGuard ? `${dashGuard.name} → 按住后防御`
+        : safeWhiff ? `${getOkiRouteLabel(safeWhiff)}（挥空） → 按住后防御` : '按住后防御',
+      cornerOnly: !dashGuard && Boolean(safeWhiff?.tags?.includes(CORNER_ROUTE_TAG)),
     },
+    position: loopPosition.value,
     currentKnockdown: selectedKnockdownMove.value,
     wakeupFrame,
   });
@@ -3629,6 +3645,7 @@ function formatFrameDelta(val: number): string {
 
       <OkiLoopRecommendations
         v-if="loopRecommendations"
+        v-model:position="loopPosition"
         :recommendations="loopRecommendations.recommendations"
         :fixed-ender="loopRecommendations.fixedEnder"
         :current-knockdown="selectedKnockdownMove"

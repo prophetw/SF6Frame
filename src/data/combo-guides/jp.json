@@ -23,6 +23,7 @@
     {
       "difficulty": "中等",
       "when": "版边前重脚打中时，重杖击弹墙后用站重拳追击，再出近地刺。",
+      "cornerOnly": true,
       "input": "6HK → 236HP → 5HP → 22LP"
     }
   ],
@@ -40,6 +41,7 @@
     {
       "difficulty": "高级",
       "when": "对手在版边升龙落空时，从站重脚确反开始。留两格斗气和一格超必杀，前冲追上后用 OD 幻影延伸。",
+      "cornerOnly": true,
       "input": "5HK → 6HK → 236HP → 前冲 → 5HP → 236KK → 22LP → 236236P"
     }
   ],

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { getMoveDisplayName } from '../i18n';
-import type { OkiLoopEnder, OkiLoopRecommendation } from '../utils/okiLoopRecommendations';
+import type { OkiLoopEnder, OkiLoopPosition, OkiLoopRecommendation } from '../utils/okiLoopRecommendations';
 import type { OkiKnockdownPreset } from '../utils/okiPressure';
 
 const props = defineProps<{
@@ -12,7 +12,11 @@ const props = defineProps<{
   invincibleStartup: number;
 }>();
 
+const position = defineModel<OkiLoopPosition>('position', { required: true });
+
 defineEmits<{ selectKnockdown: [preset: OkiKnockdownPreset] }>();
+
+const positionLabels = { corner: '版边压制', midscreen: '版中压制' } as const;
 
 const labels = {
   strikeThrow: { title: '打投二择', when: '贴身时，同一前置接打或投', empty: '暂无被防至少 -3F 的打投组合。' },
@@ -42,7 +46,14 @@ function repeatsKnockdown({ preset }: OkiLoopEnder): boolean {
       </p>
     </header>
 
-    <div class="loop-grid">
+    <div class="loop-position-switch" role="group" aria-label="压制位置">
+      <button v-for="(label, key) in positionLabels" :key="key" type="button" :data-position="key"
+        :aria-pressed="position === key" aria-controls="oki-loop-grid" @click="position = key">
+        {{ label }}
+      </button>
+    </div>
+
+    <div id="oki-loop-grid" class="loop-grid">
       <article v-for="card in recommendations" :key="card.kind" :data-kind="card.kind" class="loop-card">
         <h4>{{ labels[card.kind].title }}</h4>
         <p class="loop-description">
@@ -63,7 +74,7 @@ function repeatsKnockdown({ preset }: OkiLoopEnder): boolean {
           <template v-if="card.followUp">
             <p class="loop-conversion">
               <span>{{ card.kind === 'baitReversal' ? '挡住后确反' : card.followUp.combo ? '命中续连' : '打中直接击倒' }}</span>
-              <strong v-if="card.followUp.combo">{{ card.followUp.combo.input }}</strong>
+              <strong v-if="card.followUp.combo">{{ card.followUp.continuation ?? card.followUp.combo.input }}</strong>
             </p>
             <p class="loop-next">
               <strong>{{ enderLabel(card.followUp.ender) }}</strong>
@@ -87,10 +98,15 @@ function repeatsKnockdown({ preset }: OkiLoopEnder): boolean {
             <button v-else type="button" @click="$emit('selectKnockdown', card.throwEnder.preset)">切到投击倒</button>
           </p>
         </template>
-        <p v-else class="loop-description">{{ labels[card.kind].empty }}</p>
+        <p v-else class="loop-description">
+          {{ position === 'midscreen' ? '暂无时机和被防帧数都达标的追身路线。' : labels[card.kind].empty }}
+        </p>
       </article>
     </div>
-    <p class="loop-description loop-footnote">时机按帧数估算。训练时确认距离、受身方式、斗气和收尾后的击倒帧数。</p>
+    <p v-if="position === 'midscreen'" class="loop-description loop-footnote">
+      版中候选按追身动作和帧数匹配，原地受身和后受身的命中距离待实测。
+    </p>
+    <p v-else class="loop-description loop-footnote">时机按帧数估算。训练时确认距离、受身方式、斗气和收尾后的击倒帧数。</p>
   </section>
 </template>
 
@@ -103,6 +119,27 @@ function repeatsKnockdown({ preset }: OkiLoopEnder): boolean {
 .loop-header h3 { margin: 0 0 var(--space-xs); font-size: 1.1rem; }
 .loop-header p { margin: 0; color: var(--color-text-secondary); }
 .loop-header strong { color: var(--color-text-primary); }
+
+.loop-position-switch {
+  display: flex;
+  gap: var(--space-xs);
+  margin-bottom: var(--space-sm);
+}
+
+.loop-position-switch button {
+  padding: var(--space-xs) var(--space-sm);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-card);
+  color: var(--color-text-primary);
+  font: inherit;
+  cursor: pointer;
+}
+
+.loop-position-switch button[aria-pressed="true"] {
+  border-color: var(--color-accent);
+  background: var(--color-accent-light);
+}
 
 .loop-grid {
   display: grid;

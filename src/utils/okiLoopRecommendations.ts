@@ -3,6 +3,8 @@ import { getOkiKnockdownPresets, type OkiKnockdownPreset } from './okiPressure';
 
 const MIN_RECOMMENDED_BLOCK_ADVANTAGE = -3;
 
+export type OkiLoopPosition = 'corner' | 'midscreen';
+
 // Grounded overheads identified in the frame-data notes or character practice routes.
 const overheadInputs: Readonly<Record<string, readonly string[]>> = {
   aki: ['3MP'], akuma: ['6MP'], alex: ['6MP'], blanka: ['6MP'],
@@ -40,6 +42,7 @@ export interface OkiLoopEnder {
 interface FollowUp {
   ender: OkiLoopEnder;
   combo?: PracticeCombo;
+  continuation?: string;
   variableContact?: boolean;
 }
 
@@ -90,10 +93,11 @@ export function getOkiLoopRecommendations(params: {
   guide: ComboGuide | null;
   strikes: OkiLoopStrike[];
   bait: { setup: string; cornerOnly: boolean };
+  position: OkiLoopPosition;
   currentKnockdown: OkiKnockdownPreset | null;
   wakeupFrame: number;
 }): { fixedEnder?: OkiLoopEnder; recommendations: OkiLoopRecommendation[] } {
-  const { characterId, moves, guide, strikes, bait, currentKnockdown, wakeupFrame } = params;
+  const { characterId, moves, guide, strikes, bait, position, currentKnockdown, wakeupFrame } = params;
   const enders = new Map<string, OkiLoopEnder[]>();
   const endersByMove = new Map<Move, OkiLoopEnder>();
   for (const move of moves) {
@@ -111,11 +115,14 @@ export function getOkiLoopRecommendations(params: {
     when: combo.oki.alternateEnder.setup,
   }] : [])]);
   for (const combo of [...normalCombos, ...(guide?.rush ?? [])]) {
-    const [first, second] = combo.input.split('→').map(normalizeInput);
+    if (position === 'midscreen' && combo.cornerOnly) continue;
+    const steps = combo.input.split('→').map(step => step.trim());
+    const [first, second] = steps.map(normalizeInput);
     const driveRush = first === '裸DR';
     const starter = driveRush ? second : first;
     const followUp = getComboFollowUp(combo, enders);
     if (!starter || !followUp) continue;
+    followUp.continuation = steps.slice(driveRush ? 2 : 1).join(' → ') || undefined;
     const key = `${driveRush}:${starter}`;
     followUpsByStarter.set(key, [...(followUpsByStarter.get(key) ?? []), followUp]);
   }
@@ -148,7 +155,8 @@ export function getOkiLoopRecommendations(params: {
     }
   }
 
-  const punish = (guide?.punish ?? []).filter(combo => !/斗气反击|斗反/.test(combo.when))
+  const punish = (guide?.punish ?? []).filter(combo => !/斗气反击|斗反/.test(combo.when)
+    && (position === 'corner' || !combo.cornerOnly))
     .map(combo => getComboFollowUp(combo, enders)).filter(followUp => followUp !== undefined);
   const baitReversal: Option[] = [{ setup: bait.setup, followUps: punish }];
   const groups = { strikeThrow, checkMash, baitReversal, overhead };
@@ -178,9 +186,9 @@ export function getOkiLoopRecommendations(params: {
       const bStrike = b.option.strike;
       return Number(b.followUp?.ender === fixed?.[1].ender) - Number(a.followUp?.ender === fixed?.[1].ender)
         || Number(Boolean(b.followUp)) - Number(Boolean(a.followUp))
-        || Number(Boolean(aStrike?.cornerOnly)) - Number(Boolean(bStrike?.cornerOnly))
         || Number(Boolean(a.followUp?.combo?.input.includes('DRC'))) - Number(Boolean(b.followUp?.combo?.input.includes('DRC')))
         || Number(Boolean(aStrike?.driveRush)) - Number(Boolean(bStrike?.driveRush))
+        || Number(Boolean(aStrike?.cornerOnly)) - Number(Boolean(bStrike?.cornerOnly))
         || (aStrike?.hitFrame ?? 0) - (bStrike?.hitFrame ?? 0)
         || (bStrike?.onBlock ?? -99) - (aStrike?.onBlock ?? -99);
     });

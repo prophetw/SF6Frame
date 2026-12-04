@@ -156,6 +156,7 @@ export interface PracticeCombo {
     difficulty: '入门' | '中等' | '高级';
     input: string;
     when: string;
+    cornerOnly?: boolean;
     source?: GuideSource;
     oki?: PracticeComboOki;
 }
