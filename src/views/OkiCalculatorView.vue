@@ -15,7 +15,7 @@ import {
 } from '../utils/okiPressure';
 import OkiRouteMemory from '../components/OkiRouteMemory.vue';
 import OkiLoopRecommendations from '../components/OkiLoopRecommendations.vue';
-import { getOkiLoopRecommendations, getOkiNormalThrow, isOkiGroundOverhead, type OkiLoopPosition, type OkiLoopStrike } from '../utils/okiLoopRecommendations';
+import { getOkiLoopRecommendations, getOkiNormalThrow, isOkiGroundOverhead, okiMoveUsesMeter, type OkiLoopPosition, type OkiLoopStrike } from '../utils/okiLoopRecommendations';
 import {
   calculateMoveTotalFrames as calculateUnifiedMoveTotalFrames,
   parseActiveWindowFrames as parseKnownActiveWindowFrames,
@@ -120,6 +120,7 @@ const onlyShowPreferred = ref(false);
 const onlyShowSafeBait = ref(false);
 const excludeCornerResults = ref(false);
 const loopPosition = ref<OkiLoopPosition>('corner');
+const loopMeterless = ref(false);
 const invincibleStartup = ref<number>(DEFAULT_INVINCIBLE_STARTUP);
 const normalizedInvincibleStartup = computed(() => Math.max(1, Math.trunc(invincibleStartup.value || DEFAULT_INVINCIBLE_STARTUP)));
 const showAllBaitResults = ref(false);
@@ -883,6 +884,7 @@ interface ExtendedOkiResult {
   key: string;
   move: Move;
   prefix: string;
+  prefixNotation: string;
   prefixInput?: string;
   prefixFrames: number;
   ourActiveStart: number;
@@ -945,7 +947,7 @@ function parseFrameAdvantage(adv: string | number | undefined): number | null {
 }
 
 function getOkiRouteLabel(result: ExtendedOkiResult): string {
-  return [result.prefix, result.move.input || getMoveDisplayName(result.move)].filter(Boolean).join(' → ');
+  return [result.prefixNotation, result.move.input || getMoveDisplayName(result.move)].filter(Boolean).join(' → ');
 }
 
 function getMoveDriveImpactGuard(move: Move, recoverFrame: number, hasProjectileBodyTiming = false): WakeupDriveImpactGuard {
@@ -1111,7 +1113,7 @@ const allOkiResults = computed<ExtendedOkiResult[]>(() => {
   });
 
   // Default prefixes (Dashes)
-  const prefixes: { name: string; frames: number; input?: string; isCorner?: boolean; isForwardDash?: boolean }[] = [
+  const prefixes: { name: string; frames: number; input?: string; notation?: string; isCorner?: boolean; isForwardDash?: boolean }[] = [
     { name: '', frames: 0, isCorner: false },
     { name: '前冲', frames: stats.value.forwardDash, isForwardDash: true },
     { name: '前冲x2', frames: stats.value.forwardDash * 2, isForwardDash: true },
@@ -1131,6 +1133,7 @@ const allOkiResults = computed<ExtendedOkiResult[]>(() => {
       name: kill.name,
       frames: total,
       input: kill.input,
+      notation: kill.input,
       isCorner: true
     });
 
@@ -1141,6 +1144,7 @@ const allOkiResults = computed<ExtendedOkiResult[]>(() => {
         name: `前冲 + ${kill.name}`,
         frames: dashTotal,
         input: kill.input,
+        notation: `前冲 + ${kill.input || kill.name}`,
         isCorner: true
       });
     }
@@ -1175,6 +1179,7 @@ const allOkiResults = computed<ExtendedOkiResult[]>(() => {
       const prefixFrames = tf + (steps - 1) * chainOffset;
       if (prefixFrames >= effectiveKnockdownAdv.value) continue;
       const seqLabel = `${chainMove.input}×${steps} (Chain Cancel)`;
+      const notation = `${chainMove.input}×${steps}（连锁取消）`;
       const moveInputs = Array(steps).fill(chainMove.input) as string[];
       const stepFrames = [tf, ...Array(steps - 1).fill(chainOffset)] as number[];
 
@@ -1182,6 +1187,7 @@ const allOkiResults = computed<ExtendedOkiResult[]>(() => {
         name: seqLabel,
         frames: prefixFrames,
         input: chainMove.input,
+        notation,
         isCorner: false,
         _isChainCancel: true,
         _chainCancelSteps: steps,
@@ -1199,6 +1205,7 @@ const allOkiResults = computed<ExtendedOkiResult[]>(() => {
           name: `前冲 + ${seqLabel}`,
           frames: dashTotal,
           input: chainMove.input,
+          notation: `前冲 + ${notation}`,
           isCorner: false,
           _isChainCancel: true,
           _chainCancelSteps: steps,
@@ -1354,6 +1361,7 @@ const allOkiResults = computed<ExtendedOkiResult[]>(() => {
           key,
           move,
           prefix: prefix.name,
+          prefixNotation: prefix.notation || prefix.name,
           prefixInput: prefix.input,
           prefixFrames: prefix.frames,
           ourActiveStart: ourStart,
@@ -1516,6 +1524,7 @@ const allOkiResults = computed<ExtendedOkiResult[]>(() => {
           key,
           move,
           prefix: driveRushPrefixName,
+          prefixNotation: [prefix.notation || prefix.name, '绿冲'].filter(Boolean).join(' + '),
           prefixInput: driveRushPrefixInput,
           prefixFrames: effectivePrefixFrames,
           ourActiveStart: ourStart,
@@ -1581,26 +1590,31 @@ const loopRecommendations = computed(() => {
   if (!data || effectiveKnockdownAdv.value <= 0) return null;
 
   const midscreen = loopPosition.value === 'midscreen';
+  const meterless = midscreen && loopMeterless.value;
   const wakeupFrame = opponentWakeupFrame.value;
   const exclusions = excludedMoves.value.filter(move => move.characterId === data.character.id);
   const candidates = allOkiResults.value.filter(result => !isExcludedOkiResult(result, exclusions)
     && result.move.category !== 'throw' && result.move.category !== 'super'
     && (!midscreen || result.hasApproach)
+    && (!meterless || (!result.isDriveRush && !okiMoveUsesMeter(result.move)))
     && (!(midscreen || excludeCornerResults.value) || !result.tags?.includes(CORNER_ROUTE_TAG)));
   const normalThrow = getOkiNormalThrow(data.moves);
   const normalThrowStartup = normalThrow ? parseStartup(normalThrow.startup) : 0;
   const normalThrowActive = parseKnownActiveWindowFrames(normalThrow?.active) ?? 0;
   const earliestThrowInput = earliestThrowableFrame.value - normalThrowActive + 1 - normalThrowStartup;
+  function getThrowSetup(prefix: string, prefixFrames: number): string | undefined {
+    if (!normalThrow || normalThrowStartup <= 0 || normalThrowActive <= 0) return;
+    const throwDelay = Math.max(0, earliestThrowInput - prefixFrames);
+    const throwFrame = prefixFrames + throwDelay + normalThrowStartup;
+    if (throwDelay > 3 || Math.max(throwFrame, earliestThrowableFrame.value) >= opponentFirstActiveFrame.value) return;
+    return [prefix, throwDelay ? `等 ${throwDelay}F` : '', `投 ${normalThrow.input}`].filter(Boolean).join(' → ');
+  }
+
   const strikes: OkiLoopStrike[] = [];
   for (const result of candidates) {
     if (!result.coversOpponent) continue;
 
     // Use the strike's prefix for both inputs. A throw cannot use the DR attack cancel frame.
-    const throwDelay = Math.max(0, earliestThrowInput - result.prefixFrames);
-    const throwFrame = result.prefixFrames + throwDelay + normalThrowStartup;
-    const canPairThrow = normalThrow && normalThrowStartup > 0 && normalThrowActive > 0
-      && !result.isDriveRush && throwDelay <= 3
-      && Math.max(throwFrame, earliestThrowableFrame.value) < opponentFirstActiveFrame.value;
     strikes.push({
       move: result.move,
       setup: getOkiRouteLabel(result),
@@ -1609,12 +1623,43 @@ const loopRecommendations = computed(() => {
       hitFrame: Math.max(wakeupFrame, result.ourActiveStart),
       meatyBonus: result.meatyBonus ?? 0,
       onBlock: parseFrameAdvantage(result.calculatedOnBlock),
-      throwSetup: canPairThrow ? [result.prefix, throwDelay ? `等 ${throwDelay}F` : '', `投 ${normalThrow.input}`].filter(Boolean).join(' → ') : undefined,
+      throwSetup: result.isDriveRush ? undefined : getThrowSetup(result.prefixNotation, result.prefixFrames),
     });
   }
 
+  const dashPrefixes = midscreen ? getAltPrefixes().reverse().filter(prefix =>
+    (prefix.name === '前冲' || prefix.name === '前冲x2') && prefix.frames > 0
+    && !isExcludedOkiResult({ prefix: prefix.name }, exclusions)) : [];
+
+  // Use spare frames after a dash to keep approaching before a simple grounded attack.
+  if (meterless && dashPrefixes.length && opponentPreActiveWindowValid.value) {
+    const existingMoves = new Set(strikes.map(strike => strike.move));
+    for (const move of allMoves.value) {
+      if (existingMoves.has(move) || !isDriveRushAdvantageMove(move) || !/^[1-9][LMH][PK]$/.test(move.input)
+        || !/^\d+$/.test(move.startup) || !/^[1-9]\d*$/.test(move.active) || okiMoveUsesMeter(move)) continue;
+      const startup = parseStartup(move.startup);
+      const dash = dashPrefixes.find(prefix => prefix.frames + startup < wakeupFrame
+        && !isExcludedOkiResult({ move, prefix: prefix.name }, exclusions));
+      if (!dash) continue;
+      const prefixFrames = wakeupFrame - startup;
+      const walkFrames = prefixFrames - dash.frames;
+      if (!Number.isInteger(walkFrames)) continue;
+      const prefix = `${dash.name} → 前走 ${walkFrames}F`;
+      strikes.push({
+        move,
+        setup: `${prefix} → ${move.input}`,
+        driveRush: false,
+        cornerOnly: false,
+        hitFrame: wakeupFrame,
+        meatyBonus: 0,
+        onBlock: parseFrameAdvantage(move.onBlock),
+        throwSetup: getThrowSetup(prefix, prefixFrames),
+      });
+    }
+  }
+
   // When the fastest green-rush overhead would whiff early, delay the rush to align it.
-  for (const move of driveRushFollowUpMoves.value) {
+  for (const move of meterless ? [] : driveRushFollowUpMoves.value) {
     if (!isOkiGroundOverhead(data.character.id, move) || !isDriveRushAdvantageMove(move)
       || isExcludedOkiResult({ move, prefix: '绿冲', isDriveRush: true }, exclusions)
       || !opponentPreActiveWindowValid.value
@@ -1641,13 +1686,11 @@ const loopRecommendations = computed(() => {
       || Number(Boolean(a.isDriveRush)) - Number(Boolean(b.isDriveRush))
       || (b.invincibleGuard.safetyMargin ?? 0) - (a.invincibleGuard.safetyMargin ?? 0));
 
-  const dashGuard = midscreen ? getAltPrefixes().reverse().find(prefix => (prefix.name === '前冲' || prefix.name === '前冲x2')
-    && !isExcludedOkiResult({ prefix: prefix.name }, exclusions)
-    && calculateWakeupInvincibleGuard({
+  const dashGuard = dashPrefixes.find(prefix => calculateWakeupInvincibleGuard({
       opponentWakeupFrame: wakeupFrame,
       invincibleStartup: normalizedInvincibleStartup.value,
       totalFrames: prefix.frames,
-    }).canBlock) : undefined;
+    }).canBlock);
 
   return getOkiLoopRecommendations({
     characterId: data.character.id,
@@ -1660,6 +1703,7 @@ const loopRecommendations = computed(() => {
       cornerOnly: !dashGuard && Boolean(safeWhiff?.tags?.includes(CORNER_ROUTE_TAG)),
     },
     position: loopPosition.value,
+    meterless,
     currentKnockdown: selectedKnockdownMove.value,
     wakeupFrame,
   });
@@ -3646,6 +3690,7 @@ function formatFrameDelta(val: number): string {
       <OkiLoopRecommendations
         v-if="loopRecommendations"
         v-model:position="loopPosition"
+        v-model:meterless="loopMeterless"
         :recommendations="loopRecommendations.recommendations"
         :fixed-ender="loopRecommendations.fixedEnder"
         :current-knockdown="selectedKnockdownMove"

@@ -601,7 +601,8 @@ try {
     const checkMash = '[data-kind="checkMash"]';
     assert.equal(await page.$eval(corner, node => node.getAttribute('aria-pressed')), 'true');
     const cornerSetup = await page.$eval(`${checkMash} .loop-setup`, node => node.innerText);
-    assert.equal(cornerSetup, 'Stand HK → 2LK');
+    assert.equal(cornerSetup, '5HK → 2LK');
+    assert.match(await page.$eval('[data-kind="strikeThrow"]', node => node.innerText), /5HK → 投 LPLK/);
 
     await page.click(midscreen);
     assert.equal(await page.$eval(midscreen, node => node.getAttribute('aria-pressed')), 'true');
@@ -615,7 +616,20 @@ try {
 
     await page.setViewport({ width: 390, height: 844, deviceScaleFactor: 1 });
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    const free = '.loop-meter-switch button:last-child';
+    await page.click(free);
+    assert.equal(await page.$eval(free, node => node.getAttribute('aria-pressed')), 'true');
+    assert.equal(await page.$eval(`${checkMash} .loop-setup`, node => node.innerText), '前冲 → 前走 13F → 2LK');
+    assert.equal(await page.$eval(`${checkMash} .loop-on-block`, node => node.innerText), '被防 -3F');
+    assert.match(await page.$eval(checkMash, node => node.innerText), /命中续连\s+2LP → 214LP[\s\S]*重复本轮/);
+    assert.doesNotMatch(await page.$eval('.loop-grid', node => node.innerText), /绿冲|\bDRC?\b|\bSA[1-3]\b/);
+    assert.match(await page.$eval('.loop-footnote', node => node.innerText), /不消耗斗气和超必杀槽/);
+    await screenshot('mobile-luke-meterless-loop.png', checkMash);
+
+    await page.click('.loop-meter-switch button:first-child');
+    assert.equal(await page.$eval(`${checkMash} .loop-setup`, node => node.innerText), '前冲 + 绿冲 → 2MP');
     await page.click(corner);
+    assert.equal(await page.$('.loop-meter-switch'), null);
     assert.equal(await page.$eval(`${checkMash} .loop-setup`, node => node.innerText), cornerSetup);
     assert.equal(await page.$eval('.loop-header p strong', node => node.innerText), '+36F');
   });

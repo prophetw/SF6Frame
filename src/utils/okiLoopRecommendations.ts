@@ -66,6 +66,20 @@ function normalizeInput(input: string): string {
   return input.toUpperCase().replace(/\s+/g, '');
 }
 
+function usesMeterNotation(input: string): boolean {
+  // OD rows can share the regular move's name, so also check the recorded command.
+  return /\b(?:DRC?|SA[123]|CA|DI)\b|绿冲|^OD/.test(input)
+    || /^(?:[1-9])?(?:HPHK|MPMK)/.test(input)
+    || /(?:^|~)(?:J\.)?(?:\d|\[|\])+(?:P{2,3}|K{2,3})(?=$|[~(\]])/.test(input)
+    || /(?:^|~)(?:PPP|KKK)(?=$|~)/.test(input)
+    || /^(?:J\.)?(?:214214|236236|646|720|360\+KK)/.test(input);
+}
+
+export function okiMoveUsesMeter(move: Move): boolean {
+  return move.category === 'super' || /\b(?:OD|Overdrive|Drive Rush|Drive Impact|Drive Reversal)\b/i.test(move.name)
+    || usesMeterNotation(normalizeInput(move.input));
+}
+
 function getGroundedEnder(move: Move): OkiLoopEnder | undefined {
   if (!move.knockdown || move.knockdown.type === 'none' || !/^(?:H?KD|Crumple)\s*\+/i.test(move.onHit)) return;
   const [preset] = getOkiKnockdownPresets(move);
@@ -94,10 +108,11 @@ export function getOkiLoopRecommendations(params: {
   strikes: OkiLoopStrike[];
   bait: { setup: string; cornerOnly: boolean };
   position: OkiLoopPosition;
+  meterless: boolean;
   currentKnockdown: OkiKnockdownPreset | null;
   wakeupFrame: number;
 }): { fixedEnder?: OkiLoopEnder; recommendations: OkiLoopRecommendation[] } {
-  const { characterId, moves, guide, strikes, bait, position, currentKnockdown, wakeupFrame } = params;
+  const { characterId, moves, guide, strikes, bait, position, meterless, currentKnockdown, wakeupFrame } = params;
   const enders = new Map<string, OkiLoopEnder[]>();
   const endersByMove = new Map<Move, OkiLoopEnder>();
   for (const move of moves) {
@@ -109,13 +124,22 @@ export function getOkiLoopRecommendations(params: {
   }
 
   const followUpsByStarter = new Map<string, FollowUp[]>();
+  const meterInputs = meterless ? new Set(moves.filter(okiMoveUsesMeter).map(move => normalizeInput(move.input))) : null;
+  function comboAllowed(combo: PracticeCombo): boolean {
+    if (position === 'midscreen' && combo.cornerOnly) return false;
+    if (!meterInputs) return true;
+    return combo.input.split('→').every(step => {
+      const input = normalizeInput(step);
+      return !meterInputs.has(input) && !usesMeterNotation(input);
+    });
+  }
   const normalCombos = (guide?.normal ?? []).flatMap(combo => [combo, ...(combo.oki?.alternateEnder ? [{
     ...combo,
     input: combo.oki.alternateEnder.input,
     when: combo.oki.alternateEnder.setup,
   }] : [])]);
   for (const combo of [...normalCombos, ...(guide?.rush ?? [])]) {
-    if (position === 'midscreen' && combo.cornerOnly) continue;
+    if (!comboAllowed(combo)) continue;
     const steps = combo.input.split('→').map(step => step.trim());
     const [first, second] = steps.map(normalizeInput);
     const driveRush = first === '裸DR';
@@ -155,8 +179,7 @@ export function getOkiLoopRecommendations(params: {
     }
   }
 
-  const punish = (guide?.punish ?? []).filter(combo => !/斗气反击|斗反/.test(combo.when)
-    && (position === 'corner' || !combo.cornerOnly))
+  const punish = (guide?.punish ?? []).filter(combo => !/斗气反击|斗反/.test(combo.when) && comboAllowed(combo))
     .map(combo => getComboFollowUp(combo, enders)).filter(followUp => followUp !== undefined);
   const baitReversal: Option[] = [{ setup: bait.setup, followUps: punish }];
   const groups = { strikeThrow, checkMash, baitReversal, overhead };

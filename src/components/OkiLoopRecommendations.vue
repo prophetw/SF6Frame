@@ -13,6 +13,7 @@ const props = defineProps<{
 }>();
 
 const position = defineModel<OkiLoopPosition>('position', { required: true });
+const meterless = defineModel<boolean>('meterless', { required: true });
 
 defineEmits<{ selectKnockdown: [preset: OkiKnockdownPreset] }>();
 
@@ -46,11 +47,21 @@ function repeatsKnockdown({ preset }: OkiLoopEnder): boolean {
       </p>
     </header>
 
-    <div class="loop-position-switch" role="group" aria-label="压制位置">
-      <button v-for="(label, key) in positionLabels" :key="key" type="button" :data-position="key"
-        :aria-pressed="position === key" aria-controls="oki-loop-grid" @click="position = key">
-        {{ label }}
-      </button>
+    <div class="loop-controls">
+      <div class="loop-position-switch" role="group" aria-label="压制位置">
+        <button v-for="(label, key) in positionLabels" :key="key" type="button" :data-position="key"
+          :aria-pressed="position === key" aria-controls="oki-loop-grid" @click="position = key">
+          {{ label }}
+        </button>
+      </div>
+      <div v-if="position === 'midscreen'" class="loop-meter-switch" role="group" aria-label="版中资源">
+        <button type="button" :aria-pressed="!meterless" aria-controls="oki-loop-grid" @click="meterless = false">
+          不限资源
+        </button>
+        <button type="button" :aria-pressed="meterless" aria-controls="oki-loop-grid" @click="meterless = true">
+          不耗资源
+        </button>
+      </div>
     </div>
 
     <div id="oki-loop-grid" class="loop-grid">
@@ -98,12 +109,13 @@ function repeatsKnockdown({ preset }: OkiLoopEnder): boolean {
             <button v-else type="button" @click="$emit('selectKnockdown', card.throwEnder.preset)">切到投击倒</button>
           </p>
         </template>
-        <p v-else class="loop-description">
-          {{ position === 'midscreen' ? '暂无时机和被防帧数都达标的追身路线。' : labels[card.kind].empty }}
-        </p>
+        <p v-else-if="position === 'corner'" class="loop-description">{{ labels[card.kind].empty }}</p>
+        <p v-else-if="meterless" class="loop-description">暂无帧数达标的不耗资源追身路线。</p>
+        <p v-else class="loop-description">暂无时机和被防帧数都达标的追身路线。</p>
       </article>
     </div>
     <p v-if="position === 'midscreen'" class="loop-description loop-footnote">
+      <template v-if="meterless">按不消耗斗气和超必杀槽筛选。 </template>
       版中候选按追身动作和帧数匹配，原地受身和后受身的命中距离待实测。
     </p>
     <p v-else class="loop-description loop-footnote">时机按帧数估算。训练时确认距离、受身方式、斗气和收尾后的击倒帧数。</p>
@@ -120,13 +132,19 @@ function repeatsKnockdown({ preset }: OkiLoopEnder): boolean {
 .loop-header p { margin: 0; color: var(--color-text-secondary); }
 .loop-header strong { color: var(--color-text-primary); }
 
-.loop-position-switch {
+.loop-controls {
   display: flex;
-  gap: var(--space-xs);
+  flex-wrap: wrap;
+  gap: var(--space-xs) var(--space-md);
   margin-bottom: var(--space-sm);
 }
 
-.loop-position-switch button {
+.loop-position-switch, .loop-meter-switch {
+  display: flex;
+  gap: var(--space-xs);
+}
+
+.loop-controls button {
   padding: var(--space-xs) var(--space-sm);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-sm);
@@ -136,7 +154,7 @@ function repeatsKnockdown({ preset }: OkiLoopEnder): boolean {
   cursor: pointer;
 }
 
-.loop-position-switch button[aria-pressed="true"] {
+.loop-controls button[aria-pressed="true"] {
   border-color: var(--color-accent);
   background: var(--color-accent-light);
 }
