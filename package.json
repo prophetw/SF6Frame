@@ -8,7 +8,8 @@
     "build": "vue-tsc -b && vite build",
     "preview": "vite preview",
     "test": "vitest",
-    "data:move-zh": "node scripts/add-move-zh.js"
+    "data:move-zh": "node scripts/add-move-zh.js",
+    "data:combo-knockdowns": "tsx scripts/update-combo-knockdowns.ts"
   },
   "dependencies": {
     "axios": "^1.13.2",

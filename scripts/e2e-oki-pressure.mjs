@@ -833,6 +833,29 @@ try {
     await screenshot('desktop-luke-frame-advantages.png', '.oki-loop-recommendations');
   });
 
+  await check('full combo lookup uses the published knockdown for wakeup calculations', async () => {
+    await page.select('select.character-select', 'ryu');
+    await page.waitForSelector('.combo-knockdown-grid');
+    await fill('.preset-search-input', '2mk+绿冲+2hp+214hp+214mk');
+    const card = '.combo-knockdown-grid .knockdown-card';
+    assert.equal((await page.$$(card)).length, 1);
+    assert.equal(await page.$eval(`${card} .move-advantage`, node => node.textContent.trim()), '+27F');
+    await clickCentered(card);
+    await page.waitForFunction(() => document.querySelector('.oki-context-summary')?.textContent.includes('起身 28F'));
+    await screenshot('ryu-combo-knockdown.png', '.oki-section:has(.combo-knockdown-grid)');
+  });
+
+  await check('combo data covers Yasmine without requiring a single-move frame file', async () => {
+    await page.select('select.character-select', 'yasmine');
+    await page.waitForSelector('.combo-knockdown-grid');
+    const entries = await page.$$eval('.combo-knockdown-grid .knockdown-card', cards =>
+      cards.map(card => ({ text: card.textContent, disabled: card.disabled })));
+    assert.ok(entries.some(entry => /\+44F/.test(entry.text)));
+    assert.ok(entries.every(entry => entry.disabled));
+    assert.equal(await page.$('.custom-kd-btn'), null);
+    assert.equal(await page.$('.oki-context-summary'), null);
+  });
+
   await check('no visible UI errors, console errors or failed HTTP requests', async () => {
     const uiErrors = await page.$$eval('[role="alert"], .error-section, .toast-error', nodes => nodes
       .filter(node => node.getClientRects().length).map(node => node.textContent.trim()));

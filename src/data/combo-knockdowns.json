@@ -1,0 +1,999 @@
+{
+  "battlePatch": "2026-10-13",
+  "battlePatchSource": "https://update-tracker.org/en/topics/sf6/updates/2026-10-13/",
+  "characters": {
+    "ryu": {
+      "name": "Ryu",
+      "nameJp": "リュウ",
+      "routes": [
+        {
+          "input": "2MK → DRC → 2HP → 214HP → 214MK",
+          "condition": "无电刃，重波掌击浮空后用中龙卷追击",
+          "advantage": 27,
+          "source": "https://sf6-genten.com/character/ryu/category/okizeme-setplay"
+        },
+        {
+          "input": "j.HP → 上げ突き → 強昇龍拳",
+          "advantage": 37,
+          "source": "https://sf6-lab.net/fighters/ryu/combo#source-guide-0"
+        },
+        {
+          "input": "2LK → 5LP → 5LP → 強昇龍拳",
+          "advantage": 37,
+          "source": "https://sf6-lab.net/fighters/ryu/combo#source-guide-0"
+        },
+        {
+          "input": "2MK → DRC → 5HP → 上げ突き → 強昇龍拳",
+          "advantage": 37,
+          "source": "https://sf6-lab.net/fighters/ryu/combo#source-guide-0"
+        },
+        {
+          "input": "5HK PC → 5HP → 強昇龍拳",
+          "advantage": 37,
+          "source": "https://sf6-lab.net/fighters/ryu/combo#source-guide-0"
+        },
+        {
+          "input": "5MP PC → 5HP → 強昇龍拳",
+          "advantage": 37,
+          "condition": "版边",
+          "source": "https://sf6-lab.net/fighters/ryu/combo#source-guide-0"
+        },
+        {
+          "input": "DI壁やられ → 2HP → 中波掌撃 → 強昇龍拳",
+          "advantage": 37,
+          "condition": "版边",
+          "source": "https://sf6-lab.net/fighters/ryu/combo#source-guide-0"
+        }
+      ]
+    },
+    "luke": {
+      "name": "Luke",
+      "nameJp": "ルーク",
+      "routes": [
+        {
+          "input": "2MP → 2LP → 弱フラッシュナックル",
+          "advantage": 36,
+          "source": "https://sf6-lab.net/fighters/luke/combo#source-guide-1"
+        },
+        {
+          "input": "2LK → 2LP → 弱フラッシュナックル",
+          "advantage": 36,
+          "source": "https://sf6-lab.net/fighters/luke/combo#source-guide-1"
+        },
+        {
+          "input": "4HP PC → 2HP → 弱フラッシュナックル最大溜め → 中サンドブラスト → 中ライジングアッパー",
+          "advantage": 28,
+          "maxAdvantage": 31,
+          "approximate": true,
+          "source": "https://sf6-lab.net/fighters/luke/combo#source-guide-1"
+        },
+        {
+          "input": "2MP PC → 5LP → 5MP → 5HP → 中サンドブラスト → 弱ライジングアッパー",
+          "advantage": 28,
+          "maxAdvantage": 31,
+          "approximate": true,
+          "source": "https://sf6-lab.net/fighters/luke/combo#source-guide-1"
+        },
+        {
+          "input": "2LK → 2LP → 弱フラッシュナックル → 弱ライジングアッパー",
+          "advantage": 28,
+          "maxAdvantage": 31,
+          "approximate": true,
+          "source": "https://sf6-lab.net/fighters/luke/combo#source-guide-1"
+        },
+        {
+          "input": "5HP PC → 弱フラッシュナックル最大溜め → 遅らせODフラッシュナックル → DDT",
+          "advantage": 12,
+          "source": "https://sf6-lab.net/fighters/luke/combo#source-guide-1"
+        },
+        {
+          "input": "2LK → 2LP → ODフラッシュナックル → DDT",
+          "advantage": 12,
+          "source": "https://sf6-lab.net/fighters/luke/combo#source-guide-2"
+        },
+        {
+          "input": "5HP → 弱フラッシュナックル最大溜め → j.MP → 遅らせ空中フラッシュナックル → 弱ライジングアッパー",
+          "advantage": 28,
+          "maxAdvantage": 31,
+          "approximate": true,
+          "condition": "版边",
+          "source": "https://sf6-lab.net/fighters/luke/combo#source-guide-2"
+        }
+      ]
+    },
+    "jamie": {
+      "name": "Jamie",
+      "nameJp": "ジェイミー",
+      "routes": [
+        {
+          "input": "j.HP → 2HP → 強張弓腿",
+          "advantage": 39,
+          "source": "https://sf6-lab.net/fighters/jamie/combo#source-guide-0"
+        },
+        {
+          "input": "5MP → 2MP → 強張弓腿",
+          "advantage": 39,
+          "source": "https://sf6-lab.net/fighters/jamie/combo#source-guide-0"
+        },
+        {
+          "input": "2LP → 2LP → 5LK → 強張弓腿",
+          "advantage": 39,
+          "source": "https://sf6-lab.net/fighters/jamie/combo#source-guide-0"
+        },
+        {
+          "input": "2LP → 2LK → 5LK → 強張弓腿",
+          "advantage": 39,
+          "source": "https://sf6-lab.net/fighters/jamie/combo#source-guide-0"
+        },
+        {
+          "input": "2MK → DRC → 屈KK → ジャンプキャンセル → j.HK → 5HP2段目 → 強張弓腿",
+          "advantage": 39,
+          "source": "https://sf6-lab.net/fighters/jamie/combo#source-guide-0"
+        },
+        {
+          "input": "2MK → DRC → 屈KK → ジャンプキャンセル → j.HK → 大足TC飲酒",
+          "advantage": 4,
+          "condition": "版边",
+          "source": "https://sf6-lab.net/fighters/jamie/combo#source-guide-0"
+        },
+        {
+          "input": "裸DR → 5HP → 5LK → 5LK → 強張弓腿",
+          "advantage": 39,
+          "source": "https://sf6-lab.net/fighters/jamie/combo#source-guide-0"
+        },
+        {
+          "input": "5HK PC → 前ステ → 2HP → 強張弓腿",
+          "advantage": 39,
+          "source": "https://sf6-lab.net/fighters/jamie/combo#source-guide-0"
+        },
+        {
+          "input": "2MP PC → 2HP → 強張弓腿",
+          "advantage": 39,
+          "source": "https://sf6-lab.net/fighters/jamie/combo#source-guide-0"
+        },
+        {
+          "input": "DI → 5MP → 大足TC飲酒",
+          "advantage": 4,
+          "condition": "版边",
+          "source": "https://sf6-lab.net/fighters/jamie/combo#source-guide-0"
+        },
+        {
+          "input": "DI → 2HP → OD酔疾歩 → 大足TC飲酒",
+          "advantage": 4,
+          "condition": "版边",
+          "source": "https://sf6-lab.net/fighters/jamie/combo#source-guide-0"
+        },
+        {
+          "input": "5MP → 鋭鍾打 → 弱張弓腿",
+          "advantage": 42,
+          "condition": "酒量 1",
+          "source": "https://sf6-lab.net/fighters/jamie/combo#source-guide-0"
+        },
+        {
+          "input": "5MP CH → 2MP → 弱爆廻",
+          "advantage": 42,
+          "condition": "酒量≥2",
+          "source": "https://sf6-lab.net/fighters/jamie/combo#source-guide-0"
+        },
+        {
+          "input": "SA3 → 前ステ → 5HP1~2hit → 強張弓腿",
+          "advantage": 39,
+          "source": "https://sf6-lab.net/fighters/jamie/combo#source-guide-0"
+        },
+        {
+          "input": "SA3 → 裸DR → 屈KK → ジャンプキャンセル → j.HK → 大足TC飲酒",
+          "advantage": 4,
+          "source": "https://sf6-lab.net/fighters/jamie/combo#source-guide-0"
+        },
+        {
+          "input": "5MP CH → 2MK → 弱酔疾歩",
+          "advantage": 39,
+          "source": "https://sf6-lab.net/fighters/jamie/combo#source-guide-1"
+        },
+        {
+          "input": "5HP PC → 5LK → 5LK → 強張弓腿",
+          "advantage": 39,
+          "source": "https://sf6-lab.net/fighters/jamie/combo#source-guide-1"
+        },
+        {
+          "input": "2LP → 5LK → 2LP → 鋭鍾打 → 強張弓腿",
+          "advantage": 39,
+          "source": "https://sf6-lab.net/fighters/jamie/combo#source-guide-1"
+        },
+        {
+          "input": "2MP → 2LP → 鋭鍾打 → 強張弓腿",
+          "advantage": 39,
+          "source": "https://sf6-lab.net/fighters/jamie/combo#source-guide-1"
+        },
+        {
+          "input": "2LP → 5LK → 2LP → 鋭鍾打 → 弱爆廻",
+          "advantage": 42,
+          "source": "https://sf6-lab.net/fighters/jamie/combo#source-guide-1"
+        },
+        {
+          "input": "5MP → 鋭鍾打 → 弱酔疾歩 → 疾歩仙掌",
+          "advantage": 20,
+          "source": "https://sf6-lab.net/fighters/jamie/combo#source-guide-1"
+        },
+        {
+          "input": "2HP → 強酔疾歩 → 疾歩仙掌",
+          "advantage": 20,
+          "source": "https://sf6-lab.net/fighters/jamie/combo#source-guide-1"
+        },
+        {
+          "input": "裸DR → 4HP PC → 2HP → 強酔疾歩 → 疾歩仙掌",
+          "advantage": 20,
+          "source": "https://sf6-lab.net/fighters/jamie/combo#source-guide-1"
+        }
+      ]
+    },
+    "chun-li": {
+      "name": "Chun-Li",
+      "nameJp": "春麗",
+      "routes": [
+        {
+          "input": "j.HK → 5MP → 2MP → 中スピニングバードキック",
+          "advantage": 34,
+          "source": "https://sf6-lab.net/fighters/chunli/combo#source-guide-0"
+        },
+        {
+          "input": "5MP → 2MP → 中スピニングバードキック",
+          "advantage": 34,
+          "source": "https://sf6-lab.net/fighters/chunli/combo#source-guide-0"
+        },
+        {
+          "input": "5LP → 5MP → 2MP → 中スピニングバードキック",
+          "advantage": 34,
+          "source": "https://sf6-lab.net/fighters/chunli/combo#source-guide-0"
+        },
+        {
+          "input": "2MK → DRC → 5MP → 発勁 → 行雲流水・前突 → 中スピニングバードキック",
+          "advantage": 34,
+          "source": "https://sf6-lab.net/fighters/chunli/combo#source-guide-0"
+        },
+        {
+          "input": "5HP PC → 行雲流水・仙風 → 強スピニングバードキック",
+          "advantage": 33,
+          "source": "https://sf6-lab.net/fighters/chunli/combo#source-guide-0"
+        },
+        {
+          "input": "裸DR → 水蓮掌 → 2MP → 中スピニングバードキック",
+          "advantage": 34,
+          "source": "https://sf6-lab.net/fighters/chunli/combo#source-guide-0"
+        },
+        {
+          "input": "2HP → 行雲流水・前突 → 中スピニングバードキック",
+          "advantage": 34,
+          "source": "https://sf6-lab.net/fighters/chunli/combo#source-guide-1"
+        },
+        {
+          "input": "5MP → 2MP → OD気功拳 → 2MK → 中スピニングバードキック",
+          "advantage": 34,
+          "condition": "版边",
+          "source": "https://sf6-lab.net/fighters/chunli/combo#source-guide-1"
+        },
+        {
+          "input": "垂直or前ジャンプ昇り → 弱空中百裂脚 PC → 5LP → 5MP → 2MP → 中スピニングバードキック",
+          "advantage": 34,
+          "source": "https://sf6-lab.net/fighters/chunli/combo#source-guide-1"
+        }
+      ]
+    },
+    "guile": {
+      "name": "Guile",
+      "nameJp": "ガイル",
+      "routes": [
+        {
+          "input": "2LK → 2LP → [2]8HK",
+          "advantage": 39,
+          "condition": "收尾首帧打中地面目标，完整命中",
+          "source": "https://shoryu.site/character/guile",
+          "routeSource": "https://sf6-lab.net/fighters/guile/combo#source-guide-2"
+        },
+        {
+          "input": "5MP → 2MP → [2]8HK",
+          "advantage": 39,
+          "condition": "收尾首帧打中地面目标，完整命中",
+          "source": "https://shoryu.site/character/guile",
+          "routeSource": "https://sf6-lab.net/fighters/guile/combo#source-guide-2"
+        },
+        {
+          "input": "2MP → [2]8HK",
+          "advantage": 39,
+          "condition": "收尾首帧打中地面目标，完整命中",
+          "source": "https://shoryu.site/character/guile",
+          "routeSource": "https://sf6-lab.net/fighters/guile/combo#source-guide-2"
+        }
+      ]
+    },
+    "kimberly": {
+      "name": "Kimberly",
+      "nameJp": "キンバリー",
+      "routes": [
+        {
+          "input": "2LP×3 → 弱流転一文字",
+          "advantage": 3,
+          "source": "https://sf6-lab.net/fighters/kimberly/combo#source-guide-0"
+        },
+        {
+          "input": "2LP×3 → 強武神旋風脚",
+          "advantage": 20,
+          "source": "https://sf6-lab.net/fighters/kimberly/combo#source-guide-0"
+        },
+        {
+          "input": "2LP×2 → 5LP → 5MP → 2HP → 2HK",
+          "advantage": 16,
+          "source": "https://sf6-lab.net/fighters/kimberly/combo#source-guide-0"
+        },
+        {
+          "input": "5HP PC → 強流転一文字 → j.MP → 空中OD武神旋風脚",
+          "advantage": 5,
+          "approximate": true,
+          "source": "https://sf6-lab.net/fighters/kimberly/combo#source-guide-0"
+        },
+        {
+          "input": "DI PC → 5LP → 5MP → 2HP → 2HK",
+          "advantage": 16,
+          "condition": "背靠版边",
+          "source": "https://sf6-lab.net/fighters/kimberly/combo#source-guide-0"
+        },
+        {
+          "input": "5MP → 5HP → OD疾駆け → 鉾刃脚 → 飛箭蹴 → 前ジャンプ派生 → j.HP",
+          "advantage": 42,
+          "source": "https://sf6-lab.net/fighters/kimberly/combo#source-guide-0"
+        }
+      ]
+    },
+    "juri": {
+      "name": "Juri",
+      "nameJp": "ジュリ",
+      "routes": [
+        {
+          "input": "5MP → 2MP → 214MK",
+          "advantage": 37,
+          "condition": "收尾首帧打中地面目标，完整命中",
+          "source": "https://shoryu.site/character/juri",
+          "routeSource": "https://sf6-lab.net/fighters/juri/combo#source-guide-0"
+        },
+        {
+          "input": "2MK → DRC → 5MP → 2MP → 214MK",
+          "advantage": 37,
+          "condition": "收尾首帧打中地面目标，完整命中",
+          "source": "https://shoryu.site/character/juri",
+          "routeSource": "https://sf6-lab.net/fighters/juri/combo#source-guide-0"
+        },
+        {
+          "input": "j.HP → 5MP → 2MP → 214MK",
+          "advantage": 37,
+          "condition": "收尾首帧打中地面目标，完整命中",
+          "source": "https://shoryu.site/character/juri",
+          "routeSource": "https://sf6-lab.net/fighters/juri/combo#source-guide-0"
+        }
+      ]
+    },
+    "ken": {
+      "name": "Ken",
+      "nameJp": "ケン",
+      "routes": [
+        {
+          "input": "2MP → 5LK → 強昇龍拳",
+          "advantage": 25,
+          "source": "https://sf6-lab.net/fighters/ken/combo#source-guide-0"
+        },
+        {
+          "input": "2MP → 5MP~HP → 奮迅昇龍拳",
+          "advantage": 25,
+          "source": "https://sf6-lab.net/fighters/ken/combo#source-guide-0"
+        },
+        {
+          "input": "2LK → 2LP → 5LK → 強昇龍拳",
+          "advantage": 25,
+          "source": "https://sf6-lab.net/fighters/ken/combo#source-guide-0"
+        },
+        {
+          "input": "2MP PC → 2MK → 奮迅昇龍拳",
+          "advantage": 25,
+          "source": "https://sf6-lab.net/fighters/ken/combo#source-guide-0"
+        },
+        {
+          "input": "5HP PC → 2MK → 奮迅昇龍拳",
+          "advantage": 25,
+          "source": "https://sf6-lab.net/fighters/ken/combo#source-guide-0"
+        },
+        {
+          "input": "DI壁やられ → 5HP → 強迅雷脚 → 5HK派生 → 中昇龍拳",
+          "advantage": 33,
+          "condition": "版边",
+          "source": "https://sf6-lab.net/fighters/ken/combo#source-guide-0"
+        },
+        {
+          "input": "DI PC → 垂直j.HK → ラッシュ5HP → 奮迅昇龍拳",
+          "advantage": 25,
+          "source": "https://sf6-lab.net/fighters/ken/combo#source-guide-0"
+        }
+      ]
+    },
+    "blanka": {
+      "name": "Blanka",
+      "nameJp": "ブランカ",
+      "routes": [
+        {
+          "input": "2LK → 2LP → 強電撃",
+          "advantage": 39,
+          "approximate": true,
+          "source": "https://sf6-lab.net/fighters/blanka/combo#source-guide-2"
+        },
+        {
+          "input": "5LK → 2LP → 214P",
+          "advantage": 39,
+          "condition": "收尾首帧打中地面目标，完整命中",
+          "source": "https://shoryu.site/character/blanka",
+          "routeSource": "https://sf6-lab.net/fighters/blanka/combo#source-guide-2"
+        },
+        {
+          "input": "4MK → 5MK → 214P",
+          "advantage": 39,
+          "condition": "收尾首帧打中地面目标，完整命中",
+          "source": "https://shoryu.site/character/blanka",
+          "routeSource": "https://sf6-lab.net/fighters/blanka/combo#source-guide-2"
+        }
+      ]
+    },
+    "dhalsim": {
+      "name": "Dhalsim",
+      "nameJp": "ダルシム",
+      "routes": [
+        {
+          "input": "4MK → 中ヨガフレイム",
+          "advantage": 33,
+          "approximate": true,
+          "source": "https://sf6-lab.net/fighters/dhalsim/combo#source-guide-2"
+        },
+        {
+          "input": "2MP → DRC → 4MK → 強ヨガフレイム",
+          "advantage": 45,
+          "approximate": true,
+          "source": "https://sf6-lab.net/fighters/dhalsim/combo#source-guide-2"
+        },
+        {
+          "input": "4MK → 強ヨガブラスト → 弱ヨガブラスト",
+          "advantage": 37,
+          "approximate": true,
+          "source": "https://sf6-lab.net/fighters/dhalsim/combo#source-guide-2"
+        }
+      ]
+    },
+    "honda": {
+      "name": "E.Honda",
+      "nameJp": "エドモンド本田",
+      "routes": [
+        {
+          "input": "5MP → DRC → 5MP → 5HP → 大砲 → 強百貫",
+          "advantage": 23,
+          "approximate": true,
+          "source": "https://sf6-lab.net/fighters/ehonda/combo#source-guide-2"
+        },
+        {
+          "input": "5MP → DRC → 5MP → 5HP → 大砲 → 四股 → 強頭突き",
+          "advantage": 42,
+          "approximate": true,
+          "source": "https://sf6-lab.net/fighters/ehonda/combo#source-guide-2"
+        },
+        {
+          "input": "DI PC or 壁ドン → 5HP(壁ドン時5HK) → 大砲 → 四股 → 頭突き",
+          "advantage": 42,
+          "approximate": true,
+          "condition": "版边",
+          "source": "https://sf6-lab.net/fighters/ehonda/combo#source-guide-2"
+        }
+      ]
+    },
+    "dee-jay": {
+      "name": "Dee Jay",
+      "nameJp": "ディージェイ",
+      "routes": [
+        {
+          "input": "5MP → 5LK → DRC → 2LP → 2HP → 2MP → 強ジャックナイフ",
+          "advantage": 42,
+          "approximate": true,
+          "condition": "地面命中",
+          "source": "https://sf6-lab.net/fighters/deejay/combo#source-guide-2"
+        },
+        {
+          "input": "2HP → 2MP → DRC → 5MP → 2HP → 2MP → 強ジャックナイフ",
+          "advantage": 42,
+          "source": "https://sf6-lab.net/fighters/deejay/combo#source-guide-2"
+        }
+      ]
+    },
+    "manon": {
+      "name": "Manon",
+      "nameJp": "マノン",
+      "routes": [
+        {
+          "input": "5MP → DRC → 2MP → 4HP → 236MP",
+          "advantage": 15,
+          "condition": "中曼舞成功接打击投",
+          "source": "https://shoryu.site/character/manon",
+          "routeSource": "https://sf6-lab.net/fighters/manon/combo#source-guide-0"
+        },
+        {
+          "input": "5MK → DRC → 2MP → 4HP → 236MP",
+          "advantage": 15,
+          "condition": "中曼舞成功接打击投",
+          "source": "https://shoryu.site/character/manon",
+          "routeSource": "https://sf6-lab.net/fighters/manon/combo#source-guide-0"
+        },
+        {
+          "input": "DR → 2MP → 4HP → 236MP",
+          "advantage": 15,
+          "condition": "中曼舞成功接打击投",
+          "source": "https://shoryu.site/character/manon",
+          "routeSource": "https://sf6-lab.net/fighters/manon/combo#source-guide-0"
+        }
+      ]
+    },
+    "marisa": {
+      "name": "Marisa",
+      "nameJp": "マリーザ",
+      "routes": [
+        {
+          "input": "2LK → 2LP → 弱ディマカイルス → 6P派生",
+          "advantage": 31,
+          "source": "https://sf6-lab.net/fighters/marisa/combo#source-guide-1"
+        },
+        {
+          "input": "2LP → 2LP → 弱ディマカイルス → 6P派生",
+          "advantage": 31,
+          "source": "https://sf6-lab.net/fighters/marisa/combo#source-guide-1"
+        },
+        {
+          "input": "5MP → 5MP → 中ディマカイルス → 6P派生",
+          "advantage": 36,
+          "source": "https://sf6-lab.net/fighters/marisa/combo#source-guide-1"
+        }
+      ]
+    },
+    "jp": {
+      "name": "JP",
+      "nameJp": "JP",
+      "routes": [
+        {
+          "input": "2LP ×1~2 → 5LP → 弱ストリボーグ",
+          "advantage": 38,
+          "source": "https://sf6-lab.net/fighters/jp/combo#source-guide-2"
+        },
+        {
+          "input": "2MP → 5LK → 236LP",
+          "advantage": 38,
+          "condition": "收尾首帧打中地面目标，完整命中",
+          "source": "https://shoryu.site/character/jp",
+          "routeSource": "https://sf6-lab.net/fighters/jp/combo#source-guide-2"
+        }
+      ]
+    },
+    "zangief": {
+      "name": "Zangief",
+      "nameJp": "ザンギエフ",
+      "routes": [
+        {
+          "input": "2LK → 5LP → ODダブルラリアット",
+          "advantage": 38,
+          "approximate": true,
+          "source": "https://sf6-lab.net/fighters/zangief/combo#source-guide-2"
+        },
+        {
+          "input": "2LK → 5LP → DRC → 2LP → 3MP → ダブルラリアット",
+          "advantage": 27,
+          "approximate": true,
+          "source": "https://sf6-lab.net/fighters/zangief/combo#source-guide-2"
+        }
+      ]
+    },
+    "lily": {
+      "name": "Lily",
+      "nameJp": "リリー",
+      "routes": [
+        {
+          "input": "2HP → DRC → 4HP → 5MK → 風強スパイア",
+          "advantage": 52,
+          "source": "https://sf6-lab.net/fighters/lily/combo#source-guide-1"
+        },
+        {
+          "input": "4HP → DRC → 4HP → 5MK → 風強スパイア",
+          "advantage": 52,
+          "source": "https://sf6-lab.net/fighters/lily/combo#source-guide-1"
+        },
+        {
+          "input": "6HP → DRC → 4HP → 5MK → 風強スパイア",
+          "advantage": 52,
+          "source": "https://sf6-lab.net/fighters/lily/combo#source-guide-1"
+        }
+      ]
+    },
+    "cammy": {
+      "name": "Cammy",
+      "nameJp": "キャミィ",
+      "routes": [
+        {
+          "input": "2LK → 2LP → 2LP → 236MK",
+          "condition": "中螺旋箭地面命中",
+          "advantage": 26,
+          "source": "https://sf6-genten.com/character/cammy/category/combo"
+        },
+        {
+          "input": "DI PC → 2HP → 5HP → 5HK → 中スパイラルアロー",
+          "advantage": 36,
+          "approximate": true,
+          "condition": "背靠版边",
+          "source": "https://sf6-lab.net/fighters/cammy/combo#source-guide-0"
+        }
+      ]
+    },
+    "rashid": {
+      "name": "Rashid",
+      "nameJp": "ラシード",
+      "routes": [
+        {
+          "input": "2LK → 5LP → 5LP → 中ミキサー",
+          "advantage": 31,
+          "approximate": true,
+          "source": "https://sf6-lab.net/fighters/rashid/combo#source-guide-2"
+        },
+        {
+          "input": "5MP → 5HK TC",
+          "advantage": 42,
+          "source": "https://sf6-lab.net/fighters/rashid/combo#source-guide-8"
+        }
+      ]
+    },
+    "aki": {
+      "name": "A.K.I.",
+      "nameJp": "アキ",
+      "routes": [
+        {
+          "input": "2LP → 2LP → 5LK → 強蛇頭鞭",
+          "advantage": 44,
+          "approximate": true,
+          "source": "https://sf6-lab.net/fighters/aki/combo#source-guide-2"
+        },
+        {
+          "input": "5MK → 5MP → 強蛇頭鞭",
+          "advantage": 44,
+          "source": "https://sf6-lab.net/fighters/aki/combo#source-guide-2"
+        },
+        {
+          "input": "5MP → 紫泡撤",
+          "advantage": 40,
+          "approximate": true,
+          "source": "https://sf6-lab.net/fighters/aki/combo#source-guide-2"
+        }
+      ]
+    },
+    "ed": {
+      "name": "Ed",
+      "nameJp": "エド",
+      "routes": [
+        {
+          "input": "2LP → 5LP → 中サイコブリッツ",
+          "advantage": 39,
+          "approximate": true,
+          "source": "https://sf6-lab.net/fighters/ed/combo#source-guide-2"
+        },
+        {
+          "input": "5MP → 5HP → 強サイコブリッツ",
+          "advantage": 42,
+          "condition": "空中命中",
+          "source": "https://sf6-lab.net/fighters/ed/combo#source-guide-2"
+        }
+      ]
+    },
+    "akuma": {
+      "name": "Akuma",
+      "nameJp": "豪鬼",
+      "routes": [
+        {
+          "input": "2LP → 2LP → 5LK → 強昇龍",
+          "advantage": 30,
+          "approximate": true,
+          "source": "https://sf6-lab.net/fighters/gouki_akuma/combo#source-guide-2"
+        },
+        {
+          "input": "2LP → 2LP → 5LK → 弱竜巻 → 2HK",
+          "advantage": 37,
+          "approximate": true,
+          "source": "https://sf6-lab.net/fighters/gouki_akuma/combo#source-guide-2"
+        },
+        {
+          "input": "2LP → 2LP → 5LK → OD竜巻 → 中昇龍",
+          "advantage": 32,
+          "approximate": true,
+          "source": "https://sf6-lab.net/fighters/gouki_akuma/combo#source-guide-2"
+        }
+      ]
+    },
+    "mbison": {
+      "name": "M.Bison",
+      "nameJp": "ベガ",
+      "routes": [
+        {
+          "input": "2LP → 5LK → 弱バックフィスト",
+          "advantage": 21,
+          "approximate": true,
+          "source": "https://sf6-lab.net/fighters/vega_mbison/combo#source-guide-2"
+        },
+        {
+          "input": "2LK → 5LK → 弱バックフィスト",
+          "advantage": 21,
+          "approximate": true,
+          "source": "https://sf6-lab.net/fighters/vega_mbison/combo#source-guide-2"
+        },
+        {
+          "input": "5MP → 2MP → 中バックフィスト",
+          "advantage": 20,
+          "approximate": true,
+          "source": "https://sf6-lab.net/fighters/vega_mbison/combo#source-guide-2"
+        }
+      ]
+    },
+    "terry": {
+      "name": "Terry",
+      "nameJp": "テリー",
+      "routes": [
+        {
+          "input": "5LK → 中バーンナックル",
+          "advantage": 30,
+          "maxAdvantage": 42,
+          "source": "https://sf6-lab.net/fighters/terry/combo#source-guide-2"
+        },
+        {
+          "input": "2LK → 2LP → 強ライジングタックル",
+          "advantage": 27,
+          "approximate": true,
+          "source": "https://sf6-lab.net/fighters/terry/combo#source-guide-2"
+        }
+      ]
+    },
+    "mai": {
+      "name": "Mai",
+      "nameJp": "不知火舞",
+      "routes": [
+        {
+          "input": "5LK~LK~LK → j.214P",
+          "condition": "无焰强化，飞燕连脚取消后接鼯鼠之舞",
+          "advantage": 41,
+          "source": "https://sf6-genten.com/character/mai"
+        },
+        {
+          "input": "5LK~LK~LK → j.214P",
+          "advantage": 42,
+          "condition": "消耗一格焰强化鼯鼠之舞",
+          "source": "https://sf6-genten.com/character/mai"
+        },
+        {
+          "input": "2MK → DRC → 4HK(1) → 2MP → 214HP → 236LK",
+          "advantage": 30,
+          "condition": "无焰强化",
+          "source": "https://sf6-genten.com/character/mai"
+        },
+        {
+          "input": "2MK → DRC → 4HK(1) → 5LK~LK~LK → j.214P",
+          "advantage": 42,
+          "condition": "无焰强化",
+          "source": "https://sf6-genten.com/character/mai"
+        },
+        {
+          "input": "2MK → 236LK",
+          "advantage": 27,
+          "condition": "无焰强化，地面命中",
+          "source": "https://sf6-genten.com/character/mai"
+        }
+      ]
+    },
+    "elena": {
+      "name": "Elena",
+      "nameJp": "エレナ",
+      "routes": [
+        {
+          "input": "2LP×1~3 → 弱スピンサイズ",
+          "advantage": 34,
+          "approximate": true,
+          "source": "https://sf6-lab.net/fighters/elena/combo#source-guide-2"
+        },
+        {
+          "input": "5MP → 5MP → 中ライノホーン",
+          "advantage": 39,
+          "approximate": true,
+          "condition": "地面命中",
+          "source": "https://sf6-lab.net/fighters/elena/combo#source-guide-2"
+        }
+      ]
+    },
+    "sagat": {
+      "name": "Sagat",
+      "nameJp": "サガト",
+      "routes": [
+        {
+          "input": "2LK → 2LK → 5LP → 中アパカ",
+          "advantage": 27,
+          "approximate": true,
+          "source": "https://sf6-lab.net/fighters/sagat/combo#source-guide-2"
+        },
+        {
+          "input": "5MK → 5HK TC",
+          "advantage": 38,
+          "source": "https://sf6-lab.net/fighters/sagat/combo#source-guide-11"
+        },
+        {
+          "input": "5HP → 5HK TC",
+          "advantage": 39,
+          "source": "https://sf6-lab.net/fighters/sagat/combo#source-guide-11"
+        }
+      ]
+    },
+    "c-viper": {
+      "name": "C. Viper",
+      "nameJp": "C. ヴァイパー",
+      "routes": [
+        {
+          "input": "2LP×2~3 → 5LK → 強サンダー → トレース",
+          "advantage": 25,
+          "maxAdvantage": 26,
+          "approximate": true,
+          "source": "https://sf6-lab.net/fighters/cviper/combo#source-guide-2"
+        },
+        {
+          "input": "2HP → ODセイスモ → 2HK",
+          "advantage": 42,
+          "approximate": true,
+          "source": "https://sf6-lab.net/fighters/cviper/combo#source-guide-2"
+        }
+      ]
+    },
+    "alex": {
+      "name": "Alex",
+      "nameJp": "アレックス",
+      "routes": [
+        {
+          "input": "5LP×2 → 強エアニースマッシュ",
+          "advantage": 29,
+          "approximate": true,
+          "source": "https://sf6-lab.net/fighters/alex/combo#source-guide-2"
+        },
+        {
+          "input": "5LP×2 → ODエアニースマッシュ",
+          "advantage": 27,
+          "source": "https://sf6-lab.net/fighters/alex/combo#source-guide-2"
+        }
+      ]
+    },
+    "ingrid": {
+      "name": "Ingrid",
+      "nameJp": "イングリッド",
+      "routes": [
+        {
+          "input": "2LK → 5LP → 5LK → 236MK",
+          "advantage": 38,
+          "condition": "收尾首帧打中地面目标，完整命中",
+          "source": "https://shoryu.site/character/ingrid",
+          "routeSource": "https://sf6-lab.net/fighters/ingrid/combo#source-guide-3"
+        },
+        {
+          "input": "5MP → 5MK → 236MK",
+          "advantage": 38,
+          "condition": "收尾首帧打中地面目标，完整命中",
+          "source": "https://shoryu.site/character/ingrid",
+          "routeSource": "https://sf6-lab.net/fighters/ingrid/combo#source-guide-3"
+        },
+        {
+          "input": "2MP → 5LK → 236MK",
+          "advantage": 38,
+          "condition": "收尾首帧打中地面目标，完整命中",
+          "source": "https://shoryu.site/character/ingrid",
+          "routeSource": "https://sf6-lab.net/fighters/ingrid/combo#source-guide-3"
+        }
+      ]
+    },
+    "yasmine": {
+      "name": "Yasmine",
+      "nameJp": "ヤスミン",
+      "routes": [
+        {
+          "input": "2LP → 5LP・5LP TC → 中ダロイ → アロン",
+          "advantage": 30,
+          "source": "https://sf6-lab.net/fighters/yasmine/combo#source-guide-3"
+        },
+        {
+          "input": "2LP → 5LP・5LP → 弱ダロイ → 強化アロン",
+          "advantage": 42,
+          "condition": "Bayani 状态",
+          "source": "https://sf6-lab.net/fighters/yasmine/combo#source-guide-3"
+        },
+        {
+          "input": "2MP → 強ダロイ → アロン",
+          "advantage": 44,
+          "source": "https://sf6-lab.net/fighters/yasmine/combo#source-guide-3"
+        },
+        {
+          "input": "2MP → ODタリム → 5HP → 強リパ",
+          "advantage": 20,
+          "maxAdvantage": 21,
+          "approximate": true,
+          "source": "https://sf6-lab.net/fighters/yasmine/combo#source-guide-3"
+        },
+        {
+          "input": "2MK → DRC → 2MP → 2HP → 強ダロイ → アロン",
+          "advantage": 44,
+          "source": "https://sf6-lab.net/fighters/yasmine/combo#source-guide-3"
+        },
+        {
+          "input": "2MK → DRC → 2MP → 2HP → 強タリム",
+          "advantage": 37,
+          "source": "https://sf6-lab.net/fighters/yasmine/combo#source-guide-3"
+        },
+        {
+          "input": "j.HP → 2HP → 強ダロイ → アロン",
+          "advantage": 44,
+          "source": "https://sf6-lab.net/fighters/yasmine/combo#source-guide-3"
+        },
+        {
+          "input": "j.HP → 2HP → 強タリム",
+          "advantage": 37,
+          "source": "https://sf6-lab.net/fighters/yasmine/combo#source-guide-3"
+        }
+      ]
+    },
+    "arjun": {
+      "name": "Arjun",
+      "nameJp": "アルジュン",
+      "routes": [
+        {
+          "input": "5LP 2~3発 → DRC → 2LP → 5MK → 弱 厳酷な岩肩",
+          "advantage": 60,
+          "source": "https://sf6-genten.com/article/arjun-combo-starter-list-tec"
+        },
+        {
+          "input": "2LP(カウンター以上) → 5MK → 弱 厳酷な岩肩",
+          "advantage": 60,
+          "source": "https://sf6-genten.com/article/arjun-combo-starter-list-tec"
+        },
+        {
+          "input": "2LP(カウンター以上) → 5MK → OD 神気の巨巌(溜め版)",
+          "advantage": 42,
+          "source": "https://sf6-genten.com/article/arjun-combo-starter-list-tec",
+          "condition": "版边"
+        },
+        {
+          "input": "5MP → OD 大義の巨腕 → 追撃",
+          "advantage": 74,
+          "source": "https://sf6-genten.com/article/arjun-combo-starter-list-tec"
+        },
+        {
+          "input": "5MP → 神気の巨巌(溜め)",
+          "advantage": 42,
+          "source": "https://sf6-genten.com/article/arjun-combo-starter-list-tec"
+        },
+        {
+          "input": "5HK(パニッシュカウンター) → ドライブラッシュ → 2HP → OD 神気の巨巌(弱または中) → 弱 厳酷な岩肩 → 不撓の警衛 → 倫理の崩壊",
+          "advantage": 56,
+          "source": "https://sf6-genten.com/article/arjun-combo-starter-list-tec"
+        },
+        {
+          "input": "裸DR → 5HK(パニッシュカウンター) → 遅らせ 2HK → OD 神気の巨巌(弱または中) → 弱 厳酷な岩肩 → 不撓の警衛 → 倫理の崩壊",
+          "advantage": 56,
+          "source": "https://sf6-genten.com/article/arjun-combo-starter-list-tec"
+        },
+        {
+          "input": "5HK(パニッシュカウンター) → 無情の拳(ホールド) → 強 神気の巨巌 → 強 厳酷な岩肩 → 不撓の警衛 → 倫理の崩壊",
+          "advantage": 56,
+          "source": "https://sf6-genten.com/article/arjun-combo-starter-list-tec"
+        },
+        {
+          "input": "2HK(パニッシュカウンター) → 強 大義の巨腕 → 追撃",
+          "advantage": 75,
+          "source": "https://sf6-genten.com/article/arjun-combo-starter-list-tec"
+        }
+      ]
+    }
+  }
+}
