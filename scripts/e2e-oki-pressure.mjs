@@ -573,6 +573,28 @@ try {
     assert.match(await page.$eval('[data-kind="overhead"]', node => node.innerText), /6MK[\s\S]*暂无可确认的击倒收尾/);
   });
 
+  await check('Luke light Flash Knuckle remains a hit confirm finisher without being recommended at -12F', async () => {
+    await page.setViewport({ width: 1440, height: 1000, deviceScaleFactor: 1 });
+    await page.goto(`${report.url}?character=luke&move=214LP&advantage=36`);
+    await page.waitForFunction(() => document.querySelector('.knockdown-card.active .move-input')?.textContent === '214LP'
+      && document.querySelector('.loop-header strong')?.textContent === '+36F');
+    if (await page.$eval('.corner-filter input', node => node.checked)) await page.click('.corner-filter input');
+    if (await page.$eval('.safe-bait-filter input', node => node.checked)) await page.click('.safe-bait-filter input');
+    await fill('.auto-match-search-input', '214LP');
+    const match = await page.$$eval('.oki-results-table .result-row-auto', rows => rows.find(row =>
+      row.querySelector('.combo-prefix')?.textContent.includes('2LP×2') && row.querySelector('.oki-combo-primary .move-input')?.textContent.trim() === '214LP'
+    )?.children[9]?.textContent.trim());
+    assert.equal(match, '-12');
+
+    const checkMash = '[data-kind="checkMash"]';
+    assert.doesNotMatch(await page.$eval(`${checkMash} .loop-setup`, node => node.innerText), /→ 214LP$/);
+    assert.match(await page.$eval(checkMash, node => node.innerText), /命中续连\s+2LK → 2LP → 214LP/);
+    const onBlock = await page.$eval(`${checkMash} .loop-on-block`, node => node.innerText);
+    assert.match(onBlock, /^被防 [+-]?\d+F$/);
+    assert.ok(Number(onBlock.match(/[+-]?\d+/)[0]) >= -3, onBlock);
+    await screenshot('desktop-luke-safe-loop.png', '.oki-loop-recommendations');
+  });
+
   await check('no visible UI errors, console errors or failed HTTP requests', async () => {
     const uiErrors = await page.$$eval('[role="alert"], .error-section, .toast-error', nodes => nodes
       .filter(node => node.getClientRects().length).map(node => node.textContent.trim()));

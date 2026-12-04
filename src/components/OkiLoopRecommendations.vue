@@ -15,10 +15,10 @@ const props = defineProps<{
 defineEmits<{ selectKnockdown: [preset: OkiKnockdownPreset] }>();
 
 const labels = {
-  strikeThrow: { title: '打投二择', when: '贴身时，同一前置接打或投', empty: '暂无可共用前置的打投组合。' },
-  checkMash: { title: '打乱动', when: '抢先截住起身普通技', empty: '暂无能抢先命中的推荐。' },
+  strikeThrow: { title: '打投二择', when: '贴身时，同一前置接打或投', empty: '暂无被防至少 -3F 的打投组合。' },
+  checkMash: { title: '打乱动', when: '抢先截住起身普通技', empty: '暂无能截住抢招且被防至少 -3F 的路线。' },
   baitReversal: { title: '防凹', when: '挡住可格挡的起身无敌技再确反', empty: '' },
-  overhead: { title: '打中段', when: '抓习惯起身蹲防的对手', empty: '暂无已识别且时机成立的中段。' },
+  overhead: { title: '打中段', when: '抓习惯起身蹲防的对手', empty: '暂无满足时机且被防至少 -3F 的中段。' },
 };
 
 function enderLabel({ preset }: OkiLoopEnder): string {
@@ -56,6 +56,9 @@ function repeatsKnockdown({ preset }: OkiLoopEnder): boolean {
             <template v-if="card.throwSetup">打　</template>{{ card.setup }}
           </p>
           <p v-if="card.throwSetup" class="loop-setup">{{ card.throwSetup }}</p>
+          <p v-if="card.onBlock !== undefined" class="loop-description loop-on-block">
+            被防 {{ card.onBlock > 0 ? '+' : '' }}{{ card.onBlock }}F
+          </p>
           <p v-if="card.cornerOnly" class="loop-condition">版边限定</p>
           <template v-if="card.followUp">
             <p class="loop-conversion">

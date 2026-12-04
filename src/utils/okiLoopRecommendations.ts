@@ -1,6 +1,8 @@
 import type { ComboGuide, Move, PracticeCombo } from '../types';
 import { getOkiKnockdownPresets, type OkiKnockdownPreset } from './okiPressure';
 
+const MIN_RECOMMENDED_BLOCK_ADVANTAGE = -3;
+
 // Grounded overheads identified in the frame-data notes or character practice routes.
 const overheadInputs: Readonly<Record<string, readonly string[]>> = {
   aki: ['3MP'], akuma: ['6MP'], alex: ['6MP'], blanka: ['6MP'],
@@ -50,6 +52,7 @@ interface Option {
 export interface OkiLoopRecommendation {
   kind: 'strikeThrow' | 'checkMash' | 'baitReversal' | 'overhead';
   setup?: string;
+  onBlock?: number;
   cornerOnly?: boolean;
   throwSetup?: string;
   throwEnder?: OkiLoopEnder;
@@ -121,6 +124,8 @@ export function getOkiLoopRecommendations(params: {
   const checkMash: Option[] = [];
   const overhead: Option[] = [];
   for (const strike of strikes) {
+    if (strike.onBlock === null || strike.onBlock < MIN_RECOMMENDED_BLOCK_ADVANTAGE) continue;
+
     const { move } = strike;
     const isOverhead = isOkiGroundOverhead(characterId, move);
     const input = normalizeInput(move.input);
@@ -183,6 +188,7 @@ export function getOkiLoopRecommendations(params: {
     return {
       kind,
       setup: best?.option.setup,
+      onBlock: best?.option.strike?.onBlock ?? undefined,
       cornerOnly: kind === 'baitReversal' ? bait.cornerOnly : best?.option.strike?.cornerOnly,
       throwSetup: kind === 'strikeThrow' ? best?.option.strike?.throwSetup : undefined,
       throwEnder: kind === 'strikeThrow' && best && normalThrow ? endersByMove.get(normalThrow) : undefined,
