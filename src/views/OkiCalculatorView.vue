@@ -1,8 +1,7 @@
 <script setup lang="ts">
 import { ref, computed, onMounted, watch } from 'vue';
 import { useRoute } from 'vue-router';
-import { SF6_CHARACTERS, type Move, type FrameData, type CharacterStats, type ComboGuide, type ComboKnockdownData } from '../types';
-import comboKnockdownData from '../data/combo-knockdowns.json';
+import { SF6_CHARACTERS, type Move, type FrameData, type CharacterStats, type ComboGuide } from '../types';
 import { calculateTradeAdvantage, parseHitstun, getEffectiveHitstun } from '../utils/trade';
 import { calculateMoveStats, parseFrameValue } from '../utils/gapCalculator';
 import { buildOkiResultKeyBase, getUniqueOkiResultKey } from '../utils/okiResultKey';
@@ -359,7 +358,6 @@ const moveSearchQuery = ref('');
 const autoMatchSearchQuery = ref(''); // New: Search query for auto match results
 const knockdownSearchQuery = ref('');
 const showAllKnockdownPresets = ref(false);
-const showAllComboKnockdowns = ref(false);
 const showAllAutoResults = ref(false);
 const showResultTimeline = ref(false);
 const showThrowTimeline = ref(false);
@@ -399,7 +397,6 @@ const baitInitiatorSearchQuery = ref('');
 const showBaitInitiatorDropdown = ref(false);
 
 const KNOCKDOWN_PRESET_PREVIEW_COUNT = 12;
-const COMBO_KNOCKDOWN_PREVIEW_COUNT = 6;
 const MOBILE_RESULT_PREVIEW_COUNT = 12;
 
 function stepAltExtraDelay(val: number) {
@@ -563,34 +560,6 @@ const throwFirstActiveMax = computed(() => {
 
 // Knockdown moves
 const knockdownMoves = computed(() => attackerFrameData.value?.moves.flatMap(getOkiKnockdownPresets) ?? []);
-const comboKnockdownCatalog: ComboKnockdownData = comboKnockdownData;
-const attackerCharacters = [
-  ...SF6_CHARACTERS,
-  ...Object.entries(comboKnockdownCatalog.characters)
-    .filter(([id]) => !SF6_CHARACTERS.some(character => character.id === id))
-    .map(([id, { name, nameJp }]) => ({ id, name, nameJp })),
-];
-const comboKnockdowns = computed(() => (comboKnockdownCatalog.characters[attackerCharId.value]?.routes ?? [])
-  .map(route => {
-    const advantages: OkiKnockdownPreset['advantages'] = [
-      route.advantage,
-      ...Array.from({ length: (route.maxAdvantage ?? route.advantage) - route.advantage }, (_, index) => route.advantage + index + 1),
-    ];
-    const preset: OkiKnockdownPreset = { name: route.condition ?? '连段', input: route.input, advantages };
-    return { route, preset, frames: formatOkiKnockdownAdvantages(advantages) };
-  }));
-function normalizeKnockdownSearch(text: string) {
-  return text.normalize('NFKC').toLowerCase().replace(/取消绿冲|绿冲/g, 'drc').replace(/[\s→>+]/g, '');
-}
-const matchingComboKnockdowns = computed(() => {
-  const query = normalizeKnockdownSearch(knockdownSearchQuery.value);
-  return comboKnockdowns.value.filter(({ route, frames, preset }) =>
-    [route.input, route.condition ?? '', frames, ...preset.advantages.map(String)]
-      .some(field => normalizeKnockdownSearch(field).includes(query)));
-});
-const visibleComboKnockdowns = computed(() => showAllComboKnockdowns.value || knockdownSearchQuery.value.trim()
-  ? matchingComboKnockdowns.value
-  : matchingComboKnockdowns.value.slice(0, COMBO_KNOCKDOWN_PREVIEW_COUNT));
 
 const memoryKnockdowns = computed<OkiMemoryKnockdown[]>(() => [
   ...knockdownMoves.value.flatMap(move => move.advantages.map(advantage => ({
@@ -603,11 +572,6 @@ const memoryKnockdowns = computed<OkiMemoryKnockdown[]>(() => [
     input: move.input,
     advantage: move.frames,
   })),
-  ...comboKnockdowns.value.flatMap(({ route, preset }) => preset.advantages.map(advantage => ({
-    name: '连段',
-    input: route.input,
-    advantage,
-  }))),
 ]);
 
 const filteredKnockdownMoves = computed(() => {
@@ -2841,9 +2805,7 @@ async function loadCharacterData(role: 'attacker' | 'defender', charId: string) 
     const loader = characterModules[path];
 
     if (!loader) {
-      if (role !== 'attacker' || !comboKnockdownCatalog.characters[charId]) {
-        console.error(`Character data not found for: ${charId}`);
-      }
+      console.error(`Character data not found for: ${charId}`);
       if (role === 'attacker') attackerFrameData.value = null;
       else defenderFrameData.value = null;
       return;
@@ -2889,13 +2851,12 @@ watch(attackerCharId, (newVal) => {
   useCustomKnockdown.value = false;
   comboChain.value = [];
   knockdownSearchQuery.value = '';
-  showAllComboKnockdowns.value = false;
   loadCharacterData('attacker', newVal);
 });
 
 watch(() => route.query, ({ character }, previousQuery) => {
   if (route.name !== 'oki') return;
-  if (typeof character === 'string' && attackerCharacters.some(char => char.id === character)) {
+  if (typeof character === 'string' && SF6_CHARACTERS.some(char => char.id === character)) {
     attackerCharId.value = character;
   } else if (previousQuery?.character) {
     attackerCharId.value = '';
@@ -3397,7 +3358,7 @@ function formatFrameDelta(val: number): string {
           <label class="block text-sm font-medium mb-1">攻击方 (Attacker)</label>
           <select v-model="attackerCharId" class="character-select">
             <option value="">-- 选择角色 --</option>
-            <option v-for="char in attackerCharacters" :key="char.id" :value="char.id">
+            <option v-for="char in SF6_CHARACTERS" :key="char.id" :value="char.id">
               {{ char.name }} {{ char.nameJp ? `(${char.nameJp})` : '' }}
             </option>
           </select>
@@ -3419,14 +3380,14 @@ function formatFrameDelta(val: number): string {
     </div>
 
     <!-- Step 2: Knockdown -->
-    <section v-else-if="attackerFrameData || comboKnockdowns.length" class="oki-section">
+    <section v-else-if="attackerFrameData" class="oki-section">
       <h2 class="section-title">
         <span class="step-number">2</span>
         击倒数据
       </h2>
 
       <!-- Custom Moves Section -->
-      <div v-if="attackerFrameData" class="custom-moves-section">
+      <div class="custom-moves-section">
         <div class="custom-form">
             <h3 class="subsection-title">自定义招式</h3>
             <div class="form-row">
@@ -3456,12 +3417,16 @@ function formatFrameDelta(val: number): string {
         </div>
       </div>
 
+      <div class="section-divider">
+        <span>预设数据 (Presets)</span>
+      </div>
+
       <div class="preset-toolbar">
         <input
           type="text"
           v-model="knockdownSearchQuery"
           class="preset-search-input"
-          placeholder="搜索招式 / 连段 / 帧数"
+          placeholder="搜索击倒招式 / 指令 / 帧数..."
         />
         <button
           v-if="knockdownSearchQuery"
@@ -3473,45 +3438,6 @@ function formatFrameDelta(val: number): string {
         </button>
       </div>
 
-      <template v-if="visibleComboKnockdowns.length">
-        <div class="section-divider">
-          <span>常用连段击倒</span>
-          <a :href="comboKnockdownCatalog.battlePatchSource" target="_blank" rel="noopener noreferrer">
-            {{ comboKnockdownCatalog.battlePatch }} 对战补丁
-          </a>
-        </div>
-        <div class="knockdown-grid combo-knockdown-grid">
-          <div v-for="{ route, preset, frames } in visibleComboKnockdowns"
-            :key="`${route.input}|${route.condition ?? ''}`" class="combo-knockdown-entry">
-            <button type="button" :class="['knockdown-card', { active: isSelectedKnockdown(preset) }]"
-              :aria-pressed="isSelectedKnockdown(preset)" :disabled="!attackerFrameData"
-              @click="selectKnockdownMove(preset)">
-              <span class="move-input">{{ route.input }}</span>
-              <span v-if="route.condition" class="combo-knockdown-condition">{{ route.condition }}</span>
-              <span class="move-advantage">{{ route.approximate ? '约 ' : '' }}{{ frames }}</span>
-            </button>
-            <div class="combo-knockdown-sources">
-              <template v-if="route.routeSource">
-                <a :href="route.routeSource" target="_blank" rel="noopener noreferrer">连段来源</a>
-                <a :href="route.source" target="_blank" rel="noopener noreferrer">按收尾推算</a>
-              </template>
-              <a v-else :href="route.source" target="_blank" rel="noopener noreferrer">来源</a>
-            </div>
-          </div>
-        </div>
-        <button v-if="!hasKnockdownPresetFilter && comboKnockdowns.length > COMBO_KNOCKDOWN_PREVIEW_COUNT"
-          type="button" class="show-more-btn" :aria-expanded="showAllComboKnockdowns"
-          @click="showAllComboKnockdowns = !showAllComboKnockdowns">
-          {{ showAllComboKnockdowns ? '收起连段' : `查看更多连段（${comboKnockdowns.length} 条）` }}
-        </button>
-      </template>
-      <p v-if="!attackerFrameData" class="combo-knockdown-condition">该角色暂无计算起身压制所需的招式帧数据。</p>
-      <div v-if="!attackerFrameData && !visibleComboKnockdowns.length" class="empty-inline">没有匹配的连段击倒预设</div>
-
-      <template v-if="attackerFrameData">
-      <div class="section-divider">
-        <span>招式击倒</span>
-      </div>
       <div class="custom-knockdown-row">
         <button :class="['custom-kd-btn', { active: useCustomKnockdown }]" @click="enableCustomKnockdown">
           快速自定义 (数字)
@@ -3540,7 +3466,7 @@ function formatFrameDelta(val: number): string {
           <option v-for="advantage in selectedKnockdownMove.advantages" :key="advantage" :value="advantage">+{{ advantage }}F</option>
         </select>
       </label>
-      <div v-if="filteredKnockdownMoves.length === 0 && !visibleComboKnockdowns.length" class="empty-inline">
+      <div v-if="filteredKnockdownMoves.length === 0" class="empty-inline">
         没有匹配的击倒预设
       </div>
       <button
@@ -3559,7 +3485,6 @@ function formatFrameDelta(val: number): string {
       >
         收起预设
       </button>
-      </template>
     </section>
 
     <!-- Step 3: Combo Builder -->
@@ -6279,37 +6204,6 @@ function formatFrameDelta(val: number): string {
 .knockdown-card .move-advantage {
   color: var(--color-positive);
   font-weight: 600;
-}
-
-.combo-knockdown-grid {
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
-}
-
-.combo-knockdown-entry {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  gap: 0.25rem;
-}
-
-.combo-knockdown-entry .knockdown-card {
-  flex: 1;
-  overflow-wrap: anywhere;
-}
-
-.combo-knockdown-entry .knockdown-card:disabled {
-  cursor: default;
-}
-
-.combo-knockdown-condition, .combo-knockdown-sources {
-  font-size: var(--font-size-xs);
-  color: var(--color-text-muted);
-}
-
-.combo-knockdown-sources {
-  display: flex;
-  justify-content: flex-end;
-  gap: 0.75rem;
 }
 
 /* Opponent Info */

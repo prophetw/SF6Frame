@@ -170,19 +170,3 @@ export interface ComboGuide {
     rush: PracticeRoutes;
     pressure: { input: string; when: string; source: GuideSource }[];
 }
-
-export interface ComboKnockdownRoute {
-    input: string;
-    advantage: number;
-    maxAdvantage?: number;
-    approximate?: boolean;
-    condition?: string;
-    source: string;
-    routeSource?: string;
-}
-
-export interface ComboKnockdownData {
-    battlePatch: string;
-    battlePatchSource: string;
-    characters: Record<string, { name: string; nameJp: string; routes: ComboKnockdownRoute[] }>;
-}
