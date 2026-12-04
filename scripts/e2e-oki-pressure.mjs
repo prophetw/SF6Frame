@@ -61,6 +61,18 @@ async function screenshot(name, selector) {
   report.screenshots.push(name);
 }
 
+async function openLoopAlternative(card, setup) {
+  const alternatives = `${card} .loop-alternatives`;
+  if (!await page.$eval(alternatives, node => node.open)) await page.click(`${alternatives} > summary`);
+  await page.waitForSelector(`${alternatives} ul`);
+  const index = await page.$$eval(`${alternatives} li`, (items, expected) => items.findIndex(item =>
+    item.querySelector('.loop-setup')?.textContent.trim() === expected), setup);
+  assert.ok(index >= 0, `Missing alternative: ${setup}`);
+  const route = `${alternatives} li:nth-child(${index + 1}) > details`;
+  if (!await page.$eval(route, node => node.open)) await page.click(`${route} > summary`);
+  return route;
+}
+
 try {
   server = await createServer({ root, logLevel: 'error', server: { host: '127.0.0.1', port: 0 } });
   await server.listen();
@@ -606,9 +618,13 @@ try {
 
     await page.click(midscreen);
     assert.equal(await page.$eval(midscreen, node => node.getAttribute('aria-pressed')), 'true');
-    assert.equal(await page.$eval(`${checkMash} .loop-setup`, node => node.innerText), '前冲 + 绿冲 → 2MP');
-    assert.equal(await page.$eval(`${checkMash} .loop-on-block`, node => node.innerText), '被防 +6F');
-    assert.match(await page.$eval(checkMash, node => node.innerText), /命中续连\s+2LP → 214LP[\s\S]*重复本轮/);
+    assert.equal(await page.$eval(`${checkMash} .loop-setup`, node => node.innerText), '前冲 → 6HP');
+    assert.equal(await page.$eval(`${checkMash} .loop-on-block`, node => node.innerText), '被防 -1F');
+    const alternatives = `${checkMash} .loop-alternatives`;
+    const rush = await openLoopAlternative(checkMash, '前冲 + 绿冲 → 2MP');
+    const rushRoute = await page.$eval(rush, node => node.innerText);
+    assert.match(rushRoute, /被防 \+6F[\s\S]*消耗斗气[\s\S]*命中续连\s+2LP → 214LP[\s\S]*重复本轮/);
+    await page.click(`${alternatives} > summary`);
     assert.match(await page.$eval('[data-kind="baitReversal"] .loop-setup', node => node.innerText), /前冲x2 → 按住后防御/);
     assert.doesNotMatch(await page.$eval('.loop-grid', node => node.innerText), /版边限定|Stand HK/);
     assert.match(await page.$eval('.loop-footnote', node => node.innerText), /后受身的命中距离待实测/);
@@ -640,7 +656,7 @@ try {
     await page.click(free);
     assert.equal(await page.$eval(`${checkMash} .loop-setup`, node => node.innerText), '前冲 → 前走 13F → 2LK');
     await page.click('.loop-midscreen-switch [data-mode="unrestricted"]');
-    assert.equal(await page.$eval(`${checkMash} .loop-setup`, node => node.innerText), '前冲 + 绿冲 → 2MP');
+    assert.equal(await page.$eval(`${checkMash} .loop-setup`, node => node.innerText), '前冲 → 6HP');
     await page.click(corner);
     assert.equal(await page.$('.loop-midscreen-switch'), null);
     assert.equal(await page.$eval(`${checkMash} .loop-setup`, node => node.innerText), cornerSetup);
@@ -680,6 +696,30 @@ try {
     await fill('.custom-kd-input input', 28);
     assert.equal(await page.$(`${overhead} .loop-trade`), null);
     assert.equal(await page.$eval(`${overhead} .loop-setup`, node => node.innerText), '绿冲 → 6MP');
+  });
+
+  await check('Ryu recommends the meterless 6HP loop and exposes Denjin as a resource-labeled alternative', async () => {
+    await page.setViewport({ width: 1440, height: 1000, deviceScaleFactor: 1 });
+    await page.goto(`${report.url}?character=ryu&move=623HP&advantage=37`);
+    await page.waitForFunction(() => document.querySelector('.loop-header p strong')?.textContent === '+37F');
+    const checkMash = '[data-kind="checkMash"]';
+    const primary = `${checkMash} > .loop-route`;
+    const alternatives = `${checkMash} .loop-alternatives`;
+    assert.equal(await page.$eval(`${primary} .loop-setup`, node => node.innerText), '前冲 → 6HP');
+    assert.equal(await page.$eval(`${primary} .loop-on-block`, node => node.innerText), '被防 +3F');
+    assert.match(await page.$eval(primary, node => node.innerText), /2MP → 623HP[\s\S]*重复本轮/);
+    assert.equal(await page.$(`${primary} .loop-resources`), null);
+    assert.equal(await page.$eval(alternatives, node => node.open), false);
+    const denjinRoute = await openLoopAlternative(checkMash, '前冲 → D.214PP');
+    const denjin = await page.$eval(denjinRoute, node => node.innerText);
+    assert.match(denjin, /被防 \+5F[\s\S]*需电刃蓄力[\s\S]*消耗斗气[\s\S]*D\.214PP \+87F/);
+    await screenshot('desktop-ryu-oki-alternatives.png', checkMash);
+
+    await page.setViewport({ width: 390, height: 844, deviceScaleFactor: 1 });
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    await page.click('.loop-midscreen-switch [data-mode="meterless"]');
+    assert.equal(await page.$eval(`${primary} .loop-setup`, node => node.innerText), '前冲 → 6HP');
+    assert.doesNotMatch(await page.$eval('.loop-grid', node => node.innerText), /D\.214|需电刃蓄力|消耗斗气/);
   });
 
   await check('no visible UI errors, console errors or failed HTTP requests', async () => {

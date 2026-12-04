@@ -5,6 +5,8 @@ const MIN_RECOMMENDED_BLOCK_ADVANTAGE = -3;
 
 export type OkiLoopPosition = 'corner' | 'midscreen';
 export type OkiLoopMidscreenMode = 'unrestricted' | 'meterless' | 'directDash';
+export type OkiLoopKind = 'strikeThrow' | 'checkMash' | 'baitReversal' | 'overhead';
+export type OkiLoopResource = 'drive' | 'super' | 'denjin';
 
 // Grounded overheads identified in the frame-data notes or character practice routes.
 const overheadInputs: Readonly<Record<string, readonly string[]>> = {
@@ -38,8 +40,10 @@ export interface OkiLoopTrade {
 export interface OkiLoopStrike {
   move: Move;
   setup: string;
+  prefixInput?: string;
   driveRush: boolean;
   cornerOnly: boolean;
+  manualTiming?: boolean;
   hitFrame: number;
   meatyBonus: number;
   onBlock: number | null;
@@ -54,6 +58,7 @@ export interface OkiLoopEnder {
 
 interface FollowUp {
   ender: OkiLoopEnder;
+  resources: OkiLoopResource[];
   combo?: PracticeCombo;
   continuation?: string;
   variableContact?: boolean;
@@ -61,13 +66,14 @@ interface FollowUp {
 
 interface Option {
   setup: string;
+  resources: OkiLoopResource[];
   followUps: FollowUp[];
   strike?: OkiLoopStrike;
 }
 
-export interface OkiLoopRecommendation {
-  kind: 'strikeThrow' | 'checkMash' | 'baitReversal' | 'overhead';
-  setup?: string;
+export interface OkiLoopRoute {
+  setup: string;
+  resources: OkiLoopResource[];
   onBlock?: number;
   trade?: OkiLoopTrade;
   cornerOnly?: boolean;
@@ -76,22 +82,43 @@ export interface OkiLoopRecommendation {
   followUp?: FollowUp;
 }
 
+export interface OkiLoopRecommendation {
+  kind: OkiLoopKind;
+  primary?: OkiLoopRoute;
+  alternatives: OkiLoopRoute[];
+}
+
 function normalizeInput(input: string): string {
   return input.toUpperCase().replace(/\s+/g, '');
 }
 
-function usesMeterNotation(input: string): boolean {
+function getInputResources(input: string): OkiLoopResource[] {
+  const resources: OkiLoopResource[] = [];
+  const denjin = /^(?:D\.|DENJIN)/.test(input);
+  const command = input.replace(/^(?:D\.|DENJIN)/, '');
+  if (denjin) resources.push('denjin');
+  if (/\b(?:SA[123]|CA)\b/.test(command) || /^(?:J\.)?(?:214214|236236|646|720|360\+KK)/.test(command)) {
+    resources.push('super');
+  }
   // OD rows can share the regular move's name, so also check the recorded command.
-  return /\b(?:DRC?|SA[123]|CA|DI)\b|绿冲|^OD/.test(input)
-    || /^(?:[1-9])?(?:HPHK|MPMK)/.test(input)
-    || /(?:^|~)(?:J\.)?(?:\d|\[|\])+(?:P{2,3}|K{2,3})(?=$|[~(\]])/.test(input)
-    || /(?:^|~)(?:PPP|KKK)(?=$|~)/.test(input)
-    || /^(?:J\.)?(?:214214|236236|646|720|360\+KK)/.test(input);
+  if (!resources.includes('super') && (/\b(?:DRC?|DI)\b|绿冲|^OD/.test(command)
+    || /^(?:[1-9])?(?:HPHK|MPMK)/.test(command)
+    || /(?:^|~)(?:J\.)?(?:\d|\[|\])+(?:P{2,3}|K{2,3})(?=$|[~(\]])/.test(command)
+    || /(?:^|~)(?:PPP|KKK)(?=$|~)/.test(command))) {
+    resources.push('drive');
+  }
+  return resources;
 }
 
-export function okiMoveUsesMeter(move: Move): boolean {
-  return move.category === 'super' || /\b(?:OD|Overdrive|Drive Rush|Drive Impact|Drive Reversal)\b/i.test(move.name)
-    || usesMeterNotation(normalizeInput(move.input));
+export function getOkiMoveResources(move: Move): OkiLoopResource[] {
+  const resources = new Set(getInputResources(normalizeInput(move.input)));
+  if (move.category === 'super') resources.add('super');
+  else if (/\b(?:OD|Overdrive|Drive Rush|Drive Impact|Drive Reversal)\b/i.test(move.name)) resources.add('drive');
+  return [...resources];
+}
+
+function compareResources(a: OkiLoopResource[], b: OkiLoopResource[]): number {
+  return Number(a.includes('denjin')) - Number(b.includes('denjin')) || a.length - b.length;
 }
 
 function getGroundedEnder(move: Move): OkiLoopEnder | undefined {
@@ -109,18 +136,12 @@ function getEnderKey(preset: OkiKnockdownPreset, advantage = preset.advantages[0
   return JSON.stringify([preset.name, preset.input, advantage]);
 }
 
-function getComboFollowUp(combo: PracticeCombo, enders: Map<string, OkiLoopEnder[]>): FollowUp | undefined {
-  const last = normalizeInput(combo.input.split('→').pop() ?? '');
-  const [ender, ambiguous] = enders.get(last) ?? [];
-  if (ender && !ambiguous) return { combo, ender };
-}
-
 export function getOkiLoopRecommendations(params: {
   characterId: string;
   moves: Move[];
   guide: ComboGuide | null;
   strikes: OkiLoopStrike[];
-  bait: { setup: string; cornerOnly: boolean };
+  bait: { setup: string; cornerOnly: boolean; action?: Pick<OkiLoopStrike, 'move' | 'driveRush' | 'prefixInput'> };
   position: OkiLoopPosition;
   midscreenMode: OkiLoopMidscreenMode;
   currentKnockdown: OkiKnockdownPreset | null;
@@ -128,26 +149,41 @@ export function getOkiLoopRecommendations(params: {
 }): { fixedEnder?: OkiLoopEnder; recommendations: OkiLoopRecommendation[] } {
   const { characterId, moves, guide, strikes, bait, position, midscreenMode, currentKnockdown, wakeupFrame } = params;
   const meterless = position === 'midscreen' && midscreenMode !== 'unrestricted';
-  const directDash = position === 'midscreen' && midscreenMode === 'directDash';
   const enders = new Map<string, OkiLoopEnder[]>();
   const endersByMove = new Map<Move, OkiLoopEnder>();
+  const resourceInputs = new Map<string, Set<OkiLoopResource>>();
   for (const move of moves) {
+    const input = normalizeInput(move.input);
+    const resources = getOkiMoveResources(move);
+    if (resources.length) resourceInputs.set(input, new Set([...(resourceInputs.get(input) ?? []), ...resources]));
     const ender = getGroundedEnder(move);
     if (!ender) continue;
-    const input = normalizeInput(move.input);
     enders.set(input, [...(enders.get(input) ?? []), ender]);
     endersByMove.set(move, ender);
   }
 
+  function resourcesForInput(input: string): OkiLoopResource[] {
+    const command = normalizeInput(input);
+    return [...new Set([...getInputResources(command), ...(resourceInputs.get(command) ?? [])])];
+  }
+
+  function setupResources(action: Pick<OkiLoopStrike, 'move' | 'driveRush' | 'prefixInput'>): OkiLoopResource[] {
+    const resources = new Set(getOkiMoveResources(action.move));
+    if (action.driveRush) resources.add('drive');
+    for (const input of action.prefixInput?.split(' + ') ?? []) {
+      for (const resource of resourcesForInput(input)) resources.add(resource);
+    }
+    return [...resources];
+  }
+
   const followUpsByStarter = new Map<string, FollowUp[]>();
-  const meterInputs = meterless ? new Set(moves.filter(okiMoveUsesMeter).map(move => normalizeInput(move.input))) : null;
-  function comboAllowed(combo: PracticeCombo): boolean {
-    if (position === 'midscreen' && combo.cornerOnly) return false;
-    if (!meterInputs) return true;
-    return combo.input.split('→').every(step => {
-      const input = normalizeInput(step);
-      return !meterInputs.has(input) && !usesMeterNotation(input);
-    });
+  function getComboFollowUp(combo: PracticeCombo): FollowUp | undefined {
+    if (position === 'midscreen' && combo.cornerOnly) return;
+    const steps = combo.input.split('→');
+    const [ender, ambiguous] = enders.get(normalizeInput(steps[steps.length - 1] ?? '')) ?? [];
+    if (!ender || ambiguous) return;
+    const resources = [...new Set(steps.flatMap(resourcesForInput))];
+    if (!meterless || !resources.length) return { combo, ender, resources };
   }
   const normalCombos = (guide?.normal ?? []).flatMap(combo => [combo, ...(combo.oki?.alternateEnder ? [{
     ...combo,
@@ -155,13 +191,13 @@ export function getOkiLoopRecommendations(params: {
     when: combo.oki.alternateEnder.setup,
   }] : [])]);
   for (const combo of [...normalCombos, ...(guide?.rush ?? [])]) {
-    if (!comboAllowed(combo)) continue;
+    const followUp = getComboFollowUp(combo);
+    if (!followUp) continue;
     const steps = combo.input.split('→').map(step => step.trim());
     const [first, second] = steps.map(normalizeInput);
     const driveRush = first === '裸DR';
     const starter = driveRush ? second : first;
-    const followUp = getComboFollowUp(combo, enders);
-    if (!starter || !followUp) continue;
+    if (!starter) continue;
     followUp.continuation = steps.slice(driveRush ? 2 : 1).join(' → ') || undefined;
     const key = `${driveRush}:${starter}`;
     followUpsByStarter.set(key, [...(followUpsByStarter.get(key) ?? []), followUp]);
@@ -177,6 +213,8 @@ export function getOkiLoopRecommendations(params: {
     const { move } = strike;
     const isOverhead = isOkiGroundOverhead(characterId, move);
     if (strike.trade && !isOverhead) continue;
+    const resources = setupResources(strike);
+    if (meterless && resources.length) continue;
     const input = normalizeInput(move.input);
     const followUps = [...(followUpsByStarter.get(`${strike.driveRush}:${input}`) ?? [])];
     const directEnder = endersByMove.get(move);
@@ -184,24 +222,26 @@ export function getOkiLoopRecommendations(params: {
       const counterKnockdown = (move.onCounterHit ?? '').match(/^H?KD\s*\+(\d+)/i);
       followUps.push({
         ender: directEnder,
+        resources: [],
         variableContact: strike.meatyBonus > 0 || Boolean(counterKnockdown && Number(counterKnockdown[1]) !== directEnder.preset.advantages[0]),
       });
     }
 
-    const option = { setup: strike.setup, strike, followUps };
-    const commandNormal = directDash && (move.category === 'normal' || move.category === 'unique')
+    const option = { setup: strike.setup, strike, followUps, resources };
+    const commandNormal = (move.category === 'normal' || move.category === 'unique')
       && /^[1-9][LMH][PK]$/.test(input);
     if (isOverhead) {
       (strike.trade ? overheadTrades : overhead).push(option);
-    } else if (/^[25][LMH][PK]$/.test(input) || commandNormal || followUps.length > 0) {
+    } else if (commandNormal || followUps.length > 0) {
       checkMash.push(option);
       if (strike.throwSetup && strike.hitFrame === wakeupFrame && move.category === 'normal') strikeThrow.push(option);
     }
   }
 
-  const punish = (guide?.punish ?? []).filter(combo => !/斗气反击|斗反/.test(combo.when) && comboAllowed(combo))
-    .map(combo => getComboFollowUp(combo, enders)).filter(followUp => followUp !== undefined);
-  const baitReversal: Option[] = [{ setup: bait.setup, followUps: punish }];
+  const punish = (guide?.punish ?? []).filter(combo => !/斗气反击|斗反/.test(combo.when))
+    .map(getComboFollowUp).filter(followUp => followUp !== undefined);
+  const baitResources = bait.action ? setupResources(bait.action) : [];
+  const baitReversal: Option[] = [{ setup: bait.setup, followUps: punish, resources: baitResources }];
   const groups = { strikeThrow, checkMash, baitReversal, overhead: overhead.length ? overhead : overheadTrades };
 
   // Favor a route back to the current knockdown, then favor a shared alternative.
@@ -219,36 +259,55 @@ export function getOkiLoopRecommendations(params: {
 
   const normalThrow = getOkiNormalThrow(moves);
 
-  function pick(kind: OkiLoopRecommendation['kind']): OkiLoopRecommendation {
-    const ranked = groups[kind].map(option => {
-      const followUp = option.followUps.find(({ ender }) => getEnderKey(ender.preset) === fixed?.[0]) ?? option.followUps[0];
-      return { option, followUp };
+  function pick(kind: OkiLoopKind): OkiLoopRecommendation {
+    const options = kind === 'overhead' && overhead.length ? [...overhead, ...overheadTrades] : groups[kind];
+    const ranked = options.map(option => {
+      const [best] = option.followUps.map(followUp => ({
+        followUp,
+        resources: [...new Set([...option.resources, ...followUp.resources])],
+      })).sort((a, b) => compareResources(a.resources, b.resources)
+        || Number(b.followUp.ender === fixed?.[1].ender) - Number(a.followUp.ender === fixed?.[1].ender));
+      return { option, followUp: best?.followUp, resources: best?.resources ?? option.resources };
     });
     ranked.sort((a, b) => {
       const aStrike = a.option.strike;
       const bStrike = b.option.strike;
+      if (Boolean(aStrike?.trade) !== Boolean(bStrike?.trade)) return aStrike?.trade ? 1 : -1;
+      const denjinOrder = Number(a.resources.includes('denjin')) - Number(b.resources.includes('denjin'));
+      if (denjinOrder) return denjinOrder;
       const aTradeAdvantage = aStrike?.trade?.estimate?.advantage ?? -Infinity;
       const bTradeAdvantage = bStrike?.trade?.estimate?.advantage ?? -Infinity;
       if (aTradeAdvantage !== bTradeAdvantage) return bTradeAdvantage - aTradeAdvantage;
-      return Number(b.followUp?.ender === fixed?.[1].ender) - Number(a.followUp?.ender === fixed?.[1].ender)
-        || Number(Boolean(b.followUp)) - Number(Boolean(a.followUp))
-        || Number(Boolean(a.followUp?.combo?.input.includes('DRC'))) - Number(Boolean(b.followUp?.combo?.input.includes('DRC')))
+      return Number(Boolean(b.followUp)) - Number(Boolean(a.followUp))
+        || a.resources.length - b.resources.length
+        || Number(b.followUp?.ender === fixed?.[1].ender) - Number(a.followUp?.ender === fixed?.[1].ender)
+        || Number(Boolean(aStrike?.manualTiming)) - Number(Boolean(bStrike?.manualTiming))
         || Number(Boolean(aStrike?.driveRush)) - Number(Boolean(bStrike?.driveRush))
         || Number(Boolean(aStrike?.cornerOnly)) - Number(Boolean(bStrike?.cornerOnly))
         || (aStrike?.hitFrame ?? 0) - (bStrike?.hitFrame ?? 0)
         || (bStrike?.onBlock ?? -99) - (aStrike?.onBlock ?? -99);
     });
-    const [best] = ranked;
-    return {
-      kind,
-      setup: best?.option.setup,
-      onBlock: best?.option.strike?.onBlock ?? undefined,
-      trade: best?.option.strike?.trade,
-      cornerOnly: kind === 'baitReversal' ? bait.cornerOnly : best?.option.strike?.cornerOnly,
-      throwSetup: kind === 'strikeThrow' ? best?.option.strike?.throwSetup : undefined,
-      throwEnder: kind === 'strikeThrow' && best && normalThrow ? endersByMove.get(normalThrow) : undefined,
-      followUp: best?.followUp,
-    };
+    const seen = new Set<string>();
+    const routes: OkiLoopRoute[] = [];
+    for (const { option, followUp, resources } of ranked) {
+      const strike = option.strike;
+      const throwSetup = kind === 'strikeThrow' ? strike?.throwSetup : undefined;
+      const key = JSON.stringify([option.setup, throwSetup]);
+      if (seen.has(key)) continue;
+      seen.add(key);
+      routes.push({
+        setup: option.setup,
+        resources,
+        onBlock: strike?.onBlock ?? undefined,
+        trade: strike?.trade,
+        cornerOnly: kind === 'baitReversal' ? bait.cornerOnly : strike?.cornerOnly,
+        throwSetup,
+        throwEnder: throwSetup && normalThrow ? endersByMove.get(normalThrow) : undefined,
+        followUp,
+      });
+    }
+    const [primary, ...alternatives] = routes;
+    return { kind, primary, alternatives };
   }
 
   return {

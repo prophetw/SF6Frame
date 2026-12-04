@@ -28,6 +28,15 @@
         "label": "Year 4 攻略",
         "url": "https://sf6-lab.net/fighters/ryu/combo#source-guide-0"
       }
+    },
+    {
+      "difficulty": "入门",
+      "when": "鸠尾碎完整打中且还在蹲中拳距离内时，接蹲中拳取消重升龙击倒。被防时可用蹲中拳抓抢招，确认命中再出升龙。",
+      "input": "6HP → 2MP → 623HP",
+      "source": {
+        "label": "SuperCombo 连段",
+        "url": "https://wiki.supercombo.gg/w/Street_Fighter_6/Ryu/Combos"
+      }
     }
   ],
   "punish": [

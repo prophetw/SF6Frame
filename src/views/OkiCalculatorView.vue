@@ -16,7 +16,7 @@ import {
 import OkiRouteMemory from '../components/OkiRouteMemory.vue';
 import OkiLoopRecommendations from '../components/OkiLoopRecommendations.vue';
 import {
-  getOkiLoopRecommendations, getOkiNormalThrow, isOkiGroundOverhead, okiMoveUsesMeter,
+  getOkiLoopRecommendations, getOkiNormalThrow, isOkiGroundOverhead, getOkiMoveResources,
   type OkiLoopMidscreenMode, type OkiLoopPosition, type OkiLoopStrike, type OkiLoopTrade,
 } from '../utils/okiLoopRecommendations';
 import {
@@ -1623,7 +1623,7 @@ const loopRecommendations = computed(() => {
   const candidates = allOkiResults.value.filter(result => !isExcludedOkiResult(result, exclusions)
     && result.move.category !== 'throw' && result.move.category !== 'super'
     && (!midscreen || result.hasApproach)
-    && (!meterless || (!result.isDriveRush && !okiMoveUsesMeter(result.move)))
+    && (!meterless || (!result.isDriveRush && getOkiMoveResources(result.move).length === 0))
     && (!(midscreen || excludeCornerResults.value) || !result.tags?.includes(CORNER_ROUTE_TAG)));
   const normalThrow = getOkiNormalThrow(data.moves);
   const normalThrowStartup = normalThrow ? parseStartup(normalThrow.startup) : 0;
@@ -1647,6 +1647,7 @@ const loopRecommendations = computed(() => {
     strikes.push({
       move: result.move,
       setup: getOkiRouteLabel(result),
+      prefixInput: result.prefixInput,
       driveRush: Boolean(result.isDriveRush),
       cornerOnly: Boolean(result.tags?.includes(CORNER_ROUTE_TAG)),
       hitFrame: trade?.frame ?? Math.max(wakeupFrame, result.ourActiveStart),
@@ -1666,7 +1667,7 @@ const loopRecommendations = computed(() => {
     const existingMoves = new Set(strikes.filter(strike => !strike.trade).map(strike => strike.move));
     for (const move of allMoves.value) {
       if (existingMoves.has(move) || !isDriveRushAdvantageMove(move) || !/^[1-9][LMH][PK]$/.test(move.input)
-        || !/^\d+$/.test(move.startup) || !/^[1-9]\d*$/.test(move.active) || okiMoveUsesMeter(move)) continue;
+        || !/^\d+$/.test(move.startup) || !/^[1-9]\d*$/.test(move.active) || getOkiMoveResources(move).length) continue;
       const startup = parseStartup(move.startup);
       const dash = dashPrefixes.find(prefix => prefix.frames + startup < wakeupFrame
         && !isExcludedOkiResult({ move, prefix: prefix.name }, exclusions));
@@ -1680,6 +1681,7 @@ const loopRecommendations = computed(() => {
         setup: `${prefix} → ${move.input}`,
         driveRush: false,
         cornerOnly: false,
+        manualTiming: true,
         hitFrame: wakeupFrame,
         meatyBonus: 0,
         onBlock: parseFrameAdvantage(move.onBlock),
@@ -1704,6 +1706,7 @@ const loopRecommendations = computed(() => {
       setup: `等 ${delay}F → 绿冲 → ${move.input}`,
       driveRush: true,
       cornerOnly: false,
+      manualTiming: true,
       hitFrame: wakeupFrame,
       meatyBonus: 0,
       onBlock: onBlock === null ? null : onBlock + getDriveRushAdvantageBonus(move),
@@ -1731,6 +1734,11 @@ const loopRecommendations = computed(() => {
       setup: dashGuard ? `${dashGuard.name} → 按住后防御`
         : safeWhiff ? `${getOkiRouteLabel(safeWhiff)}（挥空） → 按住后防御` : '按住后防御',
       cornerOnly: !dashGuard && Boolean(safeWhiff?.tags?.includes(CORNER_ROUTE_TAG)),
+      action: !dashGuard && safeWhiff ? {
+        move: safeWhiff.move,
+        driveRush: Boolean(safeWhiff.isDriveRush),
+        prefixInput: safeWhiff.prefixInput,
+      } : undefined,
     },
     position: loopPosition.value,
     midscreenMode,

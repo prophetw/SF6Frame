@@ -1,9 +1,11 @@
 <script setup lang="ts">
+import { ref } from 'vue';
+import OkiLoopRoute from './OkiLoopRoute.vue';
 import { getMoveDisplayName } from '../i18n';
-import type { OkiLoopEnder, OkiLoopMidscreenMode, OkiLoopPosition, OkiLoopRecommendation } from '../utils/okiLoopRecommendations';
+import type { OkiLoopEnder, OkiLoopKind, OkiLoopMidscreenMode, OkiLoopPosition, OkiLoopRecommendation } from '../utils/okiLoopRecommendations';
 import type { OkiKnockdownPreset } from '../utils/okiPressure';
 
-const props = defineProps<{
+defineProps<{
   recommendations: OkiLoopRecommendation[];
   fixedEnder?: OkiLoopEnder;
   currentKnockdown: OkiKnockdownPreset | null;
@@ -31,19 +33,10 @@ function enderLabel({ preset }: OkiLoopEnder): string {
   return `${preset.input || getMoveDisplayName(preset)} +${preset.advantages[0]}F`;
 }
 
-function repeatsKnockdown({ preset }: OkiLoopEnder): boolean {
-  return props.currentKnockdown?.input === preset.input && props.currentKnockdown.name === preset.name
-    && props.advantage === preset.advantages[0];
-}
+const openedAlternatives = ref<Partial<Record<OkiLoopKind, boolean>>>({});
 
-function formatAdvantage(advantage: number): string {
-  return `${advantage > 0 ? '+' : ''}${advantage}F`;
-}
-
-function followUpLabel(card: OkiLoopRecommendation): string {
-  if (card.kind === 'baitReversal') return '挡住后确反';
-  if (card.trade) return card.followUp?.combo ? '打中蹲防后续连' : '打中蹲防后击倒';
-  return card.followUp?.combo ? '命中续连' : '打中直接击倒';
+function toggleAlternatives(kind: OkiLoopKind, event: Event) {
+  openedAlternatives.value[kind] = (event.currentTarget as HTMLDetailsElement).open;
 }
 </script>
 
@@ -82,63 +75,36 @@ function followUpLabel(card: OkiLoopRecommendation): string {
           <template v-else-if="card.kind === 'baitReversal'">（{{ invincibleStartup }}F）</template>
         </p>
 
-        <template v-if="card.setup">
-          <p class="loop-setup">
-            <template v-if="card.throwSetup">打　</template>{{ card.setup }}
-          </p>
-          <p v-if="card.throwSetup" class="loop-setup">{{ card.throwSetup }}</p>
-          <p v-if="card.onBlock !== undefined" class="loop-description loop-on-block">
-            {{ card.kind === 'overhead' ? '站防' : '被防' }} {{ formatAdvantage(card.onBlock) }}
-          </p>
-          <div v-if="card.trade" class="loop-trade">
-            <p class="loop-condition">第 {{ card.trade.frame }}F 相杀 · 对 {{ opponentStartup }}F 抢招</p>
-            <template v-if="card.trade.estimate">
-              <p class="loop-description">
-                对 {{ card.trade.opponentInput }} 相杀后 {{ formatAdvantage(card.trade.estimate.advantage) }}
-              </p>
-              <details class="loop-details">
-                <summary>相杀帧差</summary>
-                <p>双方命中硬直各加 2F 算打康。我方造成 {{ card.trade.estimate.causedHitstun }}F − 对方造成
-                  {{ card.trade.estimate.receivedHitstun }}F = {{ formatAdvantage(card.trade.estimate.advantage) }}。</p>
-                <p v-if="card.trade.estimate.usesBlockstun">缺少命中硬直的一方用防御硬直估算。</p>
-              </details>
-            </template>
-            <p v-else class="loop-description">
-              {{ card.trade.opponentInput ? '招式硬直数据不足，帧差待确认。' : '选择对应发生帧的对手招式后计算帧差。' }}
-            </p>
-          </div>
-          <p v-if="card.cornerOnly" class="loop-condition">版边限定</p>
-          <template v-if="card.followUp">
-            <p class="loop-conversion">
-              <span>{{ followUpLabel(card) }}</span>
-              <strong v-if="card.followUp.combo">{{ card.followUp.continuation ?? card.followUp.combo.input }}</strong>
-            </p>
-            <p class="loop-next">
-              <strong>{{ enderLabel(card.followUp.ender) }}</strong>
-              <span v-if="repeatsKnockdown(card.followUp.ender)">复现击倒后重复本轮</span>
-              <button v-else type="button" @click="$emit('selectKnockdown', card.followUp.ender.preset)">切到此击倒</button>
-            </p>
-            <p v-if="card.followUp.ender.variableFrames || card.followUp.variableContact" class="loop-condition">击倒帧数随命中条件变化</p>
-            <details v-if="card.followUp.combo" class="loop-details">
-              <summary>连段条件</summary>
-              <p>{{ card.followUp.combo.when }}</p>
-              <a v-if="card.followUp.combo.source" :href="card.followUp.combo.source.url" target="_blank" rel="noopener noreferrer">
-                {{ card.followUp.combo.source.label }}
-              </a>
-            </details>
-          </template>
-          <p v-else class="loop-description">暂无可确认的击倒收尾。</p>
-          <p v-if="card.throwEnder" class="loop-next loop-throw-next">
-            <span>投中</span>
-            <strong>{{ enderLabel(card.throwEnder) }}</strong>
-            <span v-if="repeatsKnockdown(card.throwEnder)">重复本轮</span>
-            <button v-else type="button" @click="$emit('selectKnockdown', card.throwEnder.preset)">切到投击倒</button>
-          </p>
-        </template>
+        <OkiLoopRoute
+          v-if="card.primary"
+          :kind="card.kind"
+          :route="card.primary"
+          :current-knockdown="currentKnockdown"
+          :advantage="advantage"
+          :opponent-startup="opponentStartup"
+          @select-knockdown="$emit('selectKnockdown', $event)"
+        />
         <p v-else-if="position === 'corner'" class="loop-description">{{ labels[card.kind].empty }}</p>
         <p v-else-if="midscreenMode === 'directDash'" class="loop-description">暂无帧数达标的前冲直出路线。</p>
         <p v-else-if="midscreenMode === 'meterless'" class="loop-description">暂无帧数达标的不耗资源追身路线。</p>
         <p v-else class="loop-description">暂无时机和被防帧数都达标的追身路线。</p>
+        <details v-if="card.alternatives.length" class="loop-alternatives"
+          @toggle="toggleAlternatives(card.kind, $event)">
+          <summary>备选路线（{{ card.alternatives.length }}）</summary>
+          <ul v-if="openedAlternatives[card.kind]">
+            <li v-for="route in card.alternatives" :key="JSON.stringify([route.setup, route.throwSetup])">
+              <OkiLoopRoute
+                :kind="card.kind"
+                :route="route"
+                expandable
+                :current-knockdown="currentKnockdown"
+                :advantage="advantage"
+                :opponent-startup="opponentStartup"
+                @select-knockdown="$emit('selectKnockdown', $event)"
+              />
+            </li>
+          </ul>
+        </details>
       </article>
     </div>
     <p v-if="position === 'midscreen'" class="loop-description loop-footnote">
@@ -207,16 +173,29 @@ function followUpLabel(card: OkiLoopRecommendation): string {
 
 .loop-card h4 { margin: 0; }
 .loop-card p { margin: 0; }
-.loop-description, .loop-condition, .loop-details { color: var(--color-text-secondary); font-size: var(--font-size-sm); }
-.loop-condition { color: var(--color-warning); }
-.loop-setup { font-weight: 600; }
-.loop-conversion { display: grid; font-size: var(--font-size-sm); }
-.loop-conversion span { color: var(--color-text-secondary); }
-.loop-next { display: flex; align-items: baseline; flex-wrap: wrap; gap: var(--space-xs) var(--space-sm); font-size: var(--font-size-sm); }
-.loop-next strong { color: var(--color-positive); }
-.loop-next button { padding: 0; border: 0; background: none; color: var(--color-accent-hover); font: inherit; text-decoration: underline; cursor: pointer; }
-.loop-details summary { cursor: pointer; width: fit-content; }
-.loop-throw-next { padding-top: var(--space-xs); border-top: 1px solid var(--color-border); }
+.loop-description { color: var(--color-text-secondary); font-size: var(--font-size-sm); }
+.loop-alternatives {
+  border-top: 1px solid var(--color-border);
+  margin-top: var(--space-xs);
+  padding-top: var(--space-xs);
+}
+.loop-alternatives summary {
+  color: var(--color-accent-hover);
+  cursor: pointer;
+  font-size: var(--font-size-sm);
+}
+.loop-alternatives ul {
+  display: grid;
+  gap: var(--space-sm);
+  list-style: none;
+  padding: 0;
+  margin: var(--space-sm) 0 0;
+}
+.loop-alternatives li {
+  min-width: 0;
+  border-bottom: 1px solid var(--color-border);
+  padding-bottom: var(--space-xs);
+}
 .loop-footnote { margin: var(--space-xs) 0 0; }
 
 @media (max-width: 1050px) {

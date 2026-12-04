@@ -1,21 +1,26 @@
 import { describe, expect, it } from 'vitest';
 import ryu from '../data/characters/ryu.json';
 import type { ComboGuide, FrameData, PracticeCombo } from '../types';
-import { getOkiLoopRecommendations, okiMoveUsesMeter } from './okiLoopRecommendations';
+import { getOkiLoopRecommendations, getOkiMoveResources } from './okiLoopRecommendations';
 
 const { moves } = ryu as FrameData;
 const low = moves.find(move => move.input === '2LK')!;
 
 describe('meterless oki recommendations', () => {
   it.each(['236PP', '[4]6PP', '214LP~6PP', 'OD 236P', '236236P', 'DI'])('detects meter in %s', input => {
-    expect(okiMoveUsesMeter({ ...low, input })).toBe(true);
+    expect(getOkiMoveResources({ ...low, input }).length).toBeGreaterThan(0);
   });
 
   it.each(['2LK', '214[LP]', 'KK~LK'])('allows regular commands such as %s', input => {
-    expect(okiMoveUsesMeter({ ...low, input })).toBe(false);
+    expect(getOkiMoveResources({ ...low, input })).toEqual([]);
   });
 
-  it.each(['DRC', '236PP', 'SA1'])('filters %s out of both hit confirms and punishes', action => {
+  it('recognizes the Denjin charge and OD cost of D.214PP', () => {
+    const charged = moves.find(move => move.input === 'D.214PP')!;
+    expect(getOkiMoveResources(charged)).toEqual(['denjin', 'drive']);
+  });
+
+  it.each(['DRC', '236PP', 'SA1', 'D.214HP', 'D.214PP'])('filters %s out of both hit confirms and punishes', action => {
     const combo = (input: string): PracticeCombo => ({ input, difficulty: '入门', when: '贴身命中' });
     const guide: ComboGuide = {
       sources: [],
@@ -30,7 +35,7 @@ describe('meterless oki recommendations', () => {
       strikes: [{ move: low, setup: '前冲 → 2LK', driveRush: false, cornerOnly: false, hitFrame: 38, meatyBonus: 0, onBlock: -3 }],
       bait: { setup: '前冲 → 按住后防御', cornerOnly: false },
     });
-    expect(recommendations.find(card => card.kind === 'checkMash')?.followUp?.continuation).toBe('2LP → 5LP → 623HP');
-    expect(recommendations.find(card => card.kind === 'baitReversal')?.followUp?.combo?.input).toBe('5MP → 5HP → 623HP');
+    expect(recommendations.find(card => card.kind === 'checkMash')?.primary?.followUp?.continuation).toBe('2LP → 5LP → 623HP');
+    expect(recommendations.find(card => card.kind === 'baitReversal')?.primary?.followUp?.combo?.input).toBe('5MP → 5HP → 623HP');
   });
 });
