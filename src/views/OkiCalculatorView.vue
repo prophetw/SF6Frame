@@ -6,13 +6,13 @@ import { calculateTradeAdvantage, parseHitstun, getEffectiveHitstun } from '../u
 import { calculateMoveStats, parseFrameValue } from '../utils/gapCalculator';
 import { buildOkiResultKeyBase, getUniqueOkiResultKey } from '../utils/okiResultKey';
 import {
+  formatOkiKnockdownAdvantages,
   getOkiKnockdownPresets,
   getSafePressureWakeupRange,
   type OkiFrameRange,
   type OkiKnockdownPreset,
   type OkiMemoryKnockdown,
 } from '../utils/okiPressure';
-import OkiKnockdownPicker from '../components/OkiKnockdownPicker.vue';
 import OkiRouteMemory from '../components/OkiRouteMemory.vue';
 import OkiLoopRecommendations from '../components/OkiLoopRecommendations.vue';
 import {
@@ -356,6 +356,8 @@ interface ComboAction {
 const comboChain = ref<ComboAction[]>([]);
 const moveSearchQuery = ref('');
 const autoMatchSearchQuery = ref(''); // New: Search query for auto match results
+const knockdownSearchQuery = ref('');
+const showAllKnockdownPresets = ref(false);
 const showAllAutoResults = ref(false);
 const showResultTimeline = ref(false);
 const showThrowTimeline = ref(false);
@@ -394,6 +396,7 @@ const selectedDefenderBaitMove = ref<Move | null>(null);
 const baitInitiatorSearchQuery = ref('');
 const showBaitInitiatorDropdown = ref(false);
 
+const KNOCKDOWN_PRESET_PREVIEW_COUNT = 12;
 const MOBILE_RESULT_PREVIEW_COUNT = 12;
 
 function stepAltExtraDelay(val: number) {
@@ -556,10 +559,7 @@ const throwFirstActiveMax = computed(() => {
 });
 
 // Knockdown moves
-const knockdownPresetSources = computed(() => (attackerFrameData.value?.moves ?? [])
-  .map(move => ({ move, presets: getOkiKnockdownPresets(move) }))
-  .filter(({ presets }) => presets.length));
-const knockdownMoves = computed(() => knockdownPresetSources.value.flatMap(({ presets }) => presets));
+const knockdownMoves = computed(() => attackerFrameData.value?.moves.flatMap(getOkiKnockdownPresets) ?? []);
 
 const memoryKnockdowns = computed<OkiMemoryKnockdown[]>(() => [
   ...knockdownMoves.value.flatMap(move => move.advantages.map(advantage => ({
@@ -573,6 +573,40 @@ const memoryKnockdowns = computed<OkiMemoryKnockdown[]>(() => [
     advantage: move.frames,
   })),
 ]);
+
+const filteredKnockdownMoves = computed(() => {
+  const sortedMoves = [...knockdownMoves.value].sort((a, b) => a.advantages[0] - b.advantages[0]);
+  const queryRaw = knockdownSearchQuery.value.trim();
+  if (!queryRaw) return sortedMoves;
+
+  const queryLower = queryRaw.toLowerCase();
+  return sortedMoves.filter((move) => {
+    const fields = [
+      move.name,
+      move.nameZh,
+      move.input,
+      getMoveDisplayName(move),
+      formatOkiKnockdownAdvantages(move.advantages),
+      ...move.advantages.map(advantage => `${advantage}F`),
+    ].filter((val): val is string => typeof val === 'string' && val.length > 0);
+
+    return fields.some((field) => field.toLowerCase().includes(queryLower));
+  });
+});
+
+const visibleKnockdownMoves = computed(() => {
+  if (showAllKnockdownPresets.value || knockdownSearchQuery.value.trim()) {
+    return filteredKnockdownMoves.value;
+  }
+
+  return filteredKnockdownMoves.value.slice(0, KNOCKDOWN_PRESET_PREVIEW_COUNT);
+});
+
+const hiddenKnockdownPresetCount = computed(() => {
+  return Math.max(0, filteredKnockdownMoves.value.length - visibleKnockdownMoves.value.length);
+});
+
+const hasKnockdownPresetFilter = computed(() => knockdownSearchQuery.value.trim().length > 0);
 
 // ALL moves for selection (Attacker)
 const allMoves = computed<Move[]>(() => {
@@ -2817,6 +2851,7 @@ watch(attackerCharId, (newVal) => {
   selectedKnockdownMove.value = null;
   useCustomKnockdown.value = false;
   comboChain.value = [];
+  knockdownSearchQuery.value = '';
   loadCharacterData('attacker', newVal);
 });
 
@@ -2835,12 +2870,15 @@ watch([() => route.query, attackerFrameData], ([query, data]) => {
   const { move, advantage } = query;
   selectedKnockdownMove.value = null;
   useCustomKnockdown.value = false;
+  knockdownSearchQuery.value = '';
   if (typeof move !== 'string' || typeof advantage !== 'string') return;
   const [preset, ambiguous] = knockdownMoves.value.filter(candidate =>
     candidate.input === move && candidate.advantages.some(frames => String(frames) === advantage)
   );
   if (!preset || ambiguous) return;
-  selectKnockdownMove(preset, Number(advantage));
+  selectKnockdownMove(preset);
+  selectedPresetAdvantage.value = Number(advantage);
+  knockdownSearchQuery.value = move;
 });
 
 watch(defenderCharId, (newVal) => {
@@ -2865,10 +2903,15 @@ function addDriveRush() {
   });
 }
 
-function selectKnockdownMove(move: OkiKnockdownPreset, advantage = move.advantages[0]) {
+function selectKnockdownMove(move: OkiKnockdownPreset) {
   selectedKnockdownMove.value = move;
-  selectedPresetAdvantage.value = advantage;
+  selectedPresetAdvantage.value = move.advantages[0];
   useCustomKnockdown.value = false;
+}
+
+function selectLoopKnockdown(move: OkiKnockdownPreset) {
+  selectKnockdownMove(move);
+  knockdownSearchQuery.value = move.input;
 }
 
 function enableCustomKnockdown() {
@@ -3344,19 +3387,10 @@ function formatFrameDelta(val: number): string {
         击倒数据
       </h2>
 
-      <OkiKnockdownPicker
-        v-model:custom-advantage="customKnockdownAdv"
-        :sources="knockdownPresetSources"
-        :selected="selectedKnockdownMove"
-        :selected-advantage="selectedPresetAdvantage"
-        :use-custom="useCustomKnockdown"
-        @select="selectKnockdownMove"
-        @use-custom="enableCustomKnockdown"
-      />
-
-      <details class="custom-moves-section">
-        <summary>自定义招式<span v-if="filteredCustomMoves.length"> · {{ filteredCustomMoves.length }} 条已保存</span></summary>
+      <!-- Custom Moves Section -->
+      <div class="custom-moves-section">
         <div class="custom-form">
+            <h3 class="subsection-title">自定义招式</h3>
             <div class="form-row">
                 <input type="text" v-model="newCustomMove.name" placeholder="名称 (e.g. 2MP)" class="input-sm" />
                 <input type="text" v-model="newCustomMove.input" placeholder="指令 (e.g. 236P)" class="input-sm" />
@@ -3369,6 +3403,7 @@ function formatFrameDelta(val: number): string {
         </div>
         
         <div v-if="filteredCustomMoves.length > 0" class="custom-list">
+             <div class="list-label">已保存:</div>
              <div class="saved-moves-grid">
                 <div v-for="move in filteredCustomMoves" :key="move.id" 
                     :class="['knockdown-card', { active: isSelectedKnockdown(move) }]"
@@ -3381,7 +3416,76 @@ function formatFrameDelta(val: number): string {
                 </div>
              </div>
         </div>
-      </details>
+      </div>
+
+      <div class="section-divider">
+        <span>预设数据 (Presets)</span>
+      </div>
+
+      <div class="preset-toolbar">
+        <input
+          type="text"
+          v-model="knockdownSearchQuery"
+          class="preset-search-input"
+          placeholder="搜索击倒招式 / 指令 / 帧数..."
+        />
+        <button
+          v-if="knockdownSearchQuery"
+          type="button"
+          class="preset-tool-btn"
+          @click="knockdownSearchQuery = ''"
+        >
+          清除
+        </button>
+      </div>
+
+      <div class="custom-knockdown-row">
+        <button :class="['custom-kd-btn', { active: useCustomKnockdown }]" @click="enableCustomKnockdown">
+          快速自定义 (数字)
+        </button>
+        <div v-if="useCustomKnockdown" class="custom-kd-input">
+          <span>击倒帧:</span>
+          <input type="number" v-model.number="customKnockdownAdv" min="1" max="100" />
+          <span>F</span>
+        </div>
+      </div>
+
+      <div class="knockdown-grid">
+        <button v-for="move in visibleKnockdownMoves" :key="`${move.name}-${move.input}`" type="button"
+          :class="['knockdown-card', { active: isSelectedKnockdown(move) }]"
+          :aria-pressed="isSelectedKnockdown(move)"
+          :title="move.notes"
+          @click="selectKnockdownMove(move)">
+          <span class="move-name">{{ getMoveDisplayName(move) }}</span>
+          <span class="move-input">{{ move.input }}</span>
+          <span class="move-advantage">{{ formatOkiKnockdownAdvantages(move.advantages) }}</span>
+        </button>
+      </div>
+      <label v-if="selectedKnockdownMove && selectedKnockdownMove.advantages.length > 1" class="preset-frame-picker">
+        <span>{{ getMoveDisplayName(selectedKnockdownMove) }} {{ selectedKnockdownMove.input }} 的击倒优势</span>
+        <select v-model="selectedPresetAdvantage" class="preset-frame-select">
+          <option v-for="advantage in selectedKnockdownMove.advantages" :key="advantage" :value="advantage">+{{ advantage }}F</option>
+        </select>
+      </label>
+      <div v-if="filteredKnockdownMoves.length === 0" class="empty-inline">
+        没有匹配的击倒预设
+      </div>
+      <button
+        v-if="hiddenKnockdownPresetCount > 0 && !hasKnockdownPresetFilter"
+        type="button"
+        class="show-more-btn"
+        @click="showAllKnockdownPresets = true"
+      >
+        展开其余 {{ hiddenKnockdownPresetCount }} 个预设
+      </button>
+      <button
+        v-else-if="showAllKnockdownPresets && !hasKnockdownPresetFilter && filteredKnockdownMoves.length > KNOCKDOWN_PRESET_PREVIEW_COUNT"
+        type="button"
+        class="show-more-btn"
+        @click="showAllKnockdownPresets = false"
+      >
+        收起预设
+      </button>
     </section>
 
     <!-- Step 3: Combo Builder -->
@@ -3660,7 +3764,7 @@ function formatFrameDelta(val: number): string {
         :advantage="effectiveKnockdownAdv"
         :opponent-startup="normalizedOpponentReversalStartup"
         :invincible-startup="normalizedInvincibleStartup"
-        @select-knockdown="selectKnockdownMove"
+        @select-knockdown="selectLoopKnockdown"
       />
 
       <!-- Auto Results -->
@@ -5939,6 +6043,38 @@ function formatFrameDelta(val: number): string {
   padding: var(--space-sm) var(--space-md);
 }
 
+/* Knockdown */
+.custom-knockdown-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  margin-bottom: var(--space-md);
+  padding-bottom: var(--space-md);
+  border-bottom: 1px solid var(--color-border-light);
+}
+
+.custom-kd-btn {
+  padding: var(--space-sm) var(--space-md);
+  background: var(--color-bg-tertiary);
+  border: 2px dashed var(--color-border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.custom-kd-btn:hover,
+.custom-kd-btn.active {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.custom-kd-input {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.custom-kd-input input,
 .small-input {
   width: 60px;
   padding: var(--space-xs);
@@ -5946,6 +6082,42 @@ function formatFrameDelta(val: number): string {
   font-family: var(--font-mono);
 }
 
+.knockdown-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: var(--space-sm);
+  /* max-height: 160px; REMOVED to show all moves */
+  /* overflow-y: auto; REMOVED */
+}
+
+.preset-frame-picker {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+.preset-frame-select {
+  width: auto;
+  font-family: var(--font-mono);
+}
+
+.preset-toolbar {
+  display: flex;
+  gap: var(--space-sm);
+  align-items: center;
+  margin-bottom: var(--space-md);
+}
+
+.preset-search-input {
+  flex: 1;
+  min-width: 0;
+}
+
+.preset-tool-btn,
 .show-more-btn,
 .detail-toggle-btn,
 .section-toggle-btn {
@@ -5958,6 +6130,7 @@ function formatFrameDelta(val: number): string {
   transition: all var(--transition-fast);
 }
 
+.preset-tool-btn,
 .section-toggle-btn {
   padding: var(--space-sm) var(--space-md);
   white-space: nowrap;
@@ -5974,11 +6147,20 @@ function formatFrameDelta(val: number): string {
   padding: var(--space-xs) var(--space-md);
 }
 
+.preset-tool-btn:hover,
 .show-more-btn:hover,
 .detail-toggle-btn:hover,
 .section-toggle-btn:hover {
   border-color: var(--color-accent);
   color: var(--color-accent);
+}
+
+.empty-inline {
+  padding: var(--space-md);
+  color: var(--color-text-muted);
+  text-align: center;
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-md);
 }
 
 .mobile-only {
@@ -7569,6 +7751,15 @@ function formatFrameDelta(val: number): string {
     margin-bottom: var(--space-md);
   }
 
+  .preset-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .knockdown-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .mobile-only {
     display: block;
   }
@@ -8049,23 +8240,15 @@ function formatFrameDelta(val: number): string {
 }
 /* Custom Moves Section */
 .custom-moves-section {
-  margin-top: var(--space-sm);
-}
-
-.custom-moves-section > summary {
-  width: fit-content;
-  padding: var(--space-xs) 0;
-  color: var(--color-text-secondary);
-  cursor: pointer;
-  font-size: var(--font-size-sm);
-}
-
-.custom-moves-section > summary:hover {
-  color: var(--color-accent);
+  background: var(--color-surface);
+  border-radius: var(--radius-md);
+  padding: var(--space-md);
+  margin-bottom: var(--space-md);
+  border: 1px solid var(--color-border);
 }
 
 .custom-form {
-  margin: var(--space-sm) 0;
+  margin-bottom: var(--space-md);
 }
 
 .subsection-title {
@@ -8141,6 +8324,12 @@ function formatFrameDelta(val: number): string {
   opacity: 0.5;
   cursor: not-allowed;
   filter: grayscale(1);
+}
+
+.list-label {
+  font-size: 0.85em;
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-xs);
 }
 
 .saved-moves-grid {

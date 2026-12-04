@@ -83,13 +83,13 @@ try {
   const screenshot = path.join(artifacts, 'jamie-oki-mobile.png');
   await jamieRoute.screenshot({ path: screenshot });
   await calculatorLink.click();
-  const selectedPreset = '.knockdown-value';
+  const selectedPreset = '.knockdown-grid .knockdown-card[aria-pressed="true"]';
   await page.waitForSelector(selectedPreset, { visible: true });
   await page.waitForSelector('.oki-context-summary', { visible: true });
   assert.equal(new URL(page.url()).hash, calculatorHash);
   assert.equal(await page.$eval('.oki-view select.character-select', node => node.value), 'jamie');
-  assert.equal(await page.$eval(`${selectedPreset} code`, node => node.textContent.trim()), '623LK');
-  assert.equal(await page.$eval(`${selectedPreset} strong`, node => node.textContent.trim()), '+42F');
+  assert.equal(await page.$eval(`${selectedPreset} .move-input`, node => node.textContent.trim()), '623LK');
+  assert.equal(await page.$eval(`${selectedPreset} .move-advantage`, node => node.textContent.trim()), '+42F');
   assert.match(await page.$eval('.oki-context-summary', node => node.innerText), /起身\s*43F/);
 
   // Return through browser history and switch to a character without a scraped combo library.

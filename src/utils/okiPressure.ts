@@ -2,7 +2,6 @@ import type { Move } from '../types';
 
 export interface OkiKnockdownPreset extends Pick<Move, 'name' | 'nameZh' | 'input' | 'notes'> {
   advantages: [number, ...number[]];
-  condition?: string;
 }
 
 function parseCounterKnockdown(value: string): OkiKnockdownPreset['advantages'] | undefined {
@@ -30,7 +29,7 @@ export function getOkiKnockdownPresets(move: Move): OkiKnockdownPreset[] {
 
   function add(advantages: OkiKnockdownPreset['advantages'], condition?: string, notes?: string) {
     const suffix = condition ? ` (${condition})` : '';
-    presets.push({ name: name + suffix, nameZh: nameZh ? nameZh + suffix : undefined, input, advantages, notes, condition });
+    presets.push({ name: name + suffix, nameZh: nameZh ? nameZh + suffix : undefined, input, advantages, notes });
   }
 
   if (knockdown && knockdown.type !== 'none') {
