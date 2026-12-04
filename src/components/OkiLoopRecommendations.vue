@@ -35,6 +35,16 @@ function repeatsKnockdown({ preset }: OkiLoopEnder): boolean {
   return props.currentKnockdown?.input === preset.input && props.currentKnockdown.name === preset.name
     && props.advantage === preset.advantages[0];
 }
+
+function formatAdvantage(advantage: number): string {
+  return `${advantage > 0 ? '+' : ''}${advantage}F`;
+}
+
+function followUpLabel(card: OkiLoopRecommendation): string {
+  if (card.kind === 'baitReversal') return '挡住后确反';
+  if (card.trade) return card.followUp?.combo ? '打中蹲防后续连' : '打中蹲防后击倒';
+  return card.followUp?.combo ? '命中续连' : '打中直接击倒';
+}
 </script>
 
 <template>
@@ -78,12 +88,29 @@ function repeatsKnockdown({ preset }: OkiLoopEnder): boolean {
           </p>
           <p v-if="card.throwSetup" class="loop-setup">{{ card.throwSetup }}</p>
           <p v-if="card.onBlock !== undefined" class="loop-description loop-on-block">
-            被防 {{ card.onBlock > 0 ? '+' : '' }}{{ card.onBlock }}F
+            {{ card.kind === 'overhead' ? '站防' : '被防' }} {{ formatAdvantage(card.onBlock) }}
           </p>
+          <div v-if="card.trade" class="loop-trade">
+            <p class="loop-condition">第 {{ card.trade.frame }}F 相杀 · 对 {{ opponentStartup }}F 抢招</p>
+            <template v-if="card.trade.estimate">
+              <p class="loop-description">
+                对 {{ card.trade.opponentInput }} 相杀后 {{ formatAdvantage(card.trade.estimate.advantage) }}
+              </p>
+              <details class="loop-details">
+                <summary>相杀帧差</summary>
+                <p>双方命中硬直各加 2F 算打康。我方造成 {{ card.trade.estimate.causedHitstun }}F − 对方造成
+                  {{ card.trade.estimate.receivedHitstun }}F = {{ formatAdvantage(card.trade.estimate.advantage) }}。</p>
+                <p v-if="card.trade.estimate.usesBlockstun">缺少命中硬直的一方用防御硬直估算。</p>
+              </details>
+            </template>
+            <p v-else class="loop-description">
+              {{ card.trade.opponentInput ? '招式硬直数据不足，帧差待确认。' : '选择对应发生帧的对手招式后计算帧差。' }}
+            </p>
+          </div>
           <p v-if="card.cornerOnly" class="loop-condition">版边限定</p>
           <template v-if="card.followUp">
             <p class="loop-conversion">
-              <span>{{ card.kind === 'baitReversal' ? '挡住后确反' : card.followUp.combo ? '命中续连' : '打中直接击倒' }}</span>
+              <span>{{ followUpLabel(card) }}</span>
               <strong v-if="card.followUp.combo">{{ card.followUp.continuation ?? card.followUp.combo.input }}</strong>
             </p>
             <p class="loop-next">

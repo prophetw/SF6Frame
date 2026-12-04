@@ -647,6 +647,41 @@ try {
     assert.equal(await page.$eval('.loop-header p strong', node => node.innerText), '+36F');
   });
 
+  await check('overhead recommendations fall back to same-frame trades and use hitstun for the frame delta', async () => {
+    const overhead = '[data-kind="overhead"]';
+    await page.click('.loop-position-switch [data-position="midscreen"]');
+    await page.click('.loop-midscreen-switch [data-mode="directDash"]');
+    assert.equal(await page.$eval(`${overhead} .loop-setup`, node => node.innerText), '前冲 → 6MP');
+    assert.equal(await page.$eval(`${overhead} .loop-on-block`, node => node.innerText), '站防 -3F');
+    assert.match(await page.$eval(`${overhead} .loop-trade`, node => node.innerText), /第 40F 相杀.*4F 抢招[\s\S]*选择对应发生帧/);
+
+    const defenderSearch = '.opponent-info input[placeholder="选择或搜索对手招式..."]';
+    await page.$eval(defenderSearch, node => node.scrollIntoView({ block: 'center', behavior: 'instant' }));
+    await page.click(defenderSearch);
+    await page.keyboard.type('2LP');
+    const defenderOption = '.opponent-info .move-option';
+    await page.waitForSelector(defenderOption, { visible: true });
+    assert.equal(await page.$eval(`${defenderOption} .move-input`, node => node.innerText), '2LP');
+    await page.click(defenderOption);
+    assert.match(await page.$eval(`${overhead} .loop-trade`, node => node.innerText), /对 2LP 相杀后 \+10F/);
+    await page.click(`${overhead} .loop-trade summary`);
+    assert.match(await page.$eval(`${overhead} .loop-trade`, node => node.innerText), /我方造成 27F − 对方造成\s+17F = \+10F/);
+    await screenshot('mobile-luke-overhead-trade.png', overhead);
+
+    await page.goto(`${report.url}?character=ryu`);
+    await page.waitForSelector('.custom-kd-btn', { visible: true });
+    await page.click('.custom-kd-btn');
+    await fill('.custom-kd-input input', 27);
+    await page.click('.loop-midscreen-switch [data-mode="unrestricted"]');
+    assert.equal(await page.$eval(`${overhead} .loop-setup`, node => node.innerText), '绿冲 → 6MP');
+    assert.match(await page.$eval(`${overhead} .loop-trade`, node => node.innerText), /第 31F 相杀/);
+    assert.match(await page.$eval(`${overhead} .loop-conversion`, node => node.innerText), /打中蹲防后续连\s+2MP → 623HP/);
+
+    await fill('.custom-kd-input input', 28);
+    assert.equal(await page.$(`${overhead} .loop-trade`), null);
+    assert.equal(await page.$eval(`${overhead} .loop-setup`, node => node.innerText), '绿冲 → 6MP');
+  });
+
   await check('no visible UI errors, console errors or failed HTTP requests', async () => {
     const uiErrors = await page.$$eval('[role="alert"], .error-section, .toast-error', nodes => nodes
       .filter(node => node.getClientRects().length).map(node => node.textContent.trim()));

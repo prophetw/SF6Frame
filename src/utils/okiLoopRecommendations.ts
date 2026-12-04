@@ -24,6 +24,17 @@ export function getOkiNormalThrow(moves: Move[]): Move | undefined {
   return moves.find(move => move.category === 'throw' && /^(?:5)?LPLK$/.test(move.input));
 }
 
+export interface OkiLoopTrade {
+  frame: number;
+  opponentInput?: string;
+  estimate?: {
+    advantage: number;
+    causedHitstun: number;
+    receivedHitstun: number;
+    usesBlockstun: boolean;
+  };
+}
+
 export interface OkiLoopStrike {
   move: Move;
   setup: string;
@@ -32,6 +43,7 @@ export interface OkiLoopStrike {
   hitFrame: number;
   meatyBonus: number;
   onBlock: number | null;
+  trade?: OkiLoopTrade;
   throwSetup?: string;
 }
 
@@ -57,6 +69,7 @@ export interface OkiLoopRecommendation {
   kind: 'strikeThrow' | 'checkMash' | 'baitReversal' | 'overhead';
   setup?: string;
   onBlock?: number;
+  trade?: OkiLoopTrade;
   cornerOnly?: boolean;
   throwSetup?: string;
   throwEnder?: OkiLoopEnder;
@@ -157,11 +170,13 @@ export function getOkiLoopRecommendations(params: {
   const strikeThrow: Option[] = [];
   const checkMash: Option[] = [];
   const overhead: Option[] = [];
+  const overheadTrades: Option[] = [];
   for (const strike of strikes) {
     if (strike.onBlock === null || strike.onBlock < MIN_RECOMMENDED_BLOCK_ADVANTAGE) continue;
 
     const { move } = strike;
     const isOverhead = isOkiGroundOverhead(characterId, move);
+    if (strike.trade && !isOverhead) continue;
     const input = normalizeInput(move.input);
     const followUps = [...(followUpsByStarter.get(`${strike.driveRush}:${input}`) ?? [])];
     const directEnder = endersByMove.get(move);
@@ -177,7 +192,7 @@ export function getOkiLoopRecommendations(params: {
     const commandNormal = directDash && (move.category === 'normal' || move.category === 'unique')
       && /^[1-9][LMH][PK]$/.test(input);
     if (isOverhead) {
-      overhead.push(option);
+      (strike.trade ? overheadTrades : overhead).push(option);
     } else if (/^[25][LMH][PK]$/.test(input) || commandNormal || followUps.length > 0) {
       checkMash.push(option);
       if (strike.throwSetup && strike.hitFrame === wakeupFrame && move.category === 'normal') strikeThrow.push(option);
@@ -187,7 +202,7 @@ export function getOkiLoopRecommendations(params: {
   const punish = (guide?.punish ?? []).filter(combo => !/斗气反击|斗反/.test(combo.when) && comboAllowed(combo))
     .map(combo => getComboFollowUp(combo, enders)).filter(followUp => followUp !== undefined);
   const baitReversal: Option[] = [{ setup: bait.setup, followUps: punish }];
-  const groups = { strikeThrow, checkMash, baitReversal, overhead };
+  const groups = { strikeThrow, checkMash, baitReversal, overhead: overhead.length ? overhead : overheadTrades };
 
   // Favor a route back to the current knockdown, then favor a shared alternative.
   const coverage = new Map<string, { ender: OkiLoopEnder; count: number }>();
@@ -212,6 +227,9 @@ export function getOkiLoopRecommendations(params: {
     ranked.sort((a, b) => {
       const aStrike = a.option.strike;
       const bStrike = b.option.strike;
+      const aTradeAdvantage = aStrike?.trade?.estimate?.advantage ?? -Infinity;
+      const bTradeAdvantage = bStrike?.trade?.estimate?.advantage ?? -Infinity;
+      if (aTradeAdvantage !== bTradeAdvantage) return bTradeAdvantage - aTradeAdvantage;
       return Number(b.followUp?.ender === fixed?.[1].ender) - Number(a.followUp?.ender === fixed?.[1].ender)
         || Number(Boolean(b.followUp)) - Number(Boolean(a.followUp))
         || Number(Boolean(a.followUp?.combo?.input.includes('DRC'))) - Number(Boolean(b.followUp?.combo?.input.includes('DRC')))
@@ -225,6 +243,7 @@ export function getOkiLoopRecommendations(params: {
       kind,
       setup: best?.option.setup,
       onBlock: best?.option.strike?.onBlock ?? undefined,
+      trade: best?.option.strike?.trade,
       cornerOnly: kind === 'baitReversal' ? bait.cornerOnly : best?.option.strike?.cornerOnly,
       throwSetup: kind === 'strikeThrow' ? best?.option.strike?.throwSetup : undefined,
       throwEnder: kind === 'strikeThrow' && best && normalThrow ? endersByMove.get(normalThrow) : undefined,

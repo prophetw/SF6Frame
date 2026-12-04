@@ -17,7 +17,7 @@ import OkiRouteMemory from '../components/OkiRouteMemory.vue';
 import OkiLoopRecommendations from '../components/OkiLoopRecommendations.vue';
 import {
   getOkiLoopRecommendations, getOkiNormalThrow, isOkiGroundOverhead, okiMoveUsesMeter,
-  type OkiLoopMidscreenMode, type OkiLoopPosition, type OkiLoopStrike,
+  type OkiLoopMidscreenMode, type OkiLoopPosition, type OkiLoopStrike, type OkiLoopTrade,
 } from '../utils/okiLoopRecommendations';
 import {
   calculateMoveTotalFrames as calculateUnifiedMoveTotalFrames,
@@ -1588,6 +1588,28 @@ function isExcludedOkiResult(result: { prefix: string; move?: Move; isDriveRush?
   });
 }
 
+function getOkiLoopTrade(result: ExtendedOkiResult): OkiLoopTrade {
+  const frame = opponentFirstActiveFrame.value;
+  const defender = selectedDefenderMove.value;
+  if (!defender || parseStartup(defender.startup) !== normalizedOpponentReversalStartup.value) return { frame };
+
+  const opponentInput = defender.input || getMoveDisplayName(defender);
+  if (result.tradeAdvantage === undefined || !result.move.raw || !defender.raw) return { frame, opponentInput };
+  const caused = getEffectiveHitstun(result.move.raw);
+  const received = getEffectiveHitstun(defender.raw);
+  if (caused.value <= 2 || received.value <= 2) return { frame, opponentInput };
+  return {
+    frame,
+    opponentInput,
+    estimate: {
+      advantage: result.tradeAdvantage,
+      causedHitstun: caused.value,
+      receivedHitstun: received.value,
+      usesBlockstun: caused.type === 'blockstun' || received.type === 'blockstun',
+    },
+  };
+}
+
 const loopRecommendations = computed(() => {
   const data = attackerFrameData.value;
   if (!data || effectiveKnockdownAdv.value <= 0) return null;
@@ -1617,7 +1639,9 @@ const loopRecommendations = computed(() => {
 
   const strikes: OkiLoopStrike[] = [];
   for (const result of candidates) {
-    if (!result.coversOpponent) continue;
+    const trade = result.isTrade && isOkiGroundOverhead(data.character.id, result.move)
+      ? getOkiLoopTrade(result) : undefined;
+    if (!result.coversOpponent && !trade) continue;
 
     // Use the strike's prefix for both inputs. A throw cannot use the DR attack cancel frame.
     strikes.push({
@@ -1625,10 +1649,11 @@ const loopRecommendations = computed(() => {
       setup: getOkiRouteLabel(result),
       driveRush: Boolean(result.isDriveRush),
       cornerOnly: Boolean(result.tags?.includes(CORNER_ROUTE_TAG)),
-      hitFrame: Math.max(wakeupFrame, result.ourActiveStart),
+      hitFrame: trade?.frame ?? Math.max(wakeupFrame, result.ourActiveStart),
       meatyBonus: result.meatyBonus ?? 0,
       onBlock: parseFrameAdvantage(result.calculatedOnBlock),
-      throwSetup: result.isDriveRush ? undefined : getThrowSetup(result.prefixNotation, result.prefixFrames),
+      trade,
+      throwSetup: result.coversOpponent && !result.isDriveRush ? getThrowSetup(result.prefixNotation, result.prefixFrames) : undefined,
     });
   }
 
@@ -1638,7 +1663,7 @@ const loopRecommendations = computed(() => {
 
   // Use spare frames after a dash to keep approaching before a simple grounded attack.
   if (midscreenMode === 'meterless' && dashPrefixes.length && opponentPreActiveWindowValid.value) {
-    const existingMoves = new Set(strikes.map(strike => strike.move));
+    const existingMoves = new Set(strikes.filter(strike => !strike.trade).map(strike => strike.move));
     for (const move of allMoves.value) {
       if (existingMoves.has(move) || !isDriveRushAdvantageMove(move) || !/^[1-9][LMH][PK]$/.test(move.input)
         || !/^\d+$/.test(move.startup) || !/^[1-9]\d*$/.test(move.active) || okiMoveUsesMeter(move)) continue;
@@ -1668,7 +1693,7 @@ const loopRecommendations = computed(() => {
     if (!isOkiGroundOverhead(data.character.id, move) || !isDriveRushAdvantageMove(move)
       || isExcludedOkiResult({ move, prefix: '绿冲', isDriveRush: true }, exclusions)
       || !opponentPreActiveWindowValid.value
-      || strikes.some(strike => strike.move === move && strike.driveRush && !strike.cornerOnly)) continue;
+      || strikes.some(strike => strike.move === move && strike.driveRush && !strike.cornerOnly && !strike.trade)) continue;
     const startup = getDriveRushMoveStartup(move);
     if (startup === null || parseKnownActiveWindowFrames(move.active) === null) continue;
     const delay = wakeupFrame - getFastestDriveRushHitFrame(startup);
