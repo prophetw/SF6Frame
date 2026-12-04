@@ -4,6 +4,7 @@ import { getOkiKnockdownPresets, type OkiKnockdownPreset } from './okiPressure';
 const MIN_RECOMMENDED_BLOCK_ADVANTAGE = -3;
 
 export type OkiLoopPosition = 'corner' | 'midscreen';
+export type OkiLoopMidscreenMode = 'unrestricted' | 'meterless' | 'directDash';
 
 // Grounded overheads identified in the frame-data notes or character practice routes.
 const overheadInputs: Readonly<Record<string, readonly string[]>> = {
@@ -108,11 +109,13 @@ export function getOkiLoopRecommendations(params: {
   strikes: OkiLoopStrike[];
   bait: { setup: string; cornerOnly: boolean };
   position: OkiLoopPosition;
-  meterless: boolean;
+  midscreenMode: OkiLoopMidscreenMode;
   currentKnockdown: OkiKnockdownPreset | null;
   wakeupFrame: number;
 }): { fixedEnder?: OkiLoopEnder; recommendations: OkiLoopRecommendation[] } {
-  const { characterId, moves, guide, strikes, bait, position, meterless, currentKnockdown, wakeupFrame } = params;
+  const { characterId, moves, guide, strikes, bait, position, midscreenMode, currentKnockdown, wakeupFrame } = params;
+  const meterless = position === 'midscreen' && midscreenMode !== 'unrestricted';
+  const directDash = position === 'midscreen' && midscreenMode === 'directDash';
   const enders = new Map<string, OkiLoopEnder[]>();
   const endersByMove = new Map<Move, OkiLoopEnder>();
   for (const move of moves) {
@@ -171,9 +174,11 @@ export function getOkiLoopRecommendations(params: {
     }
 
     const option = { setup: strike.setup, strike, followUps };
+    const commandNormal = directDash && (move.category === 'normal' || move.category === 'unique')
+      && /^[1-9][LMH][PK]$/.test(input);
     if (isOverhead) {
       overhead.push(option);
-    } else if (/^[25][LMH][PK]$/.test(input) || followUps.length > 0) {
+    } else if (/^[25][LMH][PK]$/.test(input) || commandNormal || followUps.length > 0) {
       checkMash.push(option);
       if (strike.throwSetup && strike.hitFrame === wakeupFrame && move.category === 'normal') strikeThrow.push(option);
     }

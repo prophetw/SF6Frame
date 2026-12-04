@@ -15,7 +15,10 @@ import {
 } from '../utils/okiPressure';
 import OkiRouteMemory from '../components/OkiRouteMemory.vue';
 import OkiLoopRecommendations from '../components/OkiLoopRecommendations.vue';
-import { getOkiLoopRecommendations, getOkiNormalThrow, isOkiGroundOverhead, okiMoveUsesMeter, type OkiLoopPosition, type OkiLoopStrike } from '../utils/okiLoopRecommendations';
+import {
+  getOkiLoopRecommendations, getOkiNormalThrow, isOkiGroundOverhead, okiMoveUsesMeter,
+  type OkiLoopMidscreenMode, type OkiLoopPosition, type OkiLoopStrike,
+} from '../utils/okiLoopRecommendations';
 import {
   calculateMoveTotalFrames as calculateUnifiedMoveTotalFrames,
   parseActiveWindowFrames as parseKnownActiveWindowFrames,
@@ -120,7 +123,7 @@ const onlyShowPreferred = ref(false);
 const onlyShowSafeBait = ref(false);
 const excludeCornerResults = ref(false);
 const loopPosition = ref<OkiLoopPosition>('corner');
-const loopMeterless = ref(false);
+const loopMidscreenMode = ref<OkiLoopMidscreenMode>('unrestricted');
 const invincibleStartup = ref<number>(DEFAULT_INVINCIBLE_STARTUP);
 const normalizedInvincibleStartup = computed(() => Math.max(1, Math.trunc(invincibleStartup.value || DEFAULT_INVINCIBLE_STARTUP)));
 const showAllBaitResults = ref(false);
@@ -1590,7 +1593,9 @@ const loopRecommendations = computed(() => {
   if (!data || effectiveKnockdownAdv.value <= 0) return null;
 
   const midscreen = loopPosition.value === 'midscreen';
-  const meterless = midscreen && loopMeterless.value;
+  const midscreenMode = midscreen ? loopMidscreenMode.value : 'unrestricted';
+  const meterless = midscreenMode !== 'unrestricted';
+  const directDash = midscreenMode === 'directDash';
   const wakeupFrame = opponentWakeupFrame.value;
   const exclusions = excludedMoves.value.filter(move => move.characterId === data.character.id);
   const candidates = allOkiResults.value.filter(result => !isExcludedOkiResult(result, exclusions)
@@ -1606,7 +1611,7 @@ const loopRecommendations = computed(() => {
     if (!normalThrow || normalThrowStartup <= 0 || normalThrowActive <= 0) return;
     const throwDelay = Math.max(0, earliestThrowInput - prefixFrames);
     const throwFrame = prefixFrames + throwDelay + normalThrowStartup;
-    if (throwDelay > 3 || Math.max(throwFrame, earliestThrowableFrame.value) >= opponentFirstActiveFrame.value) return;
+    if (throwDelay > (directDash ? 0 : 3) || Math.max(throwFrame, earliestThrowableFrame.value) >= opponentFirstActiveFrame.value) return;
     return [prefix, throwDelay ? `等 ${throwDelay}F` : '', `投 ${normalThrow.input}`].filter(Boolean).join(' → ');
   }
 
@@ -1632,7 +1637,7 @@ const loopRecommendations = computed(() => {
     && !isExcludedOkiResult({ prefix: prefix.name }, exclusions)) : [];
 
   // Use spare frames after a dash to keep approaching before a simple grounded attack.
-  if (meterless && dashPrefixes.length && opponentPreActiveWindowValid.value) {
+  if (midscreenMode === 'meterless' && dashPrefixes.length && opponentPreActiveWindowValid.value) {
     const existingMoves = new Set(strikes.map(strike => strike.move));
     for (const move of allMoves.value) {
       if (existingMoves.has(move) || !isDriveRushAdvantageMove(move) || !/^[1-9][LMH][PK]$/.test(move.input)
@@ -1680,7 +1685,7 @@ const loopRecommendations = computed(() => {
     });
   }
 
-  const [safeWhiff] = candidates.filter(result => result.ourActiveEnd < wakeupFrame
+  const [safeWhiff] = (directDash ? [] : candidates).filter(result => result.ourActiveEnd < wakeupFrame
     && result.invincibleGuard.isRecommendedBait && result.invincibleGuard.canBlock)
     .sort((a, b) => Number(Boolean(a.tags?.includes(CORNER_ROUTE_TAG))) - Number(Boolean(b.tags?.includes(CORNER_ROUTE_TAG)))
       || Number(Boolean(a.isDriveRush)) - Number(Boolean(b.isDriveRush))
@@ -1703,7 +1708,7 @@ const loopRecommendations = computed(() => {
       cornerOnly: !dashGuard && Boolean(safeWhiff?.tags?.includes(CORNER_ROUTE_TAG)),
     },
     position: loopPosition.value,
-    meterless,
+    midscreenMode,
     currentKnockdown: selectedKnockdownMove.value,
     wakeupFrame,
   });
@@ -3690,7 +3695,7 @@ function formatFrameDelta(val: number): string {
       <OkiLoopRecommendations
         v-if="loopRecommendations"
         v-model:position="loopPosition"
-        v-model:meterless="loopMeterless"
+        v-model:midscreen-mode="loopMidscreenMode"
         :recommendations="loopRecommendations.recommendations"
         :fixed-ender="loopRecommendations.fixedEnder"
         :current-knockdown="selectedKnockdownMove"

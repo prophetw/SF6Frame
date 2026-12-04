@@ -25,7 +25,7 @@ describe('meterless oki recommendations', () => {
       pressure: [],
     };
     const { recommendations } = getOkiLoopRecommendations({
-      characterId: 'ryu', moves, guide, position: 'midscreen', meterless: true,
+      characterId: 'ryu', moves, guide, position: 'midscreen', midscreenMode: 'meterless',
       currentKnockdown: null, wakeupFrame: 38,
       strikes: [{ move: low, setup: '前冲 → 2LK', driveRush: false, cornerOnly: false, hitFrame: 38, meatyBonus: 0, onBlock: -3 }],
       bait: { setup: '前冲 → 按住后防御', cornerOnly: false },

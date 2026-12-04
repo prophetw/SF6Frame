@@ -595,7 +595,7 @@ try {
     await screenshot('desktop-luke-safe-loop.png', '.oki-loop-recommendations');
   });
 
-  await check('Luke corner and midscreen recommendations use different approaches', async () => {
+  await check('Luke position and midscreen modes keep their own route timings', async () => {
     const corner = '.loop-position-switch [data-position="corner"]';
     const midscreen = '.loop-position-switch [data-position="midscreen"]';
     const checkMash = '[data-kind="checkMash"]';
@@ -616,7 +616,7 @@ try {
 
     await page.setViewport({ width: 390, height: 844, deviceScaleFactor: 1 });
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
-    const free = '.loop-meter-switch button:last-child';
+    const free = '.loop-midscreen-switch [data-mode="meterless"]';
     await page.click(free);
     assert.equal(await page.$eval(free, node => node.getAttribute('aria-pressed')), 'true');
     assert.equal(await page.$eval(`${checkMash} .loop-setup`, node => node.innerText), '前冲 → 前走 13F → 2LK');
@@ -626,10 +626,23 @@ try {
     assert.match(await page.$eval('.loop-footnote', node => node.innerText), /不消耗斗气和超必杀槽/);
     await screenshot('mobile-luke-meterless-loop.png', checkMash);
 
-    await page.click('.loop-meter-switch button:first-child');
+    const direct = '.loop-midscreen-switch [data-mode="directDash"]';
+    await page.click(direct);
+    assert.equal(await page.$eval(direct, node => node.getAttribute('aria-pressed')), 'true');
+    assert.equal(await page.$eval(`${checkMash} .loop-setup`, node => node.innerText), '前冲 → 6HP');
+    assert.equal(await page.$eval(`${checkMash} .loop-on-block`, node => node.innerText), '被防 -1F');
+    assert.match(await page.$eval(checkMash, node => node.innerText), /命中续连\s+HP（派生） → 214HP[\s\S]*214HP \+42F/);
+    assert.doesNotMatch(await page.$eval('.loop-grid', node => node.innerText), /前走|等 \d+F|绿冲|\bDRC?\b/);
+    assert.match(await page.$eval('[data-kind="strikeThrow"]', node => node.innerText), /暂无帧数达标的前冲直出路线/);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    await screenshot('mobile-luke-direct-dash-loop.png', checkMash);
+
+    await page.click(free);
+    assert.equal(await page.$eval(`${checkMash} .loop-setup`, node => node.innerText), '前冲 → 前走 13F → 2LK');
+    await page.click('.loop-midscreen-switch [data-mode="unrestricted"]');
     assert.equal(await page.$eval(`${checkMash} .loop-setup`, node => node.innerText), '前冲 + 绿冲 → 2MP');
     await page.click(corner);
-    assert.equal(await page.$('.loop-meter-switch'), null);
+    assert.equal(await page.$('.loop-midscreen-switch'), null);
     assert.equal(await page.$eval(`${checkMash} .loop-setup`, node => node.innerText), cornerSetup);
     assert.equal(await page.$eval('.loop-header p strong', node => node.innerText), '+36F');
   });

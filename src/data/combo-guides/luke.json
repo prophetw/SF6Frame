@@ -24,6 +24,15 @@
       "difficulty": "中等",
       "when": "站重拳抓住对手的地面动作时，把轻闪光拳蓄满，再接中闪光拳。",
       "input": "5HP → 214[LP] → 214MP"
+    },
+    {
+      "difficulty": "入门",
+      "when": "确认前重拳命中且后续够得到时，再按重拳派生，接不蓄力的重闪光拳击倒。前重拳被防时收手。",
+      "input": "6HP → HP（派生） → 214HP",
+      "source": {
+        "label": "SuperCombo 连段",
+        "url": "https://wiki.supercombo.gg/w/Street_Fighter_6/Luke/Combos"
+      }
     }
   ],
   "punish": [
