@@ -23,9 +23,13 @@ async function check(name, run) {
   console.log(`PASS ${name}`);
 }
 
-async function fill(selector, value) {
+async function clickCentered(selector) {
   await page.$eval(selector, node => node.scrollIntoView({ block: 'center', inline: 'nearest', behavior: 'instant' }));
   await page.click(selector);
+}
+
+async function fill(selector, value) {
+  await clickCentered(selector);
   assert.equal(await page.$eval(selector, node => node === document.activeElement), true, `${selector} must have keyboard focus`);
   await page.keyboard.down('Control');
   await page.keyboard.press('A');
@@ -63,13 +67,13 @@ async function screenshot(name, selector) {
 
 async function openLoopAlternative(card, setup) {
   const alternatives = `${card} .loop-alternatives`;
-  if (!await page.$eval(alternatives, node => node.open)) await page.click(`${alternatives} > summary`);
+  if (!await page.$eval(alternatives, node => node.open)) await clickCentered(`${alternatives} > summary`);
   await page.waitForSelector(`${alternatives} ul`);
   const index = await page.$$eval(`${alternatives} li`, (items, expected) => items.findIndex(item =>
     item.querySelector('.loop-setup')?.textContent.trim() === expected), setup);
   assert.ok(index >= 0, `Missing alternative: ${setup}`);
   const route = `${alternatives} li:nth-child(${index + 1}) > details`;
-  if (!await page.$eval(route, node => node.open)) await page.click(`${route} > summary`);
+  if (!await page.$eval(route, node => node.open)) await clickCentered(`${route} > summary`);
   return route;
 }
 
@@ -532,7 +536,7 @@ try {
       && !document.querySelector('.preset-frame-select'));
   });
 
-  await check('Ryu loop recommends four setups that can return to heavy Shoryuken', async () => {
+  await check('Ryu loop prioritizes the plus strike/throw and shows heavy Shoryuken follow-ups', async () => {
     await page.setViewport({ width: 1440, height: 1000, deviceScaleFactor: 1 });
     await page.goto(`${report.url}?character=ryu&move=623HP&advantage=37`);
     const panel = '.oki-loop-recommendations';
@@ -545,9 +549,10 @@ try {
     assert.equal(state.aboveResults, true);
     assert.match(state.fixed, /优先收尾 623HP \+37F/);
     assert.deepEqual(state.cards.map(card => card.kind), ['strikeThrow', 'checkMash', 'baitReversal', 'overhead']);
-    for (const card of state.cards) {
+    for (const card of state.cards.slice(1)) {
       assert.match(card.text, /623HP \+37F\s+复现击倒后重复本轮/);
     }
+    assert.match(state.cards[0].text, /被防 \+2F[\s\S]*2MP → 214MK/);
     assert.match(state.cards[0].text, /投 LPLK/);
     assert.match(state.cards[0].text, /投中\s+LPLK \+17F/);
     assert.match(state.cards[1].text, /起身普通技\s*（4F）/);
@@ -570,18 +575,21 @@ try {
     await page.click(`${strikeThrow} .loop-next:not(.loop-throw-next) button`);
     await page.waitForFunction(() => document.querySelector('.knockdown-card.active .move-input')?.textContent === '623HP'
       && document.querySelector('.oki-context-summary strong')?.textContent === '38F');
-    assert.match(await page.$eval(strikeThrow, node => node.innerText), /623HP \+37F\s+复现击倒后重复本轮/);
+    assert.match(await page.$eval('[data-kind="checkMash"]', node => node.innerText), /623HP \+37F\s+复现击倒后重复本轮/);
     await page.click('.corner-filter input');
     assert.equal(await page.$$eval('.oki-loop-recommendations .loop-condition', nodes => nodes.some(node => node.textContent === '版边限定')), false);
   });
 
-  await check('Jamie recommendations favor the selected light finisher and show missing overhead conversion', async () => {
+  await check('Jamie light finisher remains available alongside plus pressure', async () => {
     await page.goto(`${report.url}?character=jamie&move=623LK&advantage=42`);
     await page.waitForFunction(() => document.querySelector('.loop-header p')?.textContent.includes('优先收尾 623LK +42F'));
     const checkMash = '[data-kind="checkMash"]';
-    assert.match(await page.$eval(checkMash, node => node.innerText), /前冲x2 → 2LP[\s\S]*命中续连\s+5LK~LK → 623LK/);
-    await page.click(`${checkMash} summary`);
-    assert.match(await page.$eval(`${checkMash} .loop-details`, node => node.innerText), /后受身尚未经训练场验证/);
+    assert.match(await page.$eval(`${checkMash} > .loop-route .loop-on-block`, node => node.innerText), /^被防 \+\d+F$/);
+    const light = await openLoopAlternative(checkMash, '前冲x2 → 2LP');
+    assert.match(await page.$eval(light, node => node.innerText), /命中续连\s+5LK~LK → 623LK/);
+    await page.click(`${light} .loop-details summary`);
+    assert.match(await page.$eval(`${light} .loop-details`, node => node.innerText), /后受身尚未经训练场验证/);
+    await page.click(`${checkMash} .loop-alternatives > summary`);
     assert.match(await page.$eval('[data-kind="overhead"]', node => node.innerText), /6MK[\s\S]*暂无可确认的击倒收尾/);
   });
 
@@ -613,17 +621,18 @@ try {
     const checkMash = '[data-kind="checkMash"]';
     assert.equal(await page.$eval(corner, node => node.getAttribute('aria-pressed')), 'true');
     const cornerSetup = await page.$eval(`${checkMash} .loop-setup`, node => node.innerText);
-    assert.equal(cornerSetup, '5HK → 2LK');
-    assert.match(await page.$eval('[data-kind="strikeThrow"]', node => node.innerText), /5HK → 投 LPLK/);
+    const alternatives = `${checkMash} .loop-alternatives`;
+    const cornerLow = await openLoopAlternative(checkMash, '5HK → 2LK');
+    assert.match(await page.$eval(cornerLow, node => node.innerText), /版边限定/);
+    await page.click(`${alternatives} > summary`);
 
     await page.click(midscreen);
     assert.equal(await page.$eval(midscreen, node => node.getAttribute('aria-pressed')), 'true');
-    assert.equal(await page.$eval(`${checkMash} .loop-setup`, node => node.innerText), '前冲 → 6HP');
-    assert.equal(await page.$eval(`${checkMash} .loop-on-block`, node => node.innerText), '被防 -1F');
-    const alternatives = `${checkMash} .loop-alternatives`;
-    const rush = await openLoopAlternative(checkMash, '前冲 + 绿冲 → 2MP');
-    const rushRoute = await page.$eval(rush, node => node.innerText);
-    assert.match(rushRoute, /被防 \+6F[\s\S]*消耗斗气[\s\S]*命中续连\s+2LP → 214LP[\s\S]*重复本轮/);
+    assert.equal(await page.$eval(`${checkMash} .loop-setup`, node => node.innerText), '前冲 + 绿冲 → 2MP');
+    assert.equal(await page.$eval(`${checkMash} .loop-on-block`, node => node.innerText), '被防 +6F');
+    assert.match(await page.$eval(checkMash, node => node.innerText), /消耗斗气[\s\S]*命中续连\s+2LP → 214LP[\s\S]*重复本轮/);
+    const directHeavy = await openLoopAlternative(checkMash, '前冲 → 6HP');
+    assert.match(await page.$eval(directHeavy, node => node.innerText), /被防 -1F[\s\S]*HP（派生） → 214HP/);
     await page.click(`${alternatives} > summary`);
     assert.match(await page.$eval('[data-kind="baitReversal"] .loop-setup', node => node.innerText), /前冲x2 → 按住后防御/);
     assert.doesNotMatch(await page.$eval('.loop-grid', node => node.innerText), /版边限定|Stand HK/);
@@ -635,15 +644,17 @@ try {
     const free = '.loop-midscreen-switch [data-mode="meterless"]';
     await page.click(free);
     assert.equal(await page.$eval(free, node => node.getAttribute('aria-pressed')), 'true');
-    assert.equal(await page.$eval(`${checkMash} .loop-setup`, node => node.innerText), '前冲 → 前走 13F → 2LK');
-    assert.equal(await page.$eval(`${checkMash} .loop-on-block`, node => node.innerText), '被防 -3F');
-    assert.match(await page.$eval(checkMash, node => node.innerText), /命中续连\s+2LP → 214LP[\s\S]*重复本轮/);
+    assert.equal(await page.$eval(`${checkMash} .loop-setup`, node => node.innerText), '前冲 → 前走 12F → 2MP');
+    assert.equal(await page.$eval(`${checkMash} .loop-on-block`, node => node.innerText), '被防 +1F');
+    const walkingLow = await openLoopAlternative(checkMash, '前冲 → 前走 13F → 2LK');
+    assert.match(await page.$eval(walkingLow, node => node.innerText), /命中续连\s+2LP → 214LP[\s\S]*重复本轮/);
     assert.doesNotMatch(await page.$eval('.loop-grid', node => node.innerText), /绿冲|\bDRC?\b|\bSA[1-3]\b/);
     assert.match(await page.$eval('.loop-footnote', node => node.innerText), /不消耗斗气和超必杀槽/);
     await screenshot('mobile-luke-meterless-loop.png', checkMash);
+    await clickCentered(`${alternatives} > summary`);
 
     const direct = '.loop-midscreen-switch [data-mode="directDash"]';
-    await page.click(direct);
+    await clickCentered(direct);
     assert.equal(await page.$eval(direct, node => node.getAttribute('aria-pressed')), 'true');
     assert.equal(await page.$eval(`${checkMash} .loop-setup`, node => node.innerText), '前冲 → 6HP');
     assert.equal(await page.$eval(`${checkMash} .loop-on-block`, node => node.innerText), '被防 -1F');
@@ -653,11 +664,11 @@ try {
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     await screenshot('mobile-luke-direct-dash-loop.png', checkMash);
 
-    await page.click(free);
-    assert.equal(await page.$eval(`${checkMash} .loop-setup`, node => node.innerText), '前冲 → 前走 13F → 2LK');
-    await page.click('.loop-midscreen-switch [data-mode="unrestricted"]');
-    assert.equal(await page.$eval(`${checkMash} .loop-setup`, node => node.innerText), '前冲 → 6HP');
-    await page.click(corner);
+    await clickCentered(free);
+    assert.equal(await page.$eval(`${checkMash} .loop-setup`, node => node.innerText), '前冲 → 前走 12F → 2MP');
+    await clickCentered('.loop-midscreen-switch [data-mode="unrestricted"]');
+    assert.equal(await page.$eval(`${checkMash} .loop-setup`, node => node.innerText), '前冲 + 绿冲 → 2MP');
+    await clickCentered(corner);
     assert.equal(await page.$('.loop-midscreen-switch'), null);
     assert.equal(await page.$eval(`${checkMash} .loop-setup`, node => node.innerText), cornerSetup);
     assert.equal(await page.$eval('.loop-header p strong', node => node.innerText), '+36F');
@@ -720,6 +731,28 @@ try {
     await page.click('.loop-midscreen-switch [data-mode="meterless"]');
     assert.equal(await page.$eval(`${primary} .loop-setup`, node => node.innerText), '前冲 → 6HP');
     assert.doesNotMatch(await page.$eval('.loop-grid', node => node.innerText), /D\.214|需电刃蓄力|消耗斗气/);
+  });
+
+  await check('Ryu +35F recommends the plus-on-block Hashogeki before negative hit confirms', async () => {
+    await page.setViewport({ width: 1440, height: 1000, deviceScaleFactor: 1 });
+    await page.goto(`${report.url}?character=ryu&move=214LK&advantage=35`);
+    await page.waitForFunction(() => document.querySelector('.knockdown-card.active .move-input')?.textContent === '214LK'
+      && document.querySelector('.loop-header p strong')?.textContent === '+35F');
+    await page.click('.loop-position-switch [data-position="midscreen"]');
+    await page.click('.loop-midscreen-switch [data-mode="meterless"]');
+    await fill('.auto-match-search-input', '214LP');
+    const matchingRow = await page.$$eval('.oki-results-table .result-row-auto.success', rows => rows.find(row =>
+      row.querySelector('.combo-prefix')?.textContent.trim() === '前冲'
+      && row.querySelector('.oki-combo-primary .move-input')?.textContent.trim() === '214LP')?.children[9]?.textContent.trim());
+    assert.equal(matchingRow, '+2');
+
+    const checkMash = '[data-kind="checkMash"]';
+    const primary = `${checkMash} > .loop-route`;
+    assert.equal(await page.$eval(`${primary} .loop-setup`, node => node.innerText), '前冲 → 214LP');
+    assert.equal(await page.$eval(`${primary} .loop-on-block`, node => node.innerText), '被防 +2F');
+    const walking = await openLoopAlternative(checkMash, '前冲 → 前走 11F → 5MP');
+    assert.match(await page.$eval(walking, node => node.innerText), /被防 -1F/);
+    await screenshot('desktop-ryu-plus-pressure.png', '.oki-loop-recommendations');
   });
 
   await check('no visible UI errors, console errors or failed HTTP requests', async () => {

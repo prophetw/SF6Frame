@@ -1,4 +1,5 @@
 import type { ComboGuide, Move, PracticeCombo } from '../types';
+import { parseActiveWindowFrames } from './frameTotals';
 import { getOkiKnockdownPresets, type OkiKnockdownPreset } from './okiPressure';
 
 const MIN_RECOMMENDED_BLOCK_ADVANTAGE = -3;
@@ -230,9 +231,11 @@ export function getOkiLoopRecommendations(params: {
     const option = { setup: strike.setup, strike, followUps, resources };
     const commandNormal = (move.category === 'normal' || move.category === 'unique')
       && /^[1-9][LMH][PK]$/.test(input);
+    const plusSpecial = move.category === 'special' && strike.onBlock > 0
+      && (parseActiveWindowFrames(move.active) ?? 0) > 0;
     if (isOverhead) {
       (strike.trade ? overheadTrades : overhead).push(option);
-    } else if (commandNormal || followUps.length > 0) {
+    } else if (commandNormal || plusSpecial || followUps.length > 0) {
       checkMash.push(option);
       if (strike.throwSetup && strike.hitFrame === wakeupFrame && move.category === 'normal') strikeThrow.push(option);
     }
@@ -273,6 +276,8 @@ export function getOkiLoopRecommendations(params: {
       const aStrike = a.option.strike;
       const bStrike = b.option.strike;
       if (Boolean(aStrike?.trade) !== Boolean(bStrike?.trade)) return aStrike?.trade ? 1 : -1;
+      const plusOrder = Number((bStrike?.onBlock ?? 0) > 0) - Number((aStrike?.onBlock ?? 0) > 0);
+      if (plusOrder) return plusOrder;
       const denjinOrder = Number(a.resources.includes('denjin')) - Number(b.resources.includes('denjin'));
       if (denjinOrder) return denjinOrder;
       const aTradeAdvantage = aStrike?.trade?.estimate?.advantage ?? -Infinity;
