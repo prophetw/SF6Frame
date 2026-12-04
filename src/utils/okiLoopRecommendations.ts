@@ -30,12 +30,18 @@ export function getOkiNormalThrow(moves: Move[]): Move | undefined {
 export interface OkiLoopTrade {
   frame: number;
   opponentInput?: string;
+  referenceCharacter?: string;
   estimate?: {
     advantage: number;
     causedHitstun: number;
     receivedHitstun: number;
     usesBlockstun: boolean;
   };
+}
+
+interface BaitTiming {
+  wakeupLead: number;
+  guardMargin: number;
 }
 
 export interface OkiLoopStrike {
@@ -77,6 +83,7 @@ export interface OkiLoopRoute {
   resources: OkiLoopResource[];
   onBlock?: number;
   trade?: OkiLoopTrade;
+  baitTiming?: BaitTiming;
   cornerOnly?: boolean;
   throwSetup?: string;
   throwEnder?: OkiLoopEnder;
@@ -142,7 +149,12 @@ export function getOkiLoopRecommendations(params: {
   moves: Move[];
   guide: ComboGuide | null;
   strikes: OkiLoopStrike[];
-  baits: { setup: string; cornerOnly: boolean; action?: Pick<OkiLoopStrike, 'move' | 'driveRush' | 'prefixInput'> }[];
+  baits: {
+    setup: string;
+    cornerOnly: boolean;
+    timing?: BaitTiming;
+    action?: Pick<OkiLoopStrike, 'move' | 'driveRush' | 'prefixInput'>;
+  }[];
   position: OkiLoopPosition;
   mode: OkiLoopMode;
   currentKnockdown: OkiKnockdownPreset | null;
@@ -247,7 +259,7 @@ export function getOkiLoopRecommendations(params: {
     ...candidate,
     resources: candidate.action ? setupResources(candidate.action) : [],
   })).find(candidate => !meterless || candidate.resources.length === 0)
-    ?? { setup: '按住后防御', cornerOnly: false, resources: [] };
+    ?? { setup: '按住后防御', cornerOnly: false, timing: undefined, resources: [] };
   const baitReversal: Option[] = [{ setup: bait.setup, followUps: punish, resources: bait.resources }];
   const groups = { strikeThrow, checkMash, baitReversal, overhead: overhead.length ? overhead : overheadTrades };
 
@@ -284,8 +296,10 @@ export function getOkiLoopRecommendations(params: {
       if (plusOrder) return plusOrder;
       const denjinOrder = Number(a.resources.includes('denjin')) - Number(b.resources.includes('denjin'));
       if (denjinOrder) return denjinOrder;
-      const aTradeAdvantage = aStrike?.trade?.estimate?.advantage ?? -Infinity;
-      const bTradeAdvantage = bStrike?.trade?.estimate?.advantage ?? -Infinity;
+      const aTrade = aStrike?.trade;
+      const bTrade = bStrike?.trade;
+      const aTradeAdvantage = (aTrade?.referenceCharacter ? undefined : aTrade?.estimate?.advantage) ?? -Infinity;
+      const bTradeAdvantage = (bTrade?.referenceCharacter ? undefined : bTrade?.estimate?.advantage) ?? -Infinity;
       if (aTradeAdvantage !== bTradeAdvantage) return bTradeAdvantage - aTradeAdvantage;
       return Number(Boolean(b.followUp)) - Number(Boolean(a.followUp))
         || a.resources.length - b.resources.length
@@ -309,6 +323,7 @@ export function getOkiLoopRecommendations(params: {
         resources,
         onBlock: strike?.onBlock ?? undefined,
         trade: strike?.trade,
+        baitTiming: kind === 'baitReversal' ? bait.timing : undefined,
         cornerOnly: kind === 'baitReversal' ? bait.cornerOnly : strike?.cornerOnly,
         throwSetup,
         throwEnder: throwSetup && normalThrow ? endersByMove.get(normalThrow) : undefined,

@@ -82,6 +82,7 @@ function toggleAlternatives(kind: OkiLoopKind, event: Event) {
           :current-knockdown="currentKnockdown"
           :advantage="advantage"
           :opponent-startup="opponentStartup"
+          :invincible-startup="invincibleStartup"
           @select-knockdown="$emit('selectKnockdown', $event)"
         />
         <p v-else-if="mode === 'directDash'" class="loop-description">暂无帧数达标的前冲直出路线。</p>
@@ -100,6 +101,7 @@ function toggleAlternatives(kind: OkiLoopKind, event: Event) {
                 :current-knockdown="currentKnockdown"
                 :advantage="advantage"
                 :opponent-startup="opponentStartup"
+                :invincible-startup="invincibleStartup"
                 @select-knockdown="$emit('selectKnockdown', $event)"
               />
             </li>

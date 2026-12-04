@@ -1592,21 +1592,32 @@ function isExcludedOkiResult(result: { prefix: string; move?: Move; isDriveRush?
   });
 }
 
+const referenceTradeMove = computed(() => {
+  const startup = normalizedOpponentReversalStartup.value;
+  const normals = defenderMoves.value.filter(move => move.category === 'normal' && !isAirborneMove(move)
+    && parseStartup(move.startup) === startup && move.raw && getEffectiveHitstun(move.raw).value > 2);
+  return normals.find(move => move.input === '2LP') ?? normals[0];
+});
+
 function getOkiLoopTrade(result: ExtendedOkiResult): OkiLoopTrade {
   const frame = opponentFirstActiveFrame.value;
-  const defender = selectedDefenderMove.value;
+  const selected = selectedDefenderMove.value;
+  const defender = selected ?? referenceTradeMove.value;
   if (!defender || parseStartup(defender.startup) !== normalizedOpponentReversalStartup.value) return { frame };
 
-  const opponentInput = defender.input || getMoveDisplayName(defender);
-  if (result.tradeAdvantage === undefined || !result.move.raw || !defender.raw) return { frame, opponentInput };
+  const trade = {
+    frame,
+    opponentInput: defender.input || getMoveDisplayName(defender),
+    referenceCharacter: selected ? undefined : defenderFrameData.value?.character.name,
+  };
+  if (!result.move.raw || !defender.raw) return trade;
   const caused = getEffectiveHitstun(result.move.raw);
   const received = getEffectiveHitstun(defender.raw);
-  if (caused.value <= 2 || received.value <= 2) return { frame, opponentInput };
+  if (caused.value <= 2 || received.value <= 2) return trade;
   return {
-    frame,
-    opponentInput,
+    ...trade,
     estimate: {
-      advantage: result.tradeAdvantage,
+      advantage: caused.value - received.value,
       causedHitstun: caused.value,
       receivedHitstun: received.value,
       usesBlockstun: caused.type === 'blockstun' || received.type === 'blockstun',
@@ -1717,13 +1728,28 @@ const loopRecommendations = computed(() => {
     });
   }
 
-  const dashGuard = dashPrefixes.find(prefix => calculateWakeupInvincibleGuard({
-    opponentWakeupFrame: wakeupFrame,
-    invincibleStartup: normalizedInvincibleStartup.value,
-    totalFrames: prefix.frames,
-  }).canBlock);
+  function getBaitTiming(guard: WakeupInvincibleGuard) {
+    if (guard.totalFrames === null || guard.safetyMargin === null) return;
+    return {
+      wakeupLead: wakeupFrame - (guard.totalFrames + 1),
+      guardMargin: guard.safetyMargin,
+    };
+  }
 
-  const baits = dashGuard ? [{ setup: `${dashGuard.name} → 按住后防御`, cornerOnly: false }]
+  const dashGuard = dashPrefixes.map(prefix => ({
+    prefix,
+    guard: calculateWakeupInvincibleGuard({
+      opponentWakeupFrame: wakeupFrame,
+      invincibleStartup: normalizedInvincibleStartup.value,
+      totalFrames: prefix.frames,
+    }),
+  })).find(({ guard }) => guard.canBlock);
+
+  const baits = dashGuard ? [{
+    setup: `${dashGuard.prefix.name} → 按住后防御`,
+    cornerOnly: false,
+    timing: getBaitTiming(dashGuard.guard),
+  }]
     : (directDash ? [] : candidates).filter(result => result.ourActiveEnd < wakeupFrame
       && result.invincibleGuard.isRecommendedBait && result.invincibleGuard.canBlock)
       .sort((a, b) => Number(Boolean(a.tags?.includes(CORNER_ROUTE_TAG))) - Number(Boolean(b.tags?.includes(CORNER_ROUTE_TAG)))
@@ -1732,6 +1758,7 @@ const loopRecommendations = computed(() => {
       .map(result => ({
         setup: `${getOkiRouteLabel(result)}（挥空） → 按住后防御`,
         cornerOnly: Boolean(result.tags?.includes(CORNER_ROUTE_TAG)),
+        timing: getBaitTiming(result.invincibleGuard),
         action: { move: result.move, driveRush: Boolean(result.isDriveRush), prefixInput: result.prefixInput },
       }));
 

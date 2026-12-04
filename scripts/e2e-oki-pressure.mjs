@@ -680,19 +680,21 @@ try {
     await page.click('.loop-mode-switch [data-mode="directDash"]');
     assert.equal(await page.$eval(`${overhead} .loop-setup`, node => node.innerText), '前冲 → 6MP');
     assert.equal(await page.$eval(`${overhead} .loop-on-block`, node => node.innerText), '站防 -3F');
-    assert.match(await page.$eval(`${overhead} .loop-trade`, node => node.innerText), /第 40F 相杀.*4F 抢招[\s\S]*选择对应发生帧/);
+    assert.equal(await page.$eval(`${overhead} .loop-on-block .frame-negative`, node => node.innerText), '-3F');
+    assert.match(await page.$eval(`${overhead} .loop-trade`, node => node.innerText), /第 40F 相杀.*4F 抢招[\s\S]*参考 · 对 Ryu 2LP 相杀后 \+10F/);
 
     const defenderSearch = '.opponent-info input[placeholder="选择或搜索对手招式..."]';
     await page.$eval(defenderSearch, node => node.scrollIntoView({ block: 'center', behavior: 'instant' }));
     await page.click(defenderSearch);
-    await page.keyboard.type('2LP');
+    await page.keyboard.type('5LP');
     const defenderOption = '.opponent-info .move-option';
     await page.waitForSelector(defenderOption, { visible: true });
-    assert.equal(await page.$eval(`${defenderOption} .move-input`, node => node.innerText), '2LP');
+    assert.equal(await page.$eval(`${defenderOption} .move-input`, node => node.innerText), '5LP');
     await page.click(defenderOption);
-    assert.match(await page.$eval(`${overhead} .loop-trade`, node => node.innerText), /对 2LP 相杀后 \+10F/);
+    assert.equal(await page.$eval(`${overhead} .loop-trade-advantage`, node => node.innerText), '对 5LP 相杀后 +11F');
+    assert.equal(await page.$eval(`${overhead} .loop-trade-advantage .frame-positive`, node => node.innerText), '+11F');
     await page.click(`${overhead} .loop-trade summary`);
-    assert.match(await page.$eval(`${overhead} .loop-trade`, node => node.innerText), /我方造成 27F − 对方造成\s+17F = \+10F/);
+    assert.match(await page.$eval(`${overhead} .loop-trade`, node => node.innerText), /我方造成 27F − 对方造成\s+16F = \+11F/);
     await screenshot('mobile-luke-overhead-trade.png', overhead);
 
     await page.goto(`${report.url}?character=ryu`);
@@ -788,7 +790,13 @@ try {
     await clickCentered(direct);
     assert.equal(await page.$eval(direct, node => node.getAttribute('aria-pressed')), 'true');
     assert.equal(await page.$eval(setup, node => node.innerText), '前冲 → 6HP');
-    assert.match(await page.$eval('[data-kind="baitReversal"] .loop-setup', node => node.innerText), /^前冲x2 → 按住后防御$/);
+    const bait = '[data-kind="baitReversal"]';
+    assert.match(await page.$eval(`${bait} .loop-setup`, node => node.innerText), /^前冲x2 → 按住后防御$/);
+    assert.equal(await page.$eval(`${bait} .loop-bait-lead .frame-negative`, node => node.innerText), '-2F');
+    await fill('.invincible-startup-input', 2);
+    assert.equal(await page.$eval(`${bait} .loop-bait-margin`, node => node.innerText), '防 2F 无敌余量 0F（极限）');
+    assert.equal(await page.$eval(`${bait} .loop-bait-margin .loop-frame-limit`, node => node.innerText), '0F');
+    await fill('.invincible-startup-input', 5);
     assert.doesNotMatch(await page.$eval('.loop-grid', node => node.innerText), /前走|等 \d+F|绿冲|挥空/);
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     await screenshot('mobile-luke-corner-modes.png', '.oki-loop-recommendations');
@@ -802,6 +810,27 @@ try {
     await clickCentered(midscreen);
     assert.equal(await page.$eval(unrestricted, node => node.getAttribute('aria-pressed')), 'true');
     assert.equal(await page.$eval(setup, node => node.innerText), '前冲 + 绿冲 → 2MP');
+  });
+
+  await check('Luke corner +28F displays separate, highlighted bait, overhead trade and guard values', async () => {
+    await page.setViewport({ width: 1440, height: 1000, deviceScaleFactor: 1 });
+    await page.goto(`${report.url}?character=luke&move=623LP&advantage=28`);
+    await page.reload();
+    await page.waitForFunction(() => document.querySelector('.knockdown-card.active .move-input')?.textContent === '623LP'
+      && document.querySelector('.loop-header p strong')?.textContent === '+28F');
+    await clickCentered('.loop-position-switch [data-position="corner"]');
+    await clickCentered('.loop-mode-switch [data-mode="unrestricted"]');
+    const bait = '[data-kind="baitReversal"] > .loop-route';
+    const overhead = '[data-kind="overhead"] > .loop-route';
+    assert.equal(await page.$eval(`${bait} .loop-setup`, node => node.innerText), '绿冲 → 2LP（挥空） → 按住后防御');
+    assert.equal(await page.$eval(`${bait} .loop-bait-lead`, node => node.innerText), '收招先动 +2F');
+    assert.equal(await page.$eval(`${bait} .loop-bait-lead .frame-positive`, node => node.innerText), '+2F');
+    assert.equal(await page.$eval(`${bait} .loop-bait-margin`, node => node.innerText), '防 5F 无敌余量 +7F');
+    assert.equal(await page.$eval(`${bait} .loop-bait-margin .frame-positive`, node => node.innerText), '+7F');
+    assert.equal(await page.$eval(`${overhead} .loop-on-block`, node => node.innerText), '站防 +1F');
+    assert.match(await page.$eval(`${overhead} .loop-trade`, node => node.innerText), /第 32F 相杀.*4F 抢招/);
+    assert.equal(await page.$eval(`${overhead} .loop-trade-advantage .frame-positive`, node => node.innerText), '+10F');
+    await screenshot('desktop-luke-frame-advantages.png', '.oki-loop-recommendations');
   });
 
   await check('no visible UI errors, console errors or failed HTTP requests', async () => {

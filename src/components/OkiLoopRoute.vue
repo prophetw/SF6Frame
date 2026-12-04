@@ -9,6 +9,7 @@ const props = defineProps<{
   currentKnockdown: OkiKnockdownPreset | null;
   advantage: number;
   opponentStartup: number;
+  invincibleStartup: number;
   expandable?: boolean;
 }>();
 
@@ -33,6 +34,11 @@ function formatAdvantage(advantage: number): string {
   return `${advantage > 0 ? '+' : ''}${advantage}F`;
 }
 
+function frameClass(value: number): string {
+  if (value > 0) return 'frame-positive';
+  return value < 0 ? 'frame-negative' : 'frame-neutral';
+}
+
 function followUpLabel(): string {
   if (props.kind === 'baitReversal') return '挡住后确反';
   if (props.route.trade) return props.route.followUp?.combo ? '打中蹲防后续连' : '打中蹲防后击倒';
@@ -48,8 +54,17 @@ function followUpLabel(): string {
       </span>
       <span v-if="route.throwSetup" class="loop-setup">{{ route.throwSetup }}</span>
       <span v-if="route.onBlock !== undefined" class="loop-description loop-on-block">
-        {{ kind === 'overhead' ? '站防' : '被防' }} {{ formatAdvantage(route.onBlock) }}
+        {{ kind === 'overhead' ? '站防' : '被防' }} <strong class="loop-frame-value" :class="frameClass(route.onBlock)">{{ formatAdvantage(route.onBlock) }}</strong>
       </span>
+      <template v-if="route.baitTiming">
+        <span class="loop-description loop-bait-lead" title="收招后的首个可行动帧与对手起身的帧差">
+          收招先动 <strong class="loop-frame-value" :class="frameClass(route.baitTiming.wakeupLead)">{{ formatAdvantage(route.baitTiming.wakeupLead) }}</strong>
+        </span>
+        <span class="loop-description loop-bait-margin" title="收招后还能延迟多少帧拉防">
+          防 {{ invincibleStartup }}F 无敌余量
+          <strong class="loop-frame-value" :class="route.baitTiming.guardMargin === 0 ? 'loop-frame-limit' : frameClass(route.baitTiming.guardMargin)">{{ formatAdvantage(route.baitTiming.guardMargin) }}</strong><template v-if="route.baitTiming.guardMargin === 0">（极限）</template>
+        </span>
+      </template>
       <span v-if="route.resources.length" class="loop-condition loop-resources">
         {{ route.resources.map(resource => resourceLabels[resource]).join(' · ') }}
       </span>
@@ -59,8 +74,9 @@ function followUpLabel(): string {
     <div v-if="route.trade" class="loop-trade">
       <p class="loop-condition">第 {{ route.trade.frame }}F 相杀 · 对 {{ opponentStartup }}F 抢招</p>
       <template v-if="route.trade.estimate">
-        <p class="loop-description">
-          对 {{ route.trade.opponentInput }} 相杀后 {{ formatAdvantage(route.trade.estimate.advantage) }}
+        <p class="loop-description loop-trade-advantage">
+          <template v-if="route.trade.referenceCharacter">参考 · </template>对 {{ route.trade.referenceCharacter ? `${route.trade.referenceCharacter} ` : '' }}{{ route.trade.opponentInput }} 相杀后
+          <strong class="loop-frame-value" :class="frameClass(route.trade.estimate.advantage)">{{ formatAdvantage(route.trade.estimate.advantage) }}</strong>
         </p>
         <details class="loop-details">
           <summary>相杀帧差</summary>
@@ -70,7 +86,8 @@ function followUpLabel(): string {
         </details>
       </template>
       <p v-else class="loop-description">
-        {{ route.trade.opponentInput ? '招式硬直数据不足，帧差待确认。' : '选择对应发生帧的对手招式后计算帧差。' }}
+        <strong class="loop-frame-limit">相杀后帧差待确认。</strong>
+        {{ route.trade.opponentInput ? '招式硬直数据不足。' : '请选择对应发生帧的对手招式。' }}
       </p>
     </div>
     <template v-if="route.followUp">
@@ -113,6 +130,8 @@ details.loop-route[open] > summary { margin-bottom: var(--space-xs); }
 details.loop-route[open] .loop-trade-preview { display: none; }
 .loop-description, .loop-condition, .loop-details { color: var(--color-text-secondary); font-size: var(--font-size-sm); }
 .loop-condition { color: var(--color-warning); }
+.loop-frame-value { font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; }
+.loop-frame-limit { color: var(--color-warning); }
 .loop-setup { font-weight: 600; }
 .loop-conversion { display: grid; font-size: var(--font-size-sm); }
 .loop-conversion span { color: var(--color-text-secondary); }
