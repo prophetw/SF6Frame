@@ -5,7 +5,7 @@ import { getOkiKnockdownPresets, type OkiKnockdownPreset } from './okiPressure';
 const MIN_RECOMMENDED_BLOCK_ADVANTAGE = -3;
 
 export type OkiLoopPosition = 'corner' | 'midscreen';
-export type OkiLoopMidscreenMode = 'unrestricted' | 'meterless' | 'directDash';
+export type OkiLoopMode = 'unrestricted' | 'meterless' | 'directDash';
 export type OkiLoopKind = 'strikeThrow' | 'checkMash' | 'baitReversal' | 'overhead';
 export type OkiLoopResource = 'drive' | 'super' | 'denjin';
 
@@ -142,14 +142,14 @@ export function getOkiLoopRecommendations(params: {
   moves: Move[];
   guide: ComboGuide | null;
   strikes: OkiLoopStrike[];
-  bait: { setup: string; cornerOnly: boolean; action?: Pick<OkiLoopStrike, 'move' | 'driveRush' | 'prefixInput'> };
+  baits: { setup: string; cornerOnly: boolean; action?: Pick<OkiLoopStrike, 'move' | 'driveRush' | 'prefixInput'> }[];
   position: OkiLoopPosition;
-  midscreenMode: OkiLoopMidscreenMode;
+  mode: OkiLoopMode;
   currentKnockdown: OkiKnockdownPreset | null;
   wakeupFrame: number;
 }): { fixedEnder?: OkiLoopEnder; recommendations: OkiLoopRecommendation[] } {
-  const { characterId, moves, guide, strikes, bait, position, midscreenMode, currentKnockdown, wakeupFrame } = params;
-  const meterless = position === 'midscreen' && midscreenMode !== 'unrestricted';
+  const { characterId, moves, guide, strikes, baits, position, mode, currentKnockdown, wakeupFrame } = params;
+  const meterless = mode !== 'unrestricted';
   const enders = new Map<string, OkiLoopEnder[]>();
   const endersByMove = new Map<Move, OkiLoopEnder>();
   const resourceInputs = new Map<string, Set<OkiLoopResource>>();
@@ -243,8 +243,12 @@ export function getOkiLoopRecommendations(params: {
 
   const punish = (guide?.punish ?? []).filter(combo => !/斗气反击|斗反/.test(combo.when))
     .map(getComboFollowUp).filter(followUp => followUp !== undefined);
-  const baitResources = bait.action ? setupResources(bait.action) : [];
-  const baitReversal: Option[] = [{ setup: bait.setup, followUps: punish, resources: baitResources }];
+  const bait = baits.map(candidate => ({
+    ...candidate,
+    resources: candidate.action ? setupResources(candidate.action) : [],
+  })).find(candidate => !meterless || candidate.resources.length === 0)
+    ?? { setup: '按住后防御', cornerOnly: false, resources: [] };
+  const baitReversal: Option[] = [{ setup: bait.setup, followUps: punish, resources: bait.resources }];
   const groups = { strikeThrow, checkMash, baitReversal, overhead: overhead.length ? overhead : overheadTrades };
 
   // Favor a route back to the current knockdown, then favor a shared alternative.

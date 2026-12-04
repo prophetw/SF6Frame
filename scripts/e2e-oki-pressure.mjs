@@ -641,7 +641,7 @@ try {
 
     await page.setViewport({ width: 390, height: 844, deviceScaleFactor: 1 });
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
-    const free = '.loop-midscreen-switch [data-mode="meterless"]';
+    const free = '.loop-mode-switch [data-mode="meterless"]';
     await page.click(free);
     assert.equal(await page.$eval(free, node => node.getAttribute('aria-pressed')), 'true');
     assert.equal(await page.$eval(`${checkMash} .loop-setup`, node => node.innerText), '前冲 → 前走 12F → 2MP');
@@ -653,7 +653,7 @@ try {
     await screenshot('mobile-luke-meterless-loop.png', checkMash);
     await clickCentered(`${alternatives} > summary`);
 
-    const direct = '.loop-midscreen-switch [data-mode="directDash"]';
+    const direct = '.loop-mode-switch [data-mode="directDash"]';
     await clickCentered(direct);
     assert.equal(await page.$eval(direct, node => node.getAttribute('aria-pressed')), 'true');
     assert.equal(await page.$eval(`${checkMash} .loop-setup`, node => node.innerText), '前冲 → 6HP');
@@ -666,10 +666,10 @@ try {
 
     await clickCentered(free);
     assert.equal(await page.$eval(`${checkMash} .loop-setup`, node => node.innerText), '前冲 → 前走 12F → 2MP');
-    await clickCentered('.loop-midscreen-switch [data-mode="unrestricted"]');
+    await clickCentered('.loop-mode-switch [data-mode="unrestricted"]');
     assert.equal(await page.$eval(`${checkMash} .loop-setup`, node => node.innerText), '前冲 + 绿冲 → 2MP');
     await clickCentered(corner);
-    assert.equal(await page.$('.loop-midscreen-switch'), null);
+    assert.equal(await page.$eval('.loop-mode-switch', node => node.getAttribute('aria-label')), '版边打法');
     assert.equal(await page.$eval(`${checkMash} .loop-setup`, node => node.innerText), cornerSetup);
     assert.equal(await page.$eval('.loop-header p strong', node => node.innerText), '+36F');
   });
@@ -677,7 +677,7 @@ try {
   await check('overhead recommendations fall back to same-frame trades and use hitstun for the frame delta', async () => {
     const overhead = '[data-kind="overhead"]';
     await page.click('.loop-position-switch [data-position="midscreen"]');
-    await page.click('.loop-midscreen-switch [data-mode="directDash"]');
+    await page.click('.loop-mode-switch [data-mode="directDash"]');
     assert.equal(await page.$eval(`${overhead} .loop-setup`, node => node.innerText), '前冲 → 6MP');
     assert.equal(await page.$eval(`${overhead} .loop-on-block`, node => node.innerText), '站防 -3F');
     assert.match(await page.$eval(`${overhead} .loop-trade`, node => node.innerText), /第 40F 相杀.*4F 抢招[\s\S]*选择对应发生帧/);
@@ -699,7 +699,7 @@ try {
     await page.waitForSelector('.custom-kd-btn', { visible: true });
     await page.click('.custom-kd-btn');
     await fill('.custom-kd-input input', 27);
-    await page.click('.loop-midscreen-switch [data-mode="unrestricted"]');
+    await page.click('.loop-mode-switch [data-mode="unrestricted"]');
     assert.equal(await page.$eval(`${overhead} .loop-setup`, node => node.innerText), '绿冲 → 6MP');
     assert.match(await page.$eval(`${overhead} .loop-trade`, node => node.innerText), /第 31F 相杀/);
     assert.match(await page.$eval(`${overhead} .loop-conversion`, node => node.innerText), /打中蹲防后续连\s+2MP → 623HP/);
@@ -728,7 +728,7 @@ try {
 
     await page.setViewport({ width: 390, height: 844, deviceScaleFactor: 1 });
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
-    await page.click('.loop-midscreen-switch [data-mode="meterless"]');
+    await page.click('.loop-mode-switch [data-mode="meterless"]');
     assert.equal(await page.$eval(`${primary} .loop-setup`, node => node.innerText), '前冲 → 6HP');
     assert.doesNotMatch(await page.$eval('.loop-grid', node => node.innerText), /D\.214|需电刃蓄力|消耗斗气/);
   });
@@ -739,7 +739,7 @@ try {
     await page.waitForFunction(() => document.querySelector('.knockdown-card.active .move-input')?.textContent === '214LK'
       && document.querySelector('.loop-header p strong')?.textContent === '+35F');
     await page.click('.loop-position-switch [data-position="midscreen"]');
-    await page.click('.loop-midscreen-switch [data-mode="meterless"]');
+    await page.click('.loop-mode-switch [data-mode="meterless"]');
     await fill('.auto-match-search-input', '214LP');
     const matchingRow = await page.$$eval('.oki-results-table .result-row-auto.success', rows => rows.find(row =>
       row.querySelector('.combo-prefix')?.textContent.trim() === '前冲'
@@ -753,6 +753,55 @@ try {
     const walking = await openLoopAlternative(checkMash, '前冲 → 前走 11F → 5MP');
     assert.match(await page.$eval(walking, node => node.innerText), /被防 -1F/);
     await screenshot('desktop-ryu-plus-pressure.png', '.oki-loop-recommendations');
+  });
+
+  await check('corner shares the three modes and remembers its selection independently', async () => {
+    await page.setViewport({ width: 390, height: 844, deviceScaleFactor: 1 });
+    await page.goto(`${report.url}?character=luke&move=214LP&advantage=36`);
+    await page.waitForFunction(() => document.querySelector('.knockdown-card.active .move-input')?.textContent === '214LP'
+      && document.querySelector('.loop-header p strong')?.textContent === '+36F');
+    const corner = '.loop-position-switch [data-position="corner"]';
+    const midscreen = '.loop-position-switch [data-position="midscreen"]';
+    const modes = '.loop-mode-switch';
+    const unrestricted = `${modes} [data-mode="unrestricted"]`;
+    const free = `${modes} [data-mode="meterless"]`;
+    const direct = `${modes} [data-mode="directDash"]`;
+    const checkMash = '[data-kind="checkMash"]';
+    const setup = `${checkMash} > .loop-route .loop-setup`;
+
+    await clickCentered(corner);
+    assert.equal(await page.$eval(modes, node => node.getAttribute('aria-label')), '版边打法');
+    assert.deepEqual(await page.$$eval(`${modes} button`, buttons => buttons.map(button => button.innerText)),
+      ['不限资源', '不耗资源', '前冲直出']);
+    assert.equal(await page.$eval(unrestricted, node => node.getAttribute('aria-pressed')), 'true');
+    assert.equal(await page.$eval(setup, node => node.innerText), '前冲 + 绿冲 → 2MP');
+
+    await clickCentered(free);
+    assert.equal(await page.$eval(free, node => node.getAttribute('aria-pressed')), 'true');
+    const alternatives = `${checkMash} .loop-alternatives`;
+    if (!await page.$eval(alternatives, node => node.open)) await clickCentered(`${alternatives} > summary`);
+    await page.waitForSelector(`${alternatives} ul`);
+    assert.equal((await page.$$('.loop-grid .loop-resources')).length, 0);
+    assert.doesNotMatch(await page.$eval('.loop-grid', node => node.innerText), /绿冲|\bDRC?\b|\bSA[1-3]\b/);
+    await clickCentered(`${alternatives} > summary`);
+
+    await clickCentered(direct);
+    assert.equal(await page.$eval(direct, node => node.getAttribute('aria-pressed')), 'true');
+    assert.equal(await page.$eval(setup, node => node.innerText), '前冲 → 6HP');
+    assert.match(await page.$eval('[data-kind="baitReversal"] .loop-setup', node => node.innerText), /^前冲x2 → 按住后防御$/);
+    assert.doesNotMatch(await page.$eval('.loop-grid', node => node.innerText), /前走|等 \d+F|绿冲|挥空/);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    await screenshot('mobile-luke-corner-modes.png', '.oki-loop-recommendations');
+
+    await clickCentered(midscreen);
+    assert.equal(await page.$eval(free, node => node.getAttribute('aria-pressed')), 'true');
+    await clickCentered(unrestricted);
+    await clickCentered(corner);
+    assert.equal(await page.$eval(direct, node => node.getAttribute('aria-pressed')), 'true');
+    assert.equal(await page.$eval(setup, node => node.innerText), '前冲 → 6HP');
+    await clickCentered(midscreen);
+    assert.equal(await page.$eval(unrestricted, node => node.getAttribute('aria-pressed')), 'true');
+    assert.equal(await page.$eval(setup, node => node.innerText), '前冲 + 绿冲 → 2MP');
   });
 
   await check('no visible UI errors, console errors or failed HTTP requests', async () => {

@@ -17,7 +17,7 @@ import OkiRouteMemory from '../components/OkiRouteMemory.vue';
 import OkiLoopRecommendations from '../components/OkiLoopRecommendations.vue';
 import {
   getOkiLoopRecommendations, getOkiNormalThrow, isOkiGroundOverhead, getOkiMoveResources,
-  type OkiLoopMidscreenMode, type OkiLoopPosition, type OkiLoopStrike, type OkiLoopTrade,
+  type OkiLoopMode, type OkiLoopPosition, type OkiLoopStrike, type OkiLoopTrade,
 } from '../utils/okiLoopRecommendations';
 import {
   calculateMoveTotalFrames as calculateUnifiedMoveTotalFrames,
@@ -123,7 +123,11 @@ const onlyShowPreferred = ref(false);
 const onlyShowSafeBait = ref(false);
 const excludeCornerResults = ref(false);
 const loopPosition = ref<OkiLoopPosition>('corner');
-const loopMidscreenMode = ref<OkiLoopMidscreenMode>('unrestricted');
+const loopModes = ref<Record<OkiLoopPosition, OkiLoopMode>>({ corner: 'unrestricted', midscreen: 'unrestricted' });
+const loopMode = computed({
+  get: () => loopModes.value[loopPosition.value],
+  set: mode => { loopModes.value[loopPosition.value] = mode; },
+});
 const invincibleStartup = ref<number>(DEFAULT_INVINCIBLE_STARTUP);
 const normalizedInvincibleStartup = computed(() => Math.max(1, Math.trunc(invincibleStartup.value || DEFAULT_INVINCIBLE_STARTUP)));
 const showAllBaitResults = ref(false);
@@ -1615,14 +1619,14 @@ const loopRecommendations = computed(() => {
   if (!data || effectiveKnockdownAdv.value <= 0) return null;
 
   const midscreen = loopPosition.value === 'midscreen';
-  const midscreenMode = midscreen ? loopMidscreenMode.value : 'unrestricted';
-  const meterless = midscreenMode !== 'unrestricted';
-  const directDash = midscreenMode === 'directDash';
+  const mode = loopMode.value;
+  const meterless = mode !== 'unrestricted';
+  const directDash = mode === 'directDash';
   const wakeupFrame = opponentWakeupFrame.value;
   const exclusions = excludedMoves.value.filter(move => move.characterId === data.character.id);
   const candidates = allOkiResults.value.filter(result => !isExcludedOkiResult(result, exclusions)
     && result.move.category !== 'throw' && result.move.category !== 'super'
-    && (!midscreen || result.hasApproach)
+    && (!(midscreen || directDash) || result.hasApproach)
     && (!meterless || (!result.isDriveRush && getOkiMoveResources(result.move).length === 0))
     && (!(midscreen || excludeCornerResults.value) || !result.tags?.includes(CORNER_ROUTE_TAG)));
   const normalThrow = getOkiNormalThrow(data.moves);
@@ -1658,12 +1662,12 @@ const loopRecommendations = computed(() => {
     });
   }
 
-  const dashPrefixes = midscreen ? getAltPrefixes().reverse().filter(prefix =>
+  const dashPrefixes = midscreen || directDash ? getAltPrefixes().reverse().filter(prefix =>
     (prefix.name === '前冲' || prefix.name === '前冲x2') && prefix.frames > 0
     && !isExcludedOkiResult({ prefix: prefix.name }, exclusions)) : [];
 
   // Use spare frames after a dash to keep approaching before a simple grounded attack.
-  if (midscreenMode === 'meterless' && dashPrefixes.length && opponentPreActiveWindowValid.value) {
+  if (midscreen && mode === 'meterless' && dashPrefixes.length && opponentPreActiveWindowValid.value) {
     const existingMoves = new Set(strikes.filter(strike => !strike.trade).map(strike => strike.move));
     for (const move of allMoves.value) {
       if (existingMoves.has(move) || !isDriveRushAdvantageMove(move) || !/^[1-9][LMH][PK]$/.test(move.input)
@@ -1713,35 +1717,32 @@ const loopRecommendations = computed(() => {
     });
   }
 
-  const [safeWhiff] = (directDash ? [] : candidates).filter(result => result.ourActiveEnd < wakeupFrame
-    && result.invincibleGuard.isRecommendedBait && result.invincibleGuard.canBlock)
-    .sort((a, b) => Number(Boolean(a.tags?.includes(CORNER_ROUTE_TAG))) - Number(Boolean(b.tags?.includes(CORNER_ROUTE_TAG)))
-      || Number(Boolean(a.isDriveRush)) - Number(Boolean(b.isDriveRush))
-      || (b.invincibleGuard.safetyMargin ?? 0) - (a.invincibleGuard.safetyMargin ?? 0));
-
   const dashGuard = dashPrefixes.find(prefix => calculateWakeupInvincibleGuard({
-      opponentWakeupFrame: wakeupFrame,
-      invincibleStartup: normalizedInvincibleStartup.value,
-      totalFrames: prefix.frames,
-    }).canBlock);
+    opponentWakeupFrame: wakeupFrame,
+    invincibleStartup: normalizedInvincibleStartup.value,
+    totalFrames: prefix.frames,
+  }).canBlock);
+
+  const baits = dashGuard ? [{ setup: `${dashGuard.name} → 按住后防御`, cornerOnly: false }]
+    : (directDash ? [] : candidates).filter(result => result.ourActiveEnd < wakeupFrame
+      && result.invincibleGuard.isRecommendedBait && result.invincibleGuard.canBlock)
+      .sort((a, b) => Number(Boolean(a.tags?.includes(CORNER_ROUTE_TAG))) - Number(Boolean(b.tags?.includes(CORNER_ROUTE_TAG)))
+        || Number(Boolean(a.isDriveRush)) - Number(Boolean(b.isDriveRush))
+        || (b.invincibleGuard.safetyMargin ?? 0) - (a.invincibleGuard.safetyMargin ?? 0))
+      .map(result => ({
+        setup: `${getOkiRouteLabel(result)}（挥空） → 按住后防御`,
+        cornerOnly: Boolean(result.tags?.includes(CORNER_ROUTE_TAG)),
+        action: { move: result.move, driveRush: Boolean(result.isDriveRush), prefixInput: result.prefixInput },
+      }));
 
   return getOkiLoopRecommendations({
     characterId: data.character.id,
     moves: data.moves,
     guide: attackerComboGuide.value,
     strikes,
-    bait: {
-      setup: dashGuard ? `${dashGuard.name} → 按住后防御`
-        : safeWhiff ? `${getOkiRouteLabel(safeWhiff)}（挥空） → 按住后防御` : '按住后防御',
-      cornerOnly: !dashGuard && Boolean(safeWhiff?.tags?.includes(CORNER_ROUTE_TAG)),
-      action: !dashGuard && safeWhiff ? {
-        move: safeWhiff.move,
-        driveRush: Boolean(safeWhiff.isDriveRush),
-        prefixInput: safeWhiff.prefixInput,
-      } : undefined,
-    },
+    baits,
     position: loopPosition.value,
-    midscreenMode,
+    mode,
     currentKnockdown: selectedKnockdownMove.value,
     wakeupFrame,
   });
@@ -3728,7 +3729,7 @@ function formatFrameDelta(val: number): string {
       <OkiLoopRecommendations
         v-if="loopRecommendations"
         v-model:position="loopPosition"
-        v-model:midscreen-mode="loopMidscreenMode"
+        v-model:mode="loopMode"
         :recommendations="loopRecommendations.recommendations"
         :fixed-ender="loopRecommendations.fixedEnder"
         :current-knockdown="selectedKnockdownMove"

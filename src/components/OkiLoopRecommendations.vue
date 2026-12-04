@@ -2,7 +2,7 @@
 import { ref } from 'vue';
 import OkiLoopRoute from './OkiLoopRoute.vue';
 import { getMoveDisplayName } from '../i18n';
-import type { OkiLoopEnder, OkiLoopKind, OkiLoopMidscreenMode, OkiLoopPosition, OkiLoopRecommendation } from '../utils/okiLoopRecommendations';
+import type { OkiLoopEnder, OkiLoopKind, OkiLoopMode, OkiLoopPosition, OkiLoopRecommendation } from '../utils/okiLoopRecommendations';
 import type { OkiKnockdownPreset } from '../utils/okiPressure';
 
 defineProps<{
@@ -15,12 +15,12 @@ defineProps<{
 }>();
 
 const position = defineModel<OkiLoopPosition>('position', { required: true });
-const midscreenMode = defineModel<OkiLoopMidscreenMode>('midscreenMode', { required: true });
+const mode = defineModel<OkiLoopMode>('mode', { required: true });
 
 defineEmits<{ selectKnockdown: [preset: OkiKnockdownPreset] }>();
 
 const positionLabels = { corner: '版边压制', midscreen: '版中压制' } as const;
-const midscreenModeLabels = { unrestricted: '不限资源', meterless: '不耗资源', directDash: '前冲直出' } as const;
+const modeLabels = { unrestricted: '不限资源', meterless: '不耗资源', directDash: '前冲直出' } as const;
 
 const labels = {
   strikeThrow: { title: '打投二择', when: '贴身时，同一前置接打或投', empty: '暂无被防至少 -3F 的打投组合。' },
@@ -58,9 +58,9 @@ function toggleAlternatives(kind: OkiLoopKind, event: Event) {
           {{ label }}
         </button>
       </div>
-      <div v-if="position === 'midscreen'" class="loop-midscreen-switch" role="group" aria-label="版中打法">
-        <button v-for="(label, key) in midscreenModeLabels" :key="key" type="button" :data-mode="key"
-          :aria-pressed="midscreenMode === key" aria-controls="oki-loop-grid" @click="midscreenMode = key">
+      <div class="loop-mode-switch" role="group" :aria-label="position === 'corner' ? '版边打法' : '版中打法'">
+        <button v-for="(label, key) in modeLabels" :key="key" type="button" :data-mode="key"
+          :aria-pressed="mode === key" aria-controls="oki-loop-grid" @click="mode = key">
           {{ label }}
         </button>
       </div>
@@ -84,9 +84,9 @@ function toggleAlternatives(kind: OkiLoopKind, event: Event) {
           :opponent-startup="opponentStartup"
           @select-knockdown="$emit('selectKnockdown', $event)"
         />
+        <p v-else-if="mode === 'directDash'" class="loop-description">暂无帧数达标的前冲直出路线。</p>
+        <p v-else-if="mode === 'meterless'" class="loop-description">暂无帧数达标的不耗资源路线。</p>
         <p v-else-if="position === 'corner'" class="loop-description">{{ labels[card.kind].empty }}</p>
-        <p v-else-if="midscreenMode === 'directDash'" class="loop-description">暂无帧数达标的前冲直出路线。</p>
-        <p v-else-if="midscreenMode === 'meterless'" class="loop-description">暂无帧数达标的不耗资源追身路线。</p>
         <p v-else class="loop-description">暂无时机和被防帧数都达标的追身路线。</p>
         <details v-if="card.alternatives.length" class="loop-alternatives"
           @toggle="toggleAlternatives(card.kind, $event)">
@@ -107,12 +107,12 @@ function toggleAlternatives(kind: OkiLoopKind, event: Event) {
         </details>
       </article>
     </div>
-    <p v-if="position === 'midscreen'" class="loop-description loop-footnote">
-      <template v-if="midscreenMode === 'directDash'">普通前冲或双前冲后立刻出招，不消耗斗气和超必杀槽。 </template>
-      <template v-else-if="midscreenMode === 'meterless'">按不消耗斗气和超必杀槽筛选。 </template>
-      版中候选按追身动作和帧数匹配，原地受身和后受身的命中距离待实测。
+    <p class="loop-description loop-footnote">
+      <template v-if="mode === 'directDash'">普通前冲或双前冲后立刻出招，不消耗斗气和超必杀槽。 </template>
+      <template v-else-if="mode === 'meterless'">按不消耗斗气和超必杀槽筛选。 </template>
+      <template v-if="position === 'midscreen'">版中候选按追身动作和帧数匹配，原地受身和后受身的命中距离待实测。</template>
+      <template v-else>时机按帧数估算。训练时确认距离、受身方式、斗气和收尾后的击倒帧数。</template>
     </p>
-    <p v-else class="loop-description loop-footnote">时机按帧数估算。训练时确认距离、受身方式、斗气和收尾后的击倒帧数。</p>
   </section>
 </template>
 
@@ -133,7 +133,7 @@ function toggleAlternatives(kind: OkiLoopKind, event: Event) {
   margin-bottom: var(--space-sm);
 }
 
-.loop-position-switch, .loop-midscreen-switch {
+.loop-position-switch, .loop-mode-switch {
   display: flex;
   gap: var(--space-xs);
 }

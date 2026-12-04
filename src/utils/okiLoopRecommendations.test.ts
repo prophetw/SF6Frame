@@ -20,7 +20,14 @@ describe('meterless oki recommendations', () => {
     expect(getOkiMoveResources(charged)).toEqual(['denjin', 'drive']);
   });
 
-  it.each(['DRC', '236PP', 'SA1', 'D.214HP', 'D.214PP'])('filters %s out of both hit confirms and punishes', action => {
+  it.each([
+    ['midscreen', 'DRC'],
+    ['midscreen', '236PP'],
+    ['midscreen', 'SA1'],
+    ['midscreen', 'D.214HP'],
+    ['midscreen', 'D.214PP'],
+    ['corner', 'DRC'],
+  ] as const)('%s filters %s out of both hit confirms and punishes', (position, action) => {
     const combo = (input: string): PracticeCombo => ({ input, difficulty: '入门', when: '贴身命中' });
     const guide: ComboGuide = {
       sources: [],
@@ -30,12 +37,27 @@ describe('meterless oki recommendations', () => {
       pressure: [],
     };
     const { recommendations } = getOkiLoopRecommendations({
-      characterId: 'ryu', moves, guide, position: 'midscreen', midscreenMode: 'meterless',
+      characterId: 'ryu', moves, guide, position, mode: 'meterless',
       currentKnockdown: null, wakeupFrame: 38,
       strikes: [{ move: low, setup: '前冲 → 2LK', driveRush: false, cornerOnly: false, hitFrame: 38, meatyBonus: 0, onBlock: -3 }],
-      bait: { setup: '前冲 → 按住后防御', cornerOnly: false },
+      baits: [{ setup: '前冲 → 按住后防御', cornerOnly: false }],
     });
     expect(recommendations.find(card => card.kind === 'checkMash')?.primary?.followUp?.continuation).toBe('2LP → 5LP → 623HP');
     expect(recommendations.find(card => card.kind === 'baitReversal')?.primary?.followUp?.combo?.input).toBe('5MP → 5HP → 623HP');
+  });
+
+  it('checks the full corner defense setup before recommending a bait', () => {
+    const { recommendations } = getOkiLoopRecommendations({
+      characterId: 'ryu', moves, guide: null, position: 'corner', mode: 'meterless',
+      currentKnockdown: null, wakeupFrame: 38, strikes: [],
+      baits: [
+        { setup: 'D.214PP → 2LK（挥空） → 按住后防御', cornerOnly: true,
+          action: { move: low, driveRush: false, prefixInput: 'D.214PP' } },
+        { setup: '2LK（挥空） → 按住后防御', cornerOnly: false, action: { move: low, driveRush: false } },
+      ],
+    });
+    expect(recommendations.find(card => card.kind === 'baitReversal')?.primary).toMatchObject({
+      setup: '2LK（挥空） → 按住后防御', resources: [], cornerOnly: false,
+    });
   });
 });
