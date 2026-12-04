@@ -520,6 +520,59 @@ try {
       && !document.querySelector('.preset-frame-select'));
   });
 
+  await check('Ryu loop recommends four setups that can return to heavy Shoryuken', async () => {
+    await page.setViewport({ width: 1440, height: 1000, deviceScaleFactor: 1 });
+    await page.goto(`${report.url}?character=ryu&move=623HP&advantage=37`);
+    const panel = '.oki-loop-recommendations';
+    await page.waitForFunction(panel => document.querySelector(`${panel} .loop-header strong`)?.textContent === '+37F', {}, panel);
+    const state = await page.$eval(panel, node => ({
+      fixed: node.querySelector('.loop-header p').textContent.trim(),
+      aboveResults: node.nextElementSibling.matches('.results-header-row'),
+      cards: Array.from(node.querySelectorAll('.loop-card'), card => ({ kind: card.dataset.kind, text: card.innerText })),
+    }));
+    assert.equal(state.aboveResults, true);
+    assert.match(state.fixed, /优先收尾 623HP \+37F/);
+    assert.deepEqual(state.cards.map(card => card.kind), ['strikeThrow', 'checkMash', 'baitReversal', 'overhead']);
+    for (const card of state.cards) {
+      assert.match(card.text, /623HP \+37F\s+复现击倒后重复本轮/);
+    }
+    assert.match(state.cards[0].text, /投 LPLK/);
+    assert.match(state.cards[0].text, /投中\s+LPLK \+17F/);
+    assert.match(state.cards[1].text, /起身普通技\s*（4F）/);
+    assert.match(state.cards[2].text, /按住后防御[\s\S]*挡住后确反/);
+    assert.match(state.cards[3].text, /等 7F → 绿冲 → 6MP[\s\S]*2MP → 623HP/);
+    await screenshot('desktop-loop-recommendations.png', panel);
+  });
+
+  await check('mobile recommendations recalculate after throw and confirmed combo knockdowns', async () => {
+    await page.setViewport({ width: 390, height: 844, deviceScaleFactor: 1 });
+    const strikeThrow = '.oki-loop-recommendations [data-kind="strikeThrow"]';
+    await page.click(`${strikeThrow} .loop-throw-next button`);
+    await page.waitForFunction(() => document.querySelector('.knockdown-card.active .move-input')?.textContent === 'LPLK'
+      && document.querySelector('.oki-context-summary strong')?.textContent === '18F');
+    assert.match(await page.$eval(strikeThrow, node => node.innerText), /LPLK \+17F\s+重复本轮/);
+    assert.match(await page.$eval('[data-kind="overhead"]', node => node.innerText), /暂无可确认的击倒收尾/);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    await screenshot('mobile-loop-throw.png', strikeThrow);
+
+    await page.click(`${strikeThrow} .loop-next:not(.loop-throw-next) button`);
+    await page.waitForFunction(() => document.querySelector('.knockdown-card.active .move-input')?.textContent === '623HP'
+      && document.querySelector('.oki-context-summary strong')?.textContent === '38F');
+    assert.match(await page.$eval(strikeThrow, node => node.innerText), /623HP \+37F\s+复现击倒后重复本轮/);
+    await page.click('.corner-filter input');
+    assert.equal(await page.$$eval('.oki-loop-recommendations .loop-condition', nodes => nodes.some(node => node.textContent === '版边限定')), false);
+  });
+
+  await check('Jamie recommendations favor the selected light finisher and show missing overhead conversion', async () => {
+    await page.goto(`${report.url}?character=jamie&move=623LK&advantage=42`);
+    await page.waitForFunction(() => document.querySelector('.loop-header p')?.textContent.includes('优先收尾 623LK +42F'));
+    const checkMash = '[data-kind="checkMash"]';
+    assert.match(await page.$eval(checkMash, node => node.innerText), /前冲x2 → 2LP[\s\S]*2LP → 5LK~LK → 623LK/);
+    await page.click(`${checkMash} summary`);
+    assert.match(await page.$eval(`${checkMash} .loop-details`, node => node.innerText), /后受身尚未经训练场验证/);
+    assert.match(await page.$eval('[data-kind="overhead"]', node => node.innerText), /6MK[\s\S]*暂无可确认的击倒收尾/);
+  });
+
   await check('no visible UI errors, console errors or failed HTTP requests', async () => {
     const uiErrors = await page.$$eval('[role="alert"], .error-section, .toast-error', nodes => nodes
       .filter(node => node.getClientRects().length).map(node => node.textContent.trim()));

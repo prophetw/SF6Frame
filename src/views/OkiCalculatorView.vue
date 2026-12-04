@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref, computed, onMounted, watch } from 'vue';
 import { useRoute } from 'vue-router';
-import { SF6_CHARACTERS, type Move, type FrameData, type CharacterStats } from '../types';
+import { SF6_CHARACTERS, type Move, type FrameData, type CharacterStats, type ComboGuide } from '../types';
 import { calculateTradeAdvantage, parseHitstun, getEffectiveHitstun } from '../utils/trade';
 import { calculateMoveStats, parseFrameValue } from '../utils/gapCalculator';
 import { buildOkiResultKeyBase, getUniqueOkiResultKey } from '../utils/okiResultKey';
@@ -14,6 +14,8 @@ import {
   type OkiMemoryKnockdown,
 } from '../utils/okiPressure';
 import OkiRouteMemory from '../components/OkiRouteMemory.vue';
+import OkiLoopRecommendations from '../components/OkiLoopRecommendations.vue';
+import { getOkiLoopRecommendations, getOkiNormalThrow, isOkiGroundOverhead, type OkiLoopStrike } from '../utils/okiLoopRecommendations';
 import {
   calculateMoveTotalFrames as calculateUnifiedMoveTotalFrames,
   parseActiveWindowFrames as parseKnownActiveWindowFrames,
@@ -59,6 +61,7 @@ const selectedKnockdownMove = ref<OkiKnockdownPreset | null>(null);
 const selectedPresetAdvantage = ref(0);
 const selectedDefenderMove = ref<Move | null>(null); // New: Defender's move
 const attackerFrameData = ref<FrameData | null>(null);
+const attackerComboGuide = ref<ComboGuide | null>(null);
 const defenderFrameData = ref<FrameData | null>(null);
 const pendingCharacterLoads = ref(0);
 
@@ -1559,6 +1562,93 @@ const allOkiResults = computed<ExtendedOkiResult[]>(() => {
   return results;
 });
 
+function isExcludedOkiResult(result: Pick<ExtendedOkiResult, 'move' | 'isDriveRush' | 'prefix'>, exclusions: ExcludedMove[]): boolean {
+  return exclusions.some(exc => {
+    if (exc.moveName === result.move.name || exc.moveInput === result.move.input) return true;
+    const isDrExc = exc.moveName.includes('绿冲') || exc.moveInput.includes('绿冲') || exc.moveInput.toLowerCase() === 'dr';
+    if (isDrExc && result.isDriveRush) return true;
+    const isDashExc = exc.moveName.includes('前冲') || exc.moveInput.includes('前冲') || exc.moveInput.toLowerCase() === 'dash';
+    return isDashExc && result.prefix.includes('前冲');
+  });
+}
+
+const loopRecommendations = computed(() => {
+  const data = attackerFrameData.value;
+  if (!data || effectiveKnockdownAdv.value <= 0) return null;
+
+  const wakeupFrame = opponentWakeupFrame.value;
+  const exclusions = excludedMoves.value.filter(move => move.characterId === data.character.id);
+  const candidates = allOkiResults.value.filter(result => !isExcludedOkiResult(result, exclusions)
+    && result.move.category !== 'throw' && result.move.category !== 'super'
+    && (!excludeCornerResults.value || !result.tags?.includes(CORNER_ROUTE_TAG)));
+  const normalThrow = getOkiNormalThrow(data.moves);
+  const normalThrowStartup = normalThrow ? parseStartup(normalThrow.startup) : 0;
+  const normalThrowActive = parseKnownActiveWindowFrames(normalThrow?.active) ?? 0;
+  const earliestThrowInput = earliestThrowableFrame.value - normalThrowActive + 1 - normalThrowStartup;
+  const strikes: OkiLoopStrike[] = [];
+  for (const result of candidates) {
+    if (!result.coversOpponent) continue;
+
+    // Use the strike's prefix for both inputs. A throw cannot use the DR attack cancel frame.
+    const throwDelay = Math.max(0, earliestThrowInput - result.prefixFrames);
+    const throwFrame = result.prefixFrames + throwDelay + normalThrowStartup;
+    const canPairThrow = normalThrow && normalThrowStartup > 0 && normalThrowActive > 0
+      && !result.isDriveRush && throwDelay <= 3
+      && Math.max(throwFrame, earliestThrowableFrame.value) < opponentFirstActiveFrame.value;
+    strikes.push({
+      move: result.move,
+      setup: getOkiRouteLabel(result),
+      driveRush: Boolean(result.isDriveRush),
+      cornerOnly: Boolean(result.tags?.includes(CORNER_ROUTE_TAG)),
+      hitFrame: Math.max(wakeupFrame, result.ourActiveStart),
+      meatyBonus: result.meatyBonus ?? 0,
+      onBlock: parseFrameAdvantage(result.calculatedOnBlock),
+      throwSetup: canPairThrow ? [result.prefix, throwDelay ? `等 ${throwDelay}F` : '', `投 ${normalThrow.input}`].filter(Boolean).join(' → ') : undefined,
+    });
+  }
+
+  // When the fastest green-rush overhead would whiff early, delay the rush to align it.
+  for (const move of driveRushFollowUpMoves.value) {
+    if (!isOkiGroundOverhead(data.character.id, move) || !isDriveRushAdvantageMove(move)
+      || isExcludedOkiResult({ move, prefix: '绿冲', isDriveRush: true }, exclusions)
+      || !opponentPreActiveWindowValid.value
+      || strikes.some(strike => strike.move === move && strike.driveRush && !strike.cornerOnly)) continue;
+    const startup = getDriveRushMoveStartup(move);
+    if (startup === null || parseKnownActiveWindowFrames(move.active) === null) continue;
+    const delay = wakeupFrame - getFastestDriveRushHitFrame(startup);
+    if (delay <= 0) continue;
+    const onBlock = parseFrameAdvantage(move.onBlock);
+    strikes.push({
+      move,
+      setup: `等 ${delay}F → 绿冲 → ${move.input}`,
+      driveRush: true,
+      cornerOnly: false,
+      hitFrame: wakeupFrame,
+      meatyBonus: 0,
+      onBlock: onBlock === null ? null : onBlock + getDriveRushAdvantageBonus(move),
+    });
+  }
+
+  const [safeWhiff] = candidates.filter(result => result.ourActiveEnd < wakeupFrame
+    && result.invincibleGuard.isRecommendedBait && result.invincibleGuard.canBlock)
+    .sort((a, b) => Number(Boolean(a.tags?.includes(CORNER_ROUTE_TAG))) - Number(Boolean(b.tags?.includes(CORNER_ROUTE_TAG)))
+      || Number(Boolean(a.isDriveRush)) - Number(Boolean(b.isDriveRush))
+      || (b.invincibleGuard.safetyMargin ?? 0) - (a.invincibleGuard.safetyMargin ?? 0));
+
+  return getOkiLoopRecommendations({
+    characterId: data.character.id,
+    moves: data.moves,
+    guide: attackerComboGuide.value,
+    strikes,
+    bait: {
+      setup: safeWhiff ? `${getOkiRouteLabel(safeWhiff)}（挥空） → 按住后防御` : '按住后防御',
+      cornerOnly: Boolean(safeWhiff?.tags?.includes(CORNER_ROUTE_TAG)),
+    },
+    currentKnockdown: selectedKnockdownMove.value,
+    wakeupFrame,
+  });
+});
+
 const okiResults = computed<ExtendedOkiResult[]>(() => {
   let filtered = allOkiResults.value;
 
@@ -1583,24 +1673,7 @@ const okiResults = computed<ExtendedOkiResult[]>(() => {
   // Exclude moves based on user preferences (personal preference: skip certain last-hit moves)
   const excludesForChar = excludedMoves.value.filter(m => m.characterId === attackerCharId.value);
   if (excludesForChar.length > 0) {
-    filtered = filtered.filter(result => {
-      const moveName = result.move.name || '';
-      const moveInput = result.move.input || '';
-      return !excludesForChar.some(exc => {
-        if (exc.moveName === moveName || exc.moveInput === moveInput) {
-          return true;
-        }
-        const isDrExc = exc.moveName.includes('绿冲') || exc.moveInput.includes('绿冲') || exc.moveInput.toLowerCase() === 'dr';
-        if (isDrExc && result.isDriveRush) {
-          return true;
-        }
-        const isDashExc = exc.moveName.includes('前冲') || exc.moveInput.includes('前冲') || exc.moveInput.toLowerCase() === 'dash';
-        if (isDashExc && (result.prefix || '').includes('前冲')) {
-          return true;
-        }
-        return false;
-      });
-    });
+    filtered = filtered.filter(result => !isExcludedOkiResult(result, excludesForChar));
   }
 
   // Determine if each result contains any preferred moves
@@ -2590,6 +2663,7 @@ const baitThrowResult = computed(() => {
 // Actions
 // Character data modules
 const characterModules = import.meta.glob('../data/characters/*.json');
+const guideModules = import.meta.glob<ComboGuide>('../data/combo-guides/*.json', { import: 'default' });
 
 async function loadCharacterData(role: 'attacker' | 'defender', charId: string) {
   if (!charId) {
@@ -2611,10 +2685,15 @@ async function loadCharacterData(role: 'attacker' | 'defender', charId: string) 
       return;
     }
 
-    const module = await loader() as { default: FrameData };
+    const guideLoader = role === 'attacker' ? guideModules[`../data/combo-guides/${charId}.json`] : undefined;
+    const [module, guide] = await Promise.all([
+      loader() as Promise<{ default: FrameData }>,
+      guideLoader?.(),
+    ]);
     if (selectedCharacterId.value !== charId) return;
     if (role === 'attacker') {
       attackerFrameData.value = module.default;
+      attackerComboGuide.value = guide ?? null;
       
       // Set default bait initiator to 5HP or first normal
       const normals = module.default.moves.filter((m: Move) => m.category === 'normal');
@@ -2641,6 +2720,7 @@ async function loadCharacterData(role: 'attacker' | 'defender', charId: string) 
 
 watch(attackerCharId, (newVal) => {
   attackerFrameData.value = null;
+  attackerComboGuide.value = null;
   selectedKnockdownMove.value = null;
   useCustomKnockdown.value = false;
   comboChain.value = [];
@@ -2700,6 +2780,11 @@ function selectKnockdownMove(move: OkiKnockdownPreset) {
   selectedKnockdownMove.value = move;
   selectedPresetAdvantage.value = move.advantages[0];
   useCustomKnockdown.value = false;
+}
+
+function selectLoopKnockdown(move: OkiKnockdownPreset) {
+  selectKnockdownMove(move);
+  knockdownSearchQuery.value = move.input;
 }
 
 function enableCustomKnockdown() {
@@ -3541,6 +3626,17 @@ function formatFrameDelta(val: number): string {
           </label>
         </div>
       </div>
+
+      <OkiLoopRecommendations
+        v-if="loopRecommendations"
+        :recommendations="loopRecommendations.recommendations"
+        :fixed-ender="loopRecommendations.fixedEnder"
+        :current-knockdown="selectedKnockdownMove"
+        :advantage="effectiveKnockdownAdv"
+        :opponent-startup="normalizedOpponentReversalStartup"
+        :invincible-startup="normalizedInvincibleStartup"
+        @select-knockdown="selectLoopKnockdown"
+      />
 
       <!-- Auto Results -->
       <div class="results-header-row">
