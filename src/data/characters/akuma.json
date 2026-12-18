@@ -103,7 +103,7 @@
         "Super",
         "Drive Rush"
       ],
-      "notes": "Long-range hitconfirmable poke with a great hitbox; special/DR cancel is delayed until after 3rd active frame",
+      "notes": "Long-range hitconfirmable poke with a great hitbox; special/DR/DI cancel is delayed until after 3rd active frame",
       "raw": {
         "source": "supercombo",
         "moveName": "Stand HP",
@@ -426,6 +426,7 @@
       "recovery": "23(29)",
       "onBlock": "-12",
       "onHit": "KD +40(+37)",
+      "onPunishCounter": "HKD +47",
       "category": "normal",
       "knockdown": {
         "type": "soft",
@@ -656,10 +657,10 @@
       "startup": "20",
       "active": "1(1)3",
       "recovery": "18",
-      "onBlock": "-1",
+      "onBlock": "-3",
       "onHit": "+3",
       "category": "normal",
-      "notes": "2-hits; fast overhead with excellent reward (5MK) when used out of Drive Rush; if blocked, gets strong frame traps but is out of throw range; 2nd hit is no longer an overhead if the first hit connects",
+      "notes": "2-hits; fast overhead with excellent reward (5MK) when used out of Drive Rush; if blocked, Akuma is out of throw range (can frame trap with CH 2LP into 5MK to punish reversal 4f jabs); 2nd hit is no longer an overhead if the first hit connects",
       "raw": {
         "source": "supercombo",
         "moveName": "Skull Splitter",
@@ -667,13 +668,13 @@
         "startup": 20,
         "active": 5,
         "recovery": 18,
-        "onBlock": -1,
+        "onBlock": -3,
         "onHit": 3,
         "dmg": 200,
         "total": 42,
         "moveType": "normal",
         "section": "Normals and Target Combos",
-        "blockstun": 22,
+        "blockstun": 20,
         "hitstun": 26,
         "sourceName": "Skull Splitter",
         "sourceInput": "6MP",
@@ -727,7 +728,7 @@
         "Target Combo",
         "Drive Rush"
       ],
-      "notes": "Solid poke with easy hitconfirm timing; TC follow-up is always a true blockstring even at max delay; more damaging than 5HK when used mid-combo due to lack of damage scaling; useful out of Drive Rush for long-range oki (e.g. after midscreen throw); extends a wider hurtbox until the end of recovery",
+      "notes": "Solid poke with easy hitconfirm timing; TC follow-up is always a true blockstring even at max delay; more damaging than 5HK when used mid-combo due to lack of damage scaling; useful out of Drive Rush for long-range oki (e.g. after midscreen throw); strong whiff punish tool that can link to 2HP at close range or 2MK from nearly any range; extends a wider hurtbox until the end of recovery",
       "raw": {
         "source": "supercombo",
         "moveName": "Kikoku",
@@ -975,7 +976,7 @@
         "type": "soft",
         "advantage": 28
       },
-      "notes": "Can walk or Dash + walk for manually-timed corner throw loop; immediate TK OD Air Fireball can stuff some wakeup reversals and leave Akuma plus on block; midscreen, cannot get strike/throw mixup but can Drive Rush into delayed 6HP to beat wakeup 4f normals (+1 oB); a successful Throw Escape builds 1 Drive bar and 1000 Super gauge (10% bar); Throw Escape is awarded to a random player if input simultaneously",
+      "notes": "Can walk or Dash + walk for manually-timed corner throw loop; immediate TK OD Air Fireball can stuff some wakeup reversals and leave Akuma plus on block; midscreen, cannot get strike/throw mixup but can Drive Rush into delayed 6HP to beat wakeup 4f normals (+1 oB); a successful Throw Escape builds 0.5 Drive bars for the defender; Throw Escape is awarded to a random player if input simultaneously",
       "raw": {
         "source": "supercombo",
         "moveName": "Goshoha",
@@ -1009,7 +1010,7 @@
         "type": "soft",
         "advantage": 14
       },
-      "notes": "Side switches; can walk for pseudo-throw loop after throwing opponent into corner (loses to reversal 4f normals); can use immediate DR~5MP for stronger oki (but loses to invincible reversals on reaction); immediate 6HP hits meaty, becoming +6/-1 with a link to 2MP on hit or 2HP on Counter-hit; a successful Throw Escape builds 1 Drive bar and 1000 Super gauge (10% bar); Throw Escape is awarded to a random player if input simultaneously",
+      "notes": "Side switches; can walk for pseudo-throw loop after throwing opponent into corner (loses to reversal 4f normals); can use immediate DR~5MP for stronger oki (but loses to invincible reversals on reaction); immediate 6HP hits meaty, becoming +6/-1 with a link to 2MP on hit or 2HP on Counter-hit; a successful Throw Escape builds 0.5 Drive bars for the defender; Throw Escape is awarded to a random player if input simultaneously",
       "raw": {
         "source": "supercombo",
         "moveName": "Shuretto",
@@ -1077,7 +1078,7 @@
         "type": "soft",
         "advantage": 23
       },
-      "notes": "Performed by holding 6HPHK on wakeup; 5f extra recovery on hit; does not have any screen freeze; see Drive Reversal.",
+      "notes": "Performed by inputting 6HPHK during blockstun; 5f extra recovery on hit; freezes the screen for 4f during startup; see Drive Reversal.",
       "raw": {
         "source": "supercombo",
         "moveName": "Souha Double Palm (Block)",
@@ -1357,12 +1358,12 @@
     },
     {
       "name": "Gou Hadoken Lv.3",
-      "input": "236",
+      "input": "236[P]",
       "damage": "250x3,600 (1350)",
       "startup": "56",
       "active": "-",
       "recovery": "21(26)",
-      "onBlock": "+20",
+      "onBlock": "+21",
       "onHit": "KD +69",
       "category": "special",
       "cancels": [
@@ -1372,22 +1373,59 @@
         "type": "soft",
         "advantage": 69
       },
-      "notes": "4-hit projectile; 5f extra recovery if projectile does not make contact within the first 21 active frames; projectile speed depends on button strength; button must be held 49f to perform full charge; puts opponents into limited juggle state; extended arm hurtbox is projectile invuln while charging; has an extended leg hurtbox on frames 13~",
+      "notes": "4-hit projectile; 5f extra recovery if projectile does not make contact within the first 21 active frames; projectile speed depends on button strength; button must be held 49f to perform full charge; puts opponents into limited juggle state; Akuma can dash forward on block for a +2 strike/throw mixup; extended arm hurtbox is projectile invuln while charging; has an extended leg hurtbox on frames 13~",
       "raw": {
         "source": "supercombo",
         "moveName": "Gou Hadoken Lv.3",
-        "plnCmd": "236",
+        "plnCmd": "236[P]",
         "startup": 56,
         "active": null,
         "recovery": 26,
-        "onBlock": 20,
+        "onBlock": 21,
         "onHit": null,
         "dmg": null,
         "moveType": "special",
         "section": "Specials",
         "sourceName": "Gou Hadoken Lv.3",
-        "sourceInput": "236",
+        "sourceInput": "236[P]",
         "cancelText": "SA3"
+      },
+      "nameZh": "豪波动拳Lv.3"
+    },
+    {
+      "name": "Gou Hadoken Lv.3",
+      "input": "236[PP]",
+      "damage": "250x3,600 (1350)",
+      "startup": "31",
+      "active": "-",
+      "recovery": "21(26)",
+      "onBlock": "+21",
+      "onHit": "KD +69",
+      "category": "special",
+      "cancels": [
+        "SA2",
+        "SA3"
+      ],
+      "knockdown": {
+        "type": "soft",
+        "advantage": 69
+      },
+      "notes": "4-hit OD projectile; 5f extra recovery if projectile does not make contact within the first 21 active frames; buttons must be held 24f to perform full charge; puts opponents into limited juggle state; Akuma can dash forward on block for a +2 strike/throw mixup; extended arm hurtbox is projectile invuln while charging; has an extended leg hurtbox on frames 10~",
+      "raw": {
+        "source": "supercombo",
+        "moveName": "Gou Hadoken Lv.3",
+        "plnCmd": "236[PP]",
+        "startup": 31,
+        "active": null,
+        "recovery": 26,
+        "onBlock": 21,
+        "onHit": null,
+        "dmg": null,
+        "moveType": "special",
+        "section": "Specials",
+        "sourceName": "Gou Hadoken Lv.3",
+        "sourceInput": "236[PP]",
+        "cancelText": "SA2 SA3"
       },
       "nameZh": "豪波动拳Lv.3"
     },
@@ -1570,7 +1608,7 @@
     {
       "name": "Gou Shoryuken",
       "input": "623PP",
-      "damage": "300x3,700 (1700)",
+      "damage": "300x3,100,700 (1700)",
       "startup": "6",
       "active": "2,2,7",
       "recovery": "37+15 land",
@@ -1714,14 +1752,14 @@
       "startup": "13",
       "active": "2(4)2(4)2(3)2(4)2",
       "recovery": "7+19 land",
-      "onBlock": "-17(-35)",
+      "onBlock": "-17(-32)",
       "onHit": "KD +47",
       "category": "special",
       "knockdown": {
         "type": "soft",
         "advantage": 47
       },
-      "notes": "Whiffs on crouching opponents; if 1st hit is stand blocked, opponent can crouch block after 2nd hit resulting in much worse disadvantage; cannot hit cross-up; puts opponent into limited juggle state (combos into 623LP/MP/PP); performs final kick on hit only",
+      "notes": "Crouching opponents can only be hit by active frame 4 on the 1st hit (prevents it from comboing naturally from light normals vs. crouching); () refers to disadvantage when crouching on Block or Perfect Parry; if 1st hit is stand blocked, opponent can crouch block after 2nd hit resulting in -29 on Block; cannot hit cross-up; puts opponent into limited juggle state (combos into 623LP/MP/PP); performs final kick on hit only",
       "raw": {
         "source": "supercombo",
         "moveName": "Tatsumaki Zanku-Kyaku",
@@ -2168,6 +2206,7 @@
       "recovery": "15(19)",
       "onBlock": "+2(+5)",
       "onHit": "HKD +39(+42)",
+      "onPunishCounter": "HKD +54(+57)",
       "category": "special",
       "knockdown": {
         "type": "hard",
@@ -2203,6 +2242,7 @@
       "recovery": "15(19)",
       "onBlock": "+2",
       "onHit": "HKD +39",
+      "onPunishCounter": "HKD +54",
       "category": "special",
       "knockdown": {
         "type": "hard",
@@ -2355,7 +2395,7 @@
     },
     {
       "name": "Demon Swoop",
-      "input": "236K~",
+      "input": "236K~[2]",
       "damage": "-",
       "startup": "40",
       "active": "-",
@@ -2367,7 +2407,7 @@
       "raw": {
         "source": "supercombo",
         "moveName": "Demon Swoop",
-        "plnCmd": "236K~",
+        "plnCmd": "236K~[2]",
         "startup": 40,
         "active": null,
         "recovery": 8,
@@ -2377,14 +2417,14 @@
         "moveType": "special",
         "section": "Specials",
         "sourceName": "Demon Swoop",
-        "sourceInput": "236K~",
+        "sourceInput": "236K~[2]",
         "cancelText": "-"
       },
       "nameZh": "百鬼豪坠"
     },
     {
       "name": "Demon Swoop",
-      "input": "236KK~",
+      "input": "236KK~[2]",
       "damage": "-",
       "startup": "40",
       "active": "-",
@@ -2396,7 +2436,7 @@
       "raw": {
         "source": "supercombo",
         "moveName": "Demon Swoop",
-        "plnCmd": "236KK~",
+        "plnCmd": "236KK~[2]",
         "startup": 40,
         "active": null,
         "recovery": 8,
@@ -2406,7 +2446,7 @@
         "moveType": "special",
         "section": "Specials",
         "sourceName": "Demon Swoop",
-        "sourceInput": "236KK~",
+        "sourceInput": "236KK~[2]",
         "cancelText": "-"
       },
       "nameZh": "百鬼豪坠"
@@ -2511,7 +2551,7 @@
       "name": "Ashura Senku (Forward)",
       "input": "6KKK",
       "damage": "-",
-      "startup": "(23~)",
+      "startup": "(21~)",
       "active": "-",
       "recovery": "51",
       "onBlock": "-",
@@ -2525,7 +2565,7 @@
         "source": "supercombo",
         "moveName": "Ashura Senku (Forward)",
         "plnCmd": "6KKK",
-        "startup": 23,
+        "startup": 21,
         "active": null,
         "recovery": 51,
         "onBlock": null,
@@ -2542,8 +2582,8 @@
     {
       "name": "Oboro Throw",
       "input": "6KKK~LPLK",
-      "damage": "2200 (2900)",
-      "startup": "(23~37)+8",
+      "damage": "2200",
+      "startup": "(21~37)+8",
       "active": "3",
       "recovery": "50",
       "onBlock": "-",
@@ -2553,18 +2593,18 @@
         "type": "hard",
         "advantage": 20
       },
-      "notes": "Total startup 31-45f depending on input timing; can be activated even after passing through opponent; 1.076 Range does not including 6KKK travel distance (maximum total range of 3.697)",
+      "notes": "Total startup 29-45f depending on input timing; can be activated even after passing through opponent; 1.076 Range does not including 6KKK travel distance (maximum total range of 3.697); 2900 damage on Punish Counter",
       "raw": {
         "source": "supercombo",
         "moveName": "Oboro Throw",
         "plnCmd": "6KKK~LPLK",
-        "startup": 23,
+        "startup": 21,
         "active": 3,
         "recovery": 50,
         "onBlock": null,
         "onHit": null,
         "dmg": 2200,
-        "total": 75,
+        "total": 73,
         "moveType": "special",
         "section": "Specials",
         "sourceName": "Oboro Throw",
@@ -2717,7 +2757,7 @@
         "type": "hard",
         "advantage": 18
       },
-      "notes": "Available at 25% HP or below; cinematic time regenerates ~2.3 Drive bars for Akuma; close-range opponent cannot jump away after the Super freeze to avoid chip damage; only 2f startup when canceled from 623P/214P/214P~6P; leaves opponent in range for microwalk 6HP pressure or Drive Rush oki",
+      "notes": "Cinematic time regenerates ~1.9 Drive bars for Akuma; close-range opponent cannot jump away after the Super freeze to avoid chip damage; only 2f startup when canceled from 623P/214P/214P~6P; leaves opponent in range for microwalk 6HP pressure or Drive Rush oki",
       "raw": {
         "source": "supercombo",
         "moveName": "Sip of Calamity",
@@ -2747,6 +2787,7 @@
       "recovery": "57",
       "onBlock": "-",
       "onHit": "HKD + 18",
+      "onPunishCounter": "HKD +18",
       "category": "super",
       "knockdown": {
         "type": "hard",
@@ -2843,5 +2884,5 @@
       "nameZh": "金刚国裂斩"
     }
   ],
-  "lastUpdated": "2026-03-25"
+  "lastUpdated": "2026-12-18"
 }

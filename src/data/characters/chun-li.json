@@ -29,7 +29,7 @@
         "Super",
         "Drive Rush"
       ],
-      "notes": "Chains into 5LP/2LP/2LK; combos naturally to 5MP; Stance Cancel: -1/-8; special/DR cancel is delayed until after 2nd active frame",
+      "notes": "Chains into 5LP/2LP/2LK; combos naturally to 5MP; Stance Cancel: -1/-8; special/DR/DI cancel is delayed until after 2nd active frame",
       "raw": {
         "source": "supercombo",
         "moveName": "Stand LP",
@@ -67,7 +67,7 @@
         "Super",
         "Drive Rush"
       ],
-      "notes": "Good combo/frame trap starter; Stance Cancel: +3/-1; special/DR cancel is delayed until after 3rd active frame",
+      "notes": "Good combo/frame trap starter; Stance Cancel: +3/-1; special/DR/DI cancel is delayed until after 3rd active frame",
       "raw": {
         "source": "supercombo",
         "moveName": "Stand MP",
@@ -408,7 +408,7 @@
         "Super",
         "Drive Rush"
       ],
-      "notes": "Good range for a cancelable low poke; Stance Cancel: +5/+2; Range: 1.477; DR cancel is delayed until after active frames",
+      "notes": "Good range for a cancelable low poke; Stance Cancel: +5/+2; DR cancel is delayed until after active frames",
       "raw": {
         "source": "supercombo",
         "moveName": "Crouch MK",
@@ -439,6 +439,7 @@
       "recovery": "19(21)",
       "onBlock": "-9",
       "onHit": "KD +40",
+      "onPunishCounter": "HKD +48",
       "category": "normal",
       "cancels": [
         "SS",
@@ -479,7 +480,7 @@
       "onBlock": "+1(+6)",
       "onHit": "+4(+9)",
       "category": "normal",
-      "notes": "Fast downward-angled air-to-air; can be used as a fuzzy instant overhead vs. Dee Jay/JP/Marisa/Zangief",
+      "notes": "Fast downward-angled air-to-air; can be used as a fuzzy instant overhead vs. tall characters (Arjun/Dee Jay/JP/Marisa/Sagat/Zangief)",
       "raw": {
         "source": "supercombo",
         "moveName": "Jump LP",
@@ -785,14 +786,14 @@
       "startup": "21",
       "active": "3",
       "recovery": "15",
-      "onBlock": "-2",
+      "onBlock": "-3",
       "onHit": "+2",
       "category": "normal",
       "cancels": [
         "SS",
         "Drive Rush"
       ],
-      "notes": "Stance Cancel: +3/-1 into follow-up, -5/-9 into blocking; 1-8f Crouching state; does not allow a follow-up link (except for Punish Counter 3HP into Stance LP); puts airborne opponent into limited juggle state (e.g. after Wallsplat)",
+      "notes": "Stance Cancel: +3/-2 into follow-up, -5/-10 into blocking; 1-8f crouching state; does not allow a follow-up link (except for Punish Counter 3HP into Stance LP); puts airborne opponent into limited juggle state (e.g. after Wallsplat)",
       "raw": {
         "source": "supercombo",
         "moveName": "Water Lotus Fist",
@@ -800,13 +801,13 @@
         "startup": 21,
         "active": 3,
         "recovery": 15,
-        "onBlock": -2,
+        "onBlock": -3,
         "onHit": 2,
         "dmg": 800,
         "total": 38,
         "moveType": "normal",
         "section": "Normals and Target Combos",
-        "blockstun": 16,
+        "blockstun": 15,
         "hitstun": 20,
         "sourceName": "Water Lotus Fist",
         "sourceInput": "3HP",
@@ -1049,8 +1050,8 @@
       "nameZh": "行云流水"
     },
     {
-      "name": "Serenity Stream Exit",
-      "input": "214P~214P",
+      "name": "214P~8",
+      "input": "214P~8",
       "damage": "-",
       "startup": "-",
       "active": "-",
@@ -1058,11 +1059,11 @@
       "onBlock": "-",
       "onHit": "-",
       "category": "normal",
-      "notes": "Input 214P again to manually exit stance (fastest total Serenity Stream time is 37f); cannot block while exiting stance; counter-hit state for entire animation; final 14f of recovery is in a standing state; 18f version occurs automatically after 14+57f (can delay by holding crouch); when Stance Exit occurs automatically after LP/LK/MK stance attacks, the total exit duration is increased and Chun can stand block before the final 18f recovery period",
+      "notes": "Input Up (or another 214P) to manually exit stance (fastest total Serenity Stream time is 37f); cannot block while exiting stance; counter-hit state for entire animation; final 14f of recovery is in a standing state; 18f version occurs automatically after 14+57f (can delay by holding crouch); when Stance Exit occurs automatically after LP/LK/MK stance attacks, the total exit duration is increased and Chun can stand block before the final 18f recovery period",
       "raw": {
         "source": "supercombo",
-        "moveName": "Serenity Stream Exit",
-        "plnCmd": "214P~214P",
+        "moveName": "214P~8",
+        "plnCmd": "214P~8",
         "startup": null,
         "active": null,
         "recovery": 18,
@@ -1071,11 +1072,10 @@
         "dmg": null,
         "moveType": "normal",
         "section": "Normals and Target Combos",
-        "sourceName": "Serenity Stream Exit",
-        "sourceInput": "214P~214P",
+        "sourceName": "214P~8",
+        "sourceInput": "214P~8",
         "cancelText": "-"
-      },
-      "nameZh": "行云流水(解除)"
+      }
     },
     {
       "name": "Orchid Palm",
@@ -1092,7 +1092,7 @@
         "Super",
         "Drive Rush"
       ],
-      "notes": "No charge required to cancel into Kikoken or Spinning Bird Kick; [] refers to recovery when exiting Serenity Stream; slight low profile for entire move duration; special/DR cancel is delayed until after 4th active frame; on Perfect Parry, Chun-Li is forced to exit the stance (2f less total recovery on PP) and is in a Punish Counter state during the entire stance exit animation; when automatically transitioning into Stance Exit, Chun-Li can block for the first 2 transition frames (except on Perfect Parry)",
+      "notes": "No charge required to cancel into Kikoken or Spinning Bird Kick; [] refers to recovery when exiting Serenity Stream; slight low profile for entire move duration; special/DR/DI cancel is delayed until after 4th active frame; on Perfect Parry, Chun-Li is forced to exit the stance (2f less total recovery on PP) and is in a Punish Counter state during the entire stance exit animation; when automatically transitioning into Stance Exit, Chun-Li can block for the first 2 transition frames (except on Perfect Parry)",
       "raw": {
         "source": "supercombo",
         "moveName": "Orchid Palm",
@@ -1118,25 +1118,25 @@
       "name": "Snake Strike",
       "input": "214P~MP",
       "damage": "750",
-      "startup": "7",
-      "active": "11",
+      "startup": "6",
+      "active": "12",
       "recovery": "19",
-      "onBlock": "-14(-4)",
-      "onHit": "KD +34(+44)",
+      "onBlock": "-15(-4)",
+      "onHit": "KD +34(+45)",
       "category": "normal",
       "knockdown": {
         "type": "soft",
         "advantage": 34
       },
-      "notes": "Low profile/upper body projectile invuln: 1-31f (exit stance) / 1-36f (remain crouched); extra-low profile 8-21f (can even go under Drive Impact); [] refers to recovery when exiting Serenity Stream; () refers to KD Adv. when exiting Serenity Stream on hit; on Perfect Parry, Chun-Li is forced to exit the stance and is in a Punish Counter state during the entire stance exit animation (1f worse PP disadvantage if she holds downback)",
+      "notes": "Low profile/upper body projectile invuln: 1-31f (exit stance) / 1-36f (remain crouched); extra-low profile 8-21f (can even go under Drive Impact); [] refers to recovery when exiting Serenity Stream; () refers to KD Adv. when exiting Serenity Stream on hit; on Perfect Parry, Chun-Li is forced to exit the stance and is in a Punish Counter state during the entire stance exit animation (1f worse PP disadvantage if she holds downback); the final active frame does not move forward (can only achieve the highest frame advantage with meaty timing, not with spacing)",
       "raw": {
         "source": "supercombo",
         "moveName": "Snake Strike",
         "plnCmd": "214P~MP",
-        "startup": 7,
-        "active": 11,
+        "startup": 6,
+        "active": 12,
         "recovery": 19,
-        "onBlock": -14,
+        "onBlock": -15,
         "onHit": null,
         "dmg": 750,
         "total": 36,
@@ -1156,7 +1156,7 @@
       "startup": "23",
       "active": "2(6)2",
       "recovery": "19",
-      "onBlock": "-3",
+      "onBlock": "+1",
       "onHit": "+2",
       "category": "normal",
       "cancels": [
@@ -1164,7 +1164,7 @@
         "Super",
         "Drive Rush"
       ],
-      "notes": "No charge required to cancel into Kikoken or Spinning Bird Kick; exits Serenity Stream upon use; only first hit is an overhead; 1-2f low profile, 1-5f crouching state; 29-42f no head hurtbox",
+      "notes": "No charge required to cancel into Kikoken or Spinning Bird Kick; exits Serenity Stream upon use; only first hit is an overhead; 1-2f low profile, 1-5f crouching state; 29-42f no head hurtbox; leaves Chun-Li inside throw range after a close range block (very powerful vs. opponents in Burnout)",
       "raw": {
         "source": "supercombo",
         "moveName": "Lotus Fist",
@@ -1172,13 +1172,13 @@
         "startup": 23,
         "active": 10,
         "recovery": 19,
-        "onBlock": -3,
+        "onBlock": 1,
         "onHit": 2,
         "dmg": 400,
         "total": 51,
         "moveType": "normal",
         "section": "Normals and Target Combos",
-        "blockstun": 26,
+        "blockstun": 30,
         "hitstun": 31,
         "sourceName": "Lotus Fist",
         "sourceInput": "214P~HP",
@@ -1238,7 +1238,7 @@
         "Super",
         "Drive Rush"
       ],
-      "notes": "No charge required to cancel into Kikoken or Spinning Bird Kick; [] refers to recovery when exiting Serenity Stream; puts airborne opponents into limited juggle state; special/DR cancel is delayed until after 4th active frame; on Perfect Parry, Chun-Li is forced to exit the stance (6f less total recovery on PP) and is in a Punish Counter state during the entire stance exit animation; when automatically transitioning into Stance Exit, Chun-Li can block for the first 6 transition frames (except on Perfect Parry)",
+      "notes": "No charge required to cancel into Kikoken or Spinning Bird Kick; [] refers to recovery when exiting Serenity Stream; puts airborne opponents into limited juggle state; special/DR/DI cancel is delayed until after 4th active frame; on Perfect Parry, Chun-Li is forced to exit the stance (6f less total recovery on PP) and is in a Punish Counter state during the entire stance exit animation; when automatically transitioning into Stance Exit, Chun-Li can block for the first 6 transition frames (except on Perfect Parry)",
       "raw": {
         "source": "supercombo",
         "moveName": "Senpu Kick",
@@ -1308,12 +1308,13 @@
       "recovery": "23",
       "onBlock": "-",
       "onHit": "KD +11",
+      "onPunishCounter": "HKD +11",
       "category": "throw",
       "knockdown": {
         "type": "soft",
         "advantage": 11
       },
-      "notes": "Has large pushback during throw animation, preventing corner throw loops (with frame-perfect timing, can throw loop vs. Blanka, E. Honda, and Zangief); a successful Throw Escape builds 1 Drive bar and 1000 Super gauge (10% bar); Throw Escape is awarded to a random player if input simultaneously",
+      "notes": "Has large pushback during throw animation, preventing corner throw loops (with frame-perfect timing, can throw loop vs. Blanka, E. Honda, and Zangief); a successful Throw Escape builds 0.5 Drive bars for the defender; Throw Escape is awarded to a random player if input simultaneously",
       "raw": {
         "source": "supercombo",
         "moveName": "Koshuto",
@@ -1342,12 +1343,13 @@
       "recovery": "23",
       "onBlock": "-",
       "onHit": "KD +13",
+      "onPunishCounter": "HKD +13",
       "category": "throw",
       "knockdown": {
         "type": "soft",
         "advantage": 13
       },
-      "notes": "Side switches; in the corner, does not allow true strike/throw oki without Drive Rush; a successful Throw Escape builds 1 Drive bar and 1000 Super gauge (10% bar); Throw Escape is awarded to a random player if input simultaneously",
+      "notes": "Side switches; in the corner, does not allow true strike/throw oki without Drive Rush; a successful Throw Escape builds 0.5 Drive bars for the defender; Throw Escape is awarded to a random player if input simultaneously",
       "raw": {
         "source": "supercombo",
         "moveName": "Taiji Fan",
@@ -1376,6 +1378,7 @@
       "recovery": "3 land",
       "onBlock": "-",
       "onHit": "KD +10",
+      "onPunishCounter": "HKD +10",
       "category": "throw",
       "knockdown": {
         "type": "soft",
@@ -1449,7 +1452,7 @@
         "type": "soft",
         "advantage": 23
       },
-      "notes": "2 hits; performed by inputting 6HPHK on wakeup; 7f extra recovery on hit; does not have any screen freeze; if 1st hit is Perfect Parried, opponent can interrupt with a move 11f or faster; see Drive Reversal.",
+      "notes": "2 hits; performed by inputting 6HPHK during blockstun; 7f extra recovery on hit; freezes the screen for 4f during startup; if 1st hit is Perfect Parried, opponent can interrupt with a move 11f or faster; see Drive Reversal.",
       "raw": {
         "source": "supercombo",
         "moveName": "Hoyoku Kick (Block)",
@@ -1589,7 +1592,7 @@
     },
     {
       "name": "Kikoken",
-      "input": "6LP",
+      "input": "[4]6LP",
       "damage": "600",
       "startup": "15",
       "active": "-",
@@ -1604,7 +1607,7 @@
       "raw": {
         "source": "supercombo",
         "moveName": "Kikoken",
-        "plnCmd": "6LP",
+        "plnCmd": "[4]6LP",
         "startup": 15,
         "active": null,
         "recovery": 32,
@@ -1614,14 +1617,14 @@
         "moveType": "special",
         "section": "Specials",
         "sourceName": "Kikoken",
-        "sourceInput": "6LP",
+        "sourceInput": "[4]6LP",
         "cancelText": "SA3"
       },
       "nameZh": "气功拳"
     },
     {
       "name": "Kikoken",
-      "input": "6MP",
+      "input": "[4]6MP",
       "damage": "600",
       "startup": "12",
       "active": "-",
@@ -1636,7 +1639,7 @@
       "raw": {
         "source": "supercombo",
         "moveName": "Kikoken",
-        "plnCmd": "6MP",
+        "plnCmd": "[4]6MP",
         "startup": 12,
         "active": null,
         "recovery": 33,
@@ -1646,14 +1649,14 @@
         "moveType": "special",
         "section": "Specials",
         "sourceName": "Kikoken",
-        "sourceInput": "6MP",
+        "sourceInput": "[4]6MP",
         "cancelText": "SA3"
       },
       "nameZh": "气功拳"
     },
     {
       "name": "Kikoken",
-      "input": "6HP",
+      "input": "[4]6HP",
       "damage": "600",
       "startup": "11",
       "active": "-",
@@ -1668,7 +1671,7 @@
       "raw": {
         "source": "supercombo",
         "moveName": "Kikoken",
-        "plnCmd": "6HP",
+        "plnCmd": "[4]6HP",
         "startup": 11,
         "active": null,
         "recovery": 32,
@@ -1678,14 +1681,14 @@
         "moveType": "special",
         "section": "Specials",
         "sourceName": "Kikoken",
-        "sourceInput": "6HP",
+        "sourceInput": "[4]6HP",
         "cancelText": "SA3"
       },
       "nameZh": "气功拳"
     },
     {
       "name": "Kikoken",
-      "input": "6PP",
+      "input": "[4]6PP",
       "damage": "400x2",
       "startup": "11",
       "active": "-",
@@ -1701,7 +1704,7 @@
       "raw": {
         "source": "supercombo",
         "moveName": "Kikoken",
-        "plnCmd": "6PP",
+        "plnCmd": "[4]6PP",
         "startup": 11,
         "active": null,
         "recovery": 28,
@@ -1711,7 +1714,7 @@
         "moveType": "special",
         "section": "Specials",
         "sourceName": "Kikoken",
-        "sourceInput": "6PP",
+        "sourceInput": "[4]6PP",
         "cancelText": "SA2 SA3"
       },
       "nameZh": "气功拳"
@@ -1725,6 +1728,7 @@
       "recovery": "20",
       "onBlock": "-8",
       "onHit": "+3",
+      "onPunishCounter": "KD +44",
       "category": "special",
       "cancels": [
         "SA3",
@@ -1842,7 +1846,7 @@
         "SA3",
         "(5th)"
       ],
-      "notes": "5 hits; can follow-up with KK on hit/block for no extra Drive cost; Counter-hit bonus advantage carries over through all hits; cannot hit cross-up; Punish Counter crumple state gives 11 frames to link a grounded hit, then an additional 23 frames to land a juggle before the opponent is knocked down; airborne Punish Counter puts the opponent into a spinning free juggle state",
+      "notes": "5 hits; can follow-up with KK on hit/block for no extra Drive cost; Counter-hit bonus advantage carries over through all hits; cannot hit cross-up; Punish Counter crumple state gives 11 frames to link a grounded hit, then an additional 23 frames to land a juggle before the opponent is knocked down; airborne Punish Counter puts the opponent into a spinning free juggle state; juggles midscreen after 236HK for solid damage and corner carry",
       "raw": {
         "source": "supercombo",
         "moveName": "Hundred Lightning Kicks",
@@ -2032,7 +2036,7 @@
     },
     {
       "name": "Spinning Bird Kick",
-      "input": "8LK",
+      "input": "[2]8LK",
       "damage": "333x2,334 (1000)",
       "startup": "9",
       "active": "2(6)2(6)2",
@@ -2048,7 +2052,7 @@
       "raw": {
         "source": "supercombo",
         "moveName": "Spinning Bird Kick",
-        "plnCmd": "8LK",
+        "plnCmd": "[2]8LK",
         "startup": 9,
         "active": 18,
         "recovery": 30,
@@ -2060,14 +2064,14 @@
         "section": "Specials",
         "blockstun": 30,
         "sourceName": "Spinning Bird Kick",
-        "sourceInput": "8LK",
+        "sourceInput": "[2]8LK",
         "cancelText": "-"
       },
       "nameZh": "回旋鹤脚"
     },
     {
       "name": "Spinning Bird Kick",
-      "input": "8MK",
+      "input": "[2]8MK",
       "damage": "200x4,400 (1200)",
       "startup": "16",
       "active": "2(6)2(6)2(7)2(4)2",
@@ -2083,7 +2087,7 @@
       "raw": {
         "source": "supercombo",
         "moveName": "Spinning Bird Kick",
-        "plnCmd": "8MK",
+        "plnCmd": "[2]8MK",
         "startup": 16,
         "active": 33,
         "recovery": 29,
@@ -2095,14 +2099,49 @@
         "section": "Specials",
         "blockstun": 45,
         "sourceName": "Spinning Bird Kick",
-        "sourceInput": "8MK",
+        "sourceInput": "[2]8MK",
         "cancelText": "-"
       },
       "nameZh": "回旋鹤脚"
     },
     {
+      "name": "Neutral Jump HK",
+      "input": "[2]8HK",
+      "damage": "180x6,320 (1400)",
+      "startup": "20",
+      "active": "2(4)2(8)2(6)2(5)2(5)2(3)2",
+      "recovery": "8+22 land",
+      "onBlock": "-18",
+      "onHit": "KD +33",
+      "category": "special",
+      "knockdown": {
+        "type": "soft",
+        "advantage": 33
+      },
+      "notes": "30f charge time (charge lasts 12f after releasing down direction); no charge required if canceled from Stance normals; combos from 2HP, 4HP, 2MP, 5MK, Stance HP, and Stance MK; cannot hit cross-up",
+      "raw": {
+        "source": "supercombo",
+        "moveName": "Neutral Jump HK",
+        "plnCmd": "[2]8HK",
+        "startup": 20,
+        "active": 45,
+        "recovery": 30,
+        "onBlock": -18,
+        "onHit": null,
+        "dmg": null,
+        "total": 94,
+        "moveType": "special",
+        "section": "Specials",
+        "blockstun": 57,
+        "sourceName": "Neutral Jump HK",
+        "sourceInput": "[2]8HK",
+        "cancelText": "-"
+      },
+      "nameZh": "垂直跳跃重脚"
+    },
+    {
       "name": "Spinning Bird Kick",
-      "input": "8KK",
+      "input": "[2]8KK",
       "damage": "100x6,200 (800)",
       "startup": "16",
       "active": "2(4)2(4)2(5)2(4)2(5)2(4)2",
@@ -2118,7 +2157,7 @@
       "raw": {
         "source": "supercombo",
         "moveName": "Spinning Bird Kick",
-        "plnCmd": "8KK",
+        "plnCmd": "[2]8KK",
         "startup": 16,
         "active": 40,
         "recovery": 23,
@@ -2130,7 +2169,7 @@
         "section": "Specials",
         "blockstun": 51,
         "sourceName": "Spinning Bird Kick",
-        "sourceInput": "8KK",
+        "sourceInput": "[2]8KK",
         "cancelText": "-"
       },
       "nameZh": "回旋鹤脚"
@@ -2138,35 +2177,38 @@
     {
       "name": "Hazanshu",
       "input": "214LK",
-      "damage": "1000",
+      "damage": "700",
       "startup": "23",
-      "active": "2",
-      "recovery": "21",
-      "onBlock": "-9",
-      "onHit": "0",
+      "active": "3",
+      "recovery": "20",
+      "onBlock": "-4",
+      "onHit": "KD +21",
       "category": "special",
       "cancels": [
-        "SA3"
+        "SA3*"
       ],
-      "notes": "Crouching state during recovery; cannot hit cross-up",
+      "knockdown": {
+        "type": "soft",
+        "advantage": 21
+      },
+      "notes": "Crouching state during recovery; cannot hit cross-up; safe overhead vs. Burnout and can be spaced safely (leniency depends heavily on the opponent's 4-frame normal range); causes a very short OTG bounce when juggled into for improved KD advantage; SA3 cancel only combos when juggled into and can be useful for chip damage or reacting to DI armor",
       "raw": {
         "source": "supercombo",
         "moveName": "Hazanshu",
         "plnCmd": "214LK",
         "startup": 23,
-        "active": 2,
-        "recovery": 21,
-        "onBlock": -9,
-        "onHit": 0,
-        "dmg": 1000,
+        "active": 3,
+        "recovery": 20,
+        "onBlock": -4,
+        "onHit": null,
+        "dmg": 700,
         "total": 45,
         "moveType": "special",
         "section": "Specials",
-        "blockstun": 14,
-        "hitstun": 23,
+        "blockstun": 19,
         "sourceName": "Hazanshu",
         "sourceInput": "214LK",
-        "cancelText": "SA3"
+        "cancelText": "SA3*"
       },
       "nameZh": "霸山蹴"
     },
@@ -2328,7 +2370,7 @@
         "type": "soft",
         "advantage": 25
       },
-      "notes": "Cannot hit cross-up; the final landing recovery frame is in a crouching state",
+      "notes": "Cannot hit cross-up; the final landing recovery frame is in a crouching state; builds twice as much Drive gauge as other strengths (mostly useful in anti-air scenarios, as Drive cooldown would apply in many combo routes)",
       "raw": {
         "source": "supercombo",
         "moveName": "Tensho Kicks",
@@ -2538,7 +2580,7 @@
         "type": "hard",
         "advantage": 6
       },
-      "notes": "Hits 3 times on block (true blockstring); no cinematic if 1st hit whiffs (1000 dmg total); available at 25% HP or below; cinematic time regenerates ~2 Drive bars for Chun-Li",
+      "notes": "Hits 3 times on block (true blockstring); no cinematic if 1st hit whiffs (1000 dmg total); cinematic time regenerates ~1.8 Drive bars for Chun-Li",
       "raw": {
         "source": "supercombo",
         "moveName": "Soten Ranka",
@@ -2560,5 +2602,5 @@
       "nameZh": "苍天兰华"
     }
   ],
-  "lastUpdated": "2026-03-19"
+  "lastUpdated": "2026-12-18"
 }

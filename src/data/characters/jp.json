@@ -60,7 +60,7 @@
       "onBlock": "-6",
       "onHit": "+1",
       "category": "normal",
-      "notes": "Long-range poke with great hitbox priority; susceptible to Drive Impact due to lack of cancelability",
+      "notes": "Long-range poke with great hitbox priority; cancelable into 214HP projectile or 214LP/MP Teleport when Departure portal is active",
       "raw": {
         "source": "supercombo",
         "moveName": "Stand MP",
@@ -171,7 +171,7 @@
         "Super",
         "Drive Rush"
       ],
-      "notes": "Cancelable poke and combo tool; special/DR cancel is delayed until after active frames",
+      "notes": "Cancelable poke and combo tool; special/DR/DI cancel is delayed until after active frames; foot hurtbox does not extend until frame 11 (useful vs. low pokes)",
       "raw": {
         "source": "supercombo",
         "moveName": "Stand MK",
@@ -207,7 +207,7 @@
         "Target Combo",
         "Drive Rush"
       ],
-      "notes": "Useful anti-air and combo/pressure starter with a confirmable Target Combo follow-up; whiffs on crouching opponents from farther away unless they extend a vertical hurtbox; pushback on block keeps JP out of throw range even after Drive Rush",
+      "notes": "Useful anti-air and combo/pressure starter with a confirmable Target Combo follow-up; whiffs on crouching opponents from farther away unless they extend a vertical hurtbox; pushback on block keeps JP out of throw range even after Drive Rush; cancelable into 214HP projectile or 214LP/MP Teleport when Departure portal is active",
       "raw": {
         "source": "supercombo",
         "moveName": "Stand HK",
@@ -282,7 +282,7 @@
         "Super",
         "Drive Rush"
       ],
-      "notes": "Good poke and combo/buffer tool; special/DR cancel is delayed until after active frames; has an extended hurtbox on whiff until the end of recovery; topmost hurtbox on frames 1-10 is vulnerable only to aerial strikes (preventing its use as an anti-air)",
+      "notes": "Good poke and combo/buffer tool; special/DR/DI cancel is delayed until after active frames; has an extended hurtbox on whiff until the end of recovery; topmost hurtbox on frames 1-10 is vulnerable only to aerial strikes (preventing its use as an anti-air)",
       "raw": {
         "source": "supercombo",
         "moveName": "Crouch MP",
@@ -355,7 +355,7 @@
         "Chain",
         "Drive Rush"
       ],
-      "notes": "Chains into 5LP/2LP/2LK",
+      "notes": "Chains into 5LP/2LP/2LK; cancelable into 214HP projectile or 214LP/MP Teleport when Departure portal is active",
       "raw": {
         "source": "supercombo",
         "moveName": "Crouch LK",
@@ -387,7 +387,7 @@
       "onBlock": "-3",
       "onHit": "+3",
       "category": "normal",
-      "notes": "Long range low poke that moves JP forward; after Drive Rush or Punish Counter, can confirm into 2MP; has an extended hurtbox on whiff until the end of recovery",
+      "notes": "Long range low poke that moves JP forward; after Drive Rush or Punish Counter, can confirm into 2MP; has an extended hurtbox on whiff until the end of recovery; cancelable into 214HP projectile or 214LP/MP Teleport when Departure portal is active",
       "raw": {
         "source": "supercombo",
         "moveName": "Crouch MK",
@@ -418,6 +418,7 @@
       "recovery": "21",
       "onBlock": "-6",
       "onHit": "KD +27",
+      "onPunishCounter": "HKD +48",
       "category": "normal",
       "knockdown": {
         "type": "soft",
@@ -714,6 +715,7 @@
       "recovery": "31",
       "onBlock": "-14",
       "onHit": "HKD +17",
+      "onPunishCounter": "HKD +39",
       "category": "normal",
       "knockdown": {
         "type": "hard",
@@ -760,7 +762,7 @@
         "type": "soft",
         "advantage": 38
       },
-      "notes": "Solid anti-air (but a little slow and cannot hit cross-up); launches opponent into limited juggle state; 1st hit forces stand on hit; 2nd hit whiffs on crouching opponents for 3f worse advantage on crouch block; only 2nd hit is cancelable, so JP cannot make himself safe on a crouch blocking opponent (but if 6HK hits and the 2nd hit whiffs, the cancel can still come out); useful in many Drive Rush juggle routes; special/DR cancel is delayed until after 4th active frame (2nd active frame of 2nd hit)",
+      "notes": "Solid anti-air (but a little slow and cannot hit cross-up); launches opponent into limited juggle state; 1st hit forces stand on hit; 2nd hit whiffs on crouching opponents for 3f worse advantage on crouch block; only 2nd hit is cancelable, so JP cannot make himself safe on a crouch blocking opponent (but if 6HK hits and the 2nd hit whiffs, the cancel can still come out); useful in many Drive Rush juggle routes; special/DR/DI cancel is delayed until after 4th active frame (2nd active frame of 2nd hit)",
       "raw": {
         "source": "supercombo",
         "moveName": "Bylina",
@@ -834,7 +836,7 @@
         "Target Combo",
         "Drive Rush"
       ],
-      "notes": "True blockstring from 5HK (up to 1f gap on block if delayed to final cancel frame); safe on block and easily confirmed into a follow-up special or Drive Rush on hit; TC follow-ups cannot be comboed into unless the HP itself lands as a Counter-hit/Punish Counter; special/DR cancel is delayed until after 2nd active frame",
+      "notes": "True blockstring from 5HK (up to 1f gap on block if delayed to final cancel frame); safe on block and easily confirmed into a follow-up special or Drive Rush on hit; TC follow-ups cannot be comboed into unless the HP itself lands as a Counter-hit/Punish Counter; special/DR/DI cancel is delayed until after 2nd active frame",
       "raw": {
         "source": "supercombo",
         "moveName": "Zilant",
@@ -928,13 +930,14 @@
       "active": "3",
       "recovery": "23",
       "onBlock": "-",
-      "onHit": "KD +24",
+      "onHit": "KD +23",
+      "onPunishCounter": "HKD +23",
       "category": "throw",
       "knockdown": {
         "type": "soft",
-        "advantage": 24
+        "advantage": 23
       },
-      "notes": "Can dash forward for a corner throw loop (+2 after dash), or walk for manual timing (making shimmy a more practical option); throws opponent almost full screen away; damage scaling is applied when juggling into SA2, Departure spike, or Amnesia projectiles; a successful Throw Escape builds 1 Drive bar and 1000 Super gauge (10% bar); Throw Escape is awarded to a random player if input simultaneously",
+      "notes": "Can dash forward for weak corner pressure (+1 after dash, throw loses to 4f lights), or Drive Rush for a manually timed strike/throw mixup (2MP is best, 5HK is auto-timed +7 oB but far out of throw range); throws opponent almost full screen away; damage scaling is applied when juggling into SA2, Departure spike, or Amnesia projectiles; Drive Rush + Throw has a reduced Juggle Start value, allowing more juggle routes when comboed into SA2; a successful Throw Escape builds 0.5 Drive bars for the defender; Throw Escape is awarded to a random player if input simultaneously",
       "raw": {
         "source": "supercombo",
         "moveName": "Ravina",
@@ -963,12 +966,13 @@
       "recovery": "23",
       "onBlock": "-",
       "onHit": "KD +36",
+      "onPunishCounter": "HKD +36",
       "category": "throw",
       "knockdown": {
         "type": "soft",
         "advantage": 36
       },
-      "notes": "Side switch; throws opponent almost full screen away; after throwing opponent into corner, can dash to become +14 (no true strike/throw oki without Drive Rush); opponent can be juggled into SA2, Departure spike, or Amnesia projectiles before damage is applied, in which case there is no additional damage scaling; a successful Throw Escape builds 1 Drive bar and 1000 Super gauge (10% bar); Throw Escape is awarded to a random player if input simultaneously",
+      "notes": "Side switch; throws opponent almost full screen away; after throwing opponent into corner, can dash to become +14 (no true strike/throw oki without Drive Rush); opponent can be juggled into SA2, Departure spike, or Amnesia projectiles before damage is applied, in which case there is no additional damage scaling; a successful Throw Escape builds 0.5 Drive bars for the defender; Throw Escape is awarded to a random player if input simultaneously",
       "raw": {
         "source": "supercombo",
         "moveName": "Uragan",
@@ -997,6 +1001,7 @@
       "recovery": "3 land",
       "onBlock": "-",
       "onHit": "KD +32",
+      "onPunishCounter": "HKD +32",
       "category": "throw",
       "knockdown": {
         "type": "soft",
@@ -1070,7 +1075,7 @@
         "type": "soft",
         "advantage": 23
       },
-      "notes": "Performed by holding 6HPHK on wakeup; 5f extra recovery on hit; does not have any screen freeze; see Drive Reversal.",
+      "notes": "Performed by inputting 6HPHK during blockstun; 5f extra recovery on hit; freezes the screen for 4f during startup; see Drive Reversal.",
       "raw": {
         "source": "supercombo",
         "moveName": "Exilio (Block)",
@@ -1225,7 +1230,7 @@
       "active": "10,10",
       "recovery": "14",
       "onBlock": "+3",
-      "onHit": "KD +53(+50)",
+      "onHit": "KD +57(+50)",
       "category": "special",
       "cancels": [
         "SA2",
@@ -1233,9 +1238,9 @@
       ],
       "knockdown": {
         "type": "soft",
-        "advantage": 53
+        "advantage": 57
       },
-      "notes": "Spawns two separate 1-hit OD projectiles; spike position depends on button combination (LP+MP close, LP+HP mid, MP+HP far); each spike appears from the ground and travels upward (takes 3f to reach max height); in the corner, all versions stop at the edge of the screen; puts opponent into limited juggle state on hit; useful tool for zoning, juggles, and block pressure (can be very plus on block with meaty timing); frame advantage can increase slightly if the 2 spike hits are staggered; Punish Counter causes first spike to launch higher for increased KD Adv",
+      "notes": "Spawns two separate 1-hit OD projectiles; spike position depends on button combination (LP+MP close, LP+HP mid, MP+HP far); each spike appears from the ground and travels upward (takes 3f to reach max height); in the corner, all versions stop at the edge of the screen; puts opponent into limited juggle state on hit (can juggle into a meterless Triglav afterward); useful tool for zoning, juggles, and block pressure (can be very plus on block with meaty timing); frame advantage can increase slightly if the 2 spike hits are staggered",
       "raw": {
         "source": "supercombo",
         "moveName": "Triglav",
@@ -1486,7 +1491,7 @@
       "onBlock": "-",
       "onHit": "-",
       "category": "special",
-      "notes": "Fully invincible while off-screen; Punish Counter state while airborne; teleports to portal location and causes portal to disappear (after OD Departure, LP version goes to close portal while MP version goes to far portal); JP can act in the air on frames 31-41; JP always faces the opponent after reappearing; if no air attack is used, JP has 1 punishable landing frame, then can block on the next 2 landing frames",
+      "notes": "Fully invincible while off-screen; Punish Counter state while airborne; teleports to portal location and causes portal to disappear (after OD Departure, LP version goes to close portal while MP version goes to far portal); JP can act in the air on frames 31-41; JP always faces the opponent after reappearing; if no air attack is used, JP has 1 punishable landing frame, then can block on the next 2 landing frames; can be canceled into from 2LK / 5MP / 2MK / 5HK despite not usually being cancelable",
       "raw": {
         "source": "supercombo",
         "moveName": "Departure: Window",
@@ -1519,7 +1524,7 @@
         "type": "soft",
         "advantage": 58
       },
-      "notes": "Spawns a 1-hit projectile spike from the active portal; spike is angled downward toward the opponent; 1st active frame only hits airborne or tall standing characters; 2nd active frame reaches regular-size standing characters; 3rd active frame reaches all crouching characters; useful tool for zoning, juggles, chip damage, and oki; puts opponent into free juggle state on hit; opponent builds 50% extra Drive meter when parrying the spike; Juggle Increase value becomes 1 when connecting mid-combo against opponent in a Free Juggle state (ensures that opponent will have Juggle Count 1 after the spike connects)",
+      "notes": "Spawns a 1-hit projectile spike from the active portal; spike is angled downward toward the opponent; 1st active frame only hits airborne or tall standing characters; 2nd active frame reaches regular-size standing characters; 3rd active frame reaches all crouching characters; useful tool for zoning, juggles, chip damage, and oki; puts opponent into free juggle state on hit; opponent builds 50% extra Drive meter when parrying the spike; Juggle Increase value becomes 1 when connecting mid-combo against opponent in a Free Juggle state (ensures that opponent will have Juggle Count 1 after the spike connects); can be canceled into from 2LK / 5MP / 2MK / 5HK despite not usually being cancelable",
       "raw": {
         "source": "supercombo",
         "moveName": "Departure: Shadow",
@@ -1552,7 +1557,7 @@
         "type": "soft",
         "advantage": 92
       },
-      "notes": "Spawns 2 separate OD projectile spikes beginning from the closest portal; spikes are angled downward toward the opponent; for each spike, 1st active frame only hits airborne or tall standing characters; 2nd active frame reaches regular-size standing characters; 3rd active frame reaches all crouching characters; useful tool for zoning, juggles, chip damage, and oki; puts opponent into free juggle state on hit; opponent builds 40% extra Drive meter when parrying the spikes; Juggle Increase value becomes 1 when connecting mid-combo against opponent in a Free Juggle state (ensures that opponent will have Juggle Count 1 after the spikes connect)",
+      "notes": "Spawns 2 separate OD projectile spikes beginning from the closest portal; spikes are angled downward toward the opponent; for each spike, 1st active frame only hits airborne or tall standing characters; 2nd active frame reaches regular-size standing characters; 3rd active frame reaches all crouching characters; useful tool for zoning, juggles, chip damage, and oki; puts opponent into free juggle state on hit; opponent builds 40% extra Drive meter when parrying the spikes; Juggle Increase value becomes 1 when connecting mid-combo against opponent in a Free Juggle state (ensures that opponent will have Juggle Count 1 after the spikes connect); can be canceled into from 2LK / 5MP / 2MK / 5HK despite not usually being cancelable",
       "raw": {
         "source": "supercombo",
         "moveName": "OD Departure: Shadow",
@@ -1683,7 +1688,7 @@
       "name": "Torbalan",
       "input": "236KK",
       "damage": "400x2",
-      "startup": "22",
+      "startup": "14+8",
       "active": "6(14)6",
       "recovery": "50 total",
       "onBlock": "+25~",
@@ -1698,18 +1703,18 @@
         "type": "soft",
         "advantage": 66
       },
-      "notes": "Spawns a \"ghost\" that travels toward opponent and clashes with 2-hit OD projectiles; upon reaching the opponent, begins an 8f OD projectile attack; SA2 cancel is a true blockstring or combo into the projectile attacks; if the opponent moves forward quickly, it is possible to dodge the projectile entire since it is not active while traveling; from longer range, total startup increases and grants better frame advantage; cannot be used while SA2 is active; if 1st hit is Perfect Parried, leaves a large gap where JP can be punished if close enough; projectile speed decelerates by 0.01/frame when in proximity of opponent",
+      "notes": "Spawns a \"ghost\" that travels toward opponent with 2-hit OD projectile priority; upon reaching the opponent, begins an OD projectile attack with 8f startup; after clashing with 1-hit OD projectile, only the 1st hit of the projectile attack will come out; SA2 cancel is a true blockstring or combo into the projectile attacks; if the opponent moves forward quickly, it is possible to dodge the projectile entire since it is not active while traveling; from longer range, total startup increases and grants better frame advantage; cannot be used while SA2 is active; if 1st hit is Perfect Parried, leaves a large gap where JP can be punished if close enough; projectile speed decelerates by 0.01/frame when in proximity of opponent",
       "raw": {
         "source": "supercombo",
         "moveName": "Torbalan",
         "plnCmd": "236KK",
-        "startup": 22,
+        "startup": 14,
         "active": 26,
         "recovery": 50,
         "onBlock": 25,
         "onHit": null,
         "dmg": null,
-        "total": 97,
+        "total": 89,
         "moveType": "special",
         "section": "Specials",
         "blockstun": 101,
@@ -1721,7 +1726,7 @@
     },
     {
       "name": "Torbalan Feint",
-      "input": "236",
+      "input": "236[K]",
       "damage": "-",
       "startup": "34 total",
       "active": "-",
@@ -1733,7 +1738,7 @@
       "raw": {
         "source": "supercombo",
         "moveName": "Torbalan Feint",
-        "plnCmd": "236",
+        "plnCmd": "236[K]",
         "startup": null,
         "active": null,
         "recovery": null,
@@ -1743,7 +1748,7 @@
         "moveType": "special",
         "section": "Specials",
         "sourceName": "Torbalan Feint",
-        "sourceInput": "236",
+        "sourceInput": "236[K]",
         "cancelText": "-"
       },
       "nameZh": "托尔巴兰(佯攻)"
@@ -1751,7 +1756,7 @@
     {
       "name": "Embrace",
       "input": "214K",
-      "damage": "1800 (2070)",
+      "damage": "1800",
       "startup": "26~",
       "active": "3",
       "recovery": "44",
@@ -1762,7 +1767,7 @@
         "type": "hard",
         "advantage": 18
       },
-      "notes": "1-hit projectile command grab; clashes with non-OD projectiles; can be comboed into against grounded opponents; minimum 72f total animation; startup increases at long range due to projectile grab travel time; cannot be performed if SA2 or a Departure portal are active on the screen; projectile speed decelerates by 0.01/frame when in proximity of opponent",
+      "notes": "1-hit projectile command grab; clashes with non-OD projectiles; can be comboed into against grounded opponents; minimum 72f total animation; startup increases at long range due to projectile grab travel time; cannot be performed if SA2 or a Departure portal are active on the screen; projectile speed decelerates by 0.01/frame when in proximity of opponent; 2070 damage on Punish Counter",
       "raw": {
         "source": "supercombo",
         "moveName": "Embrace",
@@ -1785,18 +1790,18 @@
     {
       "name": "Embrace",
       "input": "214KK",
-      "damage": "2600 (2990)",
+      "damage": "2600",
       "startup": "26~",
       "active": "3",
       "recovery": "44",
       "onBlock": "-",
-      "onHit": "HKD +18",
+      "onHit": "HKD +46",
       "category": "special",
       "knockdown": {
         "type": "hard",
-        "advantage": 18
+        "advantage": 46
       },
-      "notes": "1-hit OD projectile command grab; clashes with OD projectiles (can destroy non-OD projectiles, allowing the throw to continue); can be comboed into against grounded opponents; minimum 72f total animation; startup increases at long range due to projectile grab travel time; cannot be performed if SA2 or a Departure portal are active on the screen; projectile speed decelerates by 0.01/frame when in proximity of opponent",
+      "notes": "1-hit OD projectile command grab; clashes with OD projectiles (can destroy non-OD projectiles, allowing the throw to continue); can be comboed into against grounded opponents; minimum 72f total animation; startup increases at long range due to projectile grab travel time; cannot be performed if SA2 or a Departure portal are active on the screen; projectile speed decelerates by 0.01/frame when in proximity of opponent; 2990 damage on Punish Counter; cannot juggle from the ground bounce animation on hit",
       "raw": {
         "source": "supercombo",
         "moveName": "Embrace",
@@ -1844,7 +1849,7 @@
         "sourceInput": "22K",
         "cancelText": "-"
       },
-      "nameZh": "失忆症"
+      "nameZh": "失忆炸弹"
     },
     {
       "name": "Amnesia Bomb",
@@ -1885,29 +1890,29 @@
       "damage": "-",
       "startup": "1",
       "active": "20",
-      "recovery": "35(17)",
+      "recovery": "35(17~21)",
       "onBlock": "-",
       "onHit": "-",
       "category": "special",
-      "notes": "Counters strikes and throws (but not projectiles) on frames 1-20; JP is in a Punish Counter state until end of recovery; 17f recovery on a successful counter is fully invincible; resulting frame advantage depends on which move the opponent used (JP can be at frame disadvantage); successful counter places 2 bombs near the opponent that track their location; prevents the opponent from canceling their attack, similar to a Perfect Parry; cannot be input again until both bombs detonate",
+      "notes": "Counters strikes and throws (but not projectiles) on frames 1-20; JP is in a Punish Counter state until end of recovery; fully invincible 17f recovery on a successful counter (can vary slightly depending on the attack countered); countering a Throw always incurs 21f recovery, leaving the opponent -4 at worst or safe after a meaty Throw; resulting frame advantage depends on which move the opponent used (JP can be at frame disadvantage); successful counter places 2 bombs near the opponent that track their location; prevents the opponent from canceling their attack, similar to a Perfect Parry; cannot be input again until both bombs detonate",
       "raw": {
         "source": "supercombo",
         "moveName": "Amnesia",
         "plnCmd": "22KK",
         "startup": 1,
         "active": 20,
-        "recovery": 17,
+        "recovery": 52,
         "onBlock": null,
         "onHit": null,
         "dmg": null,
-        "total": 37,
+        "total": 72,
         "moveType": "special",
         "section": "Specials",
         "sourceName": "Amnesia",
         "sourceInput": "22KK",
         "cancelText": "-"
       },
-      "nameZh": "失忆症"
+      "nameZh": "失忆炸弹"
     },
     {
       "name": "Amnesia Bomb",
@@ -2020,7 +2025,7 @@
         "type": "hard",
         "advantage": 23
       },
-      "notes": "Teleports to the opponent's location; extends a high combo-only hitbox but can still whiff if opponent is juggled too high; can be comboed into from anywhere on the screen; available at 25% HP or below; cinematic time regenerates ~2.2 Drive bars for JP; leaves opponent fullscreen after cinematic with enough time to set up a Departure portal",
+      "notes": "Teleports to the opponent's location; extends a high combo-only hitbox but can still whiff if opponent is juggled too high; can be comboed into from anywhere on the screen; cinematic time regenerates ~1.8 Drive bars for JP; leaves opponent 3/4 screen away after cinematic",
       "raw": {
         "source": "supercombo",
         "moveName": "Interdiction",
@@ -2042,5 +2047,5 @@
       "nameZh": "禁令"
     }
   ],
-  "lastUpdated": "2026-03-19"
+  "lastUpdated": "2026-12-18"
 }

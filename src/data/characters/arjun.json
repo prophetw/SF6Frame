@@ -28,6 +28,7 @@
         "Super",
         "Drive Rush"
       ],
+      "notes": "Chains into 5LP/2LP/2LK; good block advantage for a light normal; range is average but much shorter than 4f lights from other large-hurtbox characters",
       "raw": {
         "source": "supercombo",
         "moveName": "5LP",
@@ -63,6 +64,7 @@
         "Super",
         "Drive Rush"
       ],
+      "notes": "Great range and forward movement but relatively slow (comparable to a 5HP from most characters); high hitstun allows natural combo into Divine Pillar; great pressure starter especially against opponents in Burnout; leaves Arjun close enough for a link into 5LP~2LP if used at point blank while remaining safe (can walk back to avoid reversal throw on standard-sized characters)",
       "raw": {
         "source": "supercombo",
         "moveName": "5MP",
@@ -97,7 +99,7 @@
         "Target Combo",
         "Drive Rush"
       ],
-      "notes": "1f less recovery on block",
+      "notes": "1f less recovery on block; long range and forward movement with an easy Target Combo hitconfirm; puts airborne opponents into a limited juggle state (ensures the TC follow-up will connect)",
       "raw": {
         "source": "supercombo",
         "moveName": "5HP",
@@ -133,6 +135,7 @@
         "Super",
         "Drive Rush"
       ],
+      "notes": "Slow for a light, but has great range for a 6-frame normal; important Drive Rush check due to its speed/range (but the extended hurtbox before startup can get stuffed by longer range approaches); Arjun's only light normal that combos naturally into 236K~6HP (but can whiff at max range)",
       "raw": {
         "source": "supercombo",
         "moveName": "5LK",
@@ -169,7 +172,7 @@
         "Target Combo",
         "Drive Rush"
       ],
-      "notes": "2f less recovery on block",
+      "notes": "2f less recovery on block; Arjun shifts his foot hurtbox back on frames 7-9 (stronger vs. low pokes); core poke and combo tool",
       "raw": {
         "source": "supercombo",
         "moveName": "5MK",
@@ -199,6 +202,7 @@
       "recovery": "21",
       "onBlock": "-3",
       "onHit": "KD +43",
+      "onPunishCounter": "KD +79",
       "category": "normal",
       "cancels": [
         "Target Combo",
@@ -208,7 +212,7 @@
         "type": "soft",
         "advantage": 43
       },
-      "notes": "; extends a hurtbox 1f before active that is vulnerable to projectiles",
+      "notes": "Head and kicking leg hurtboxes are anti-air invuln on frames 11-17; solid anti-air but has slow startup and cannot hit cross-up; whiffs on crouching opponents unless they extend a vertical hurtbox; puts opponent into a limited juggle state (grounded hit only juggles into SA1); Punish Counter launched opponents high into the air (allows stronger follow-up juggles like a fully charged 5HK~HP Target Combo); extends a hurtbox 1f before active that is vulnerable to projectiles",
       "raw": {
         "source": "supercombo",
         "moveName": "5HK",
@@ -244,6 +248,7 @@
         "Super",
         "Drive Rush"
       ],
+      "notes": "Chains into 5LP/2LP/2LK; great range for a 5f light normal (comparable to shoto 5LK while still being chainable); topmost hurtbox on frames 1-7 is vulnerable only to aerial strikes (preventing its use as an anti-air)",
       "raw": {
         "source": "supercombo",
         "moveName": "2LP",
@@ -273,11 +278,13 @@
       "recovery": "22",
       "onBlock": "-4",
       "onHit": "KD +27",
+      "onPunishCounter": "HKD +27",
       "category": "normal",
       "knockdown": {
         "type": "soft",
         "advantage": 27
       },
+      "notes": "Sweep that can be spaced safely and leaves Arjun neutral on block vs. Burnout for great low pressure",
       "raw": {
         "source": "supercombo",
         "moveName": "2MP",
@@ -312,6 +319,7 @@
         "Super",
         "Drive Rush"
       ],
+      "notes": "Forces stand; Arjun's primary anti-air and a core combo tool; upper body is anti-air invuln on frames 10-16; very strong anti-air; the narrow central hitbox can hit cross-up on active frames 5-7 (most effective against air moves that extend a backward hurtbox); only cancelable on active frames 1-4 (can get strong meaty options on a deep anti-air like 236HP, 623HP, or 214K); high blockstun gives strong cancel options (can frame trap with 236HP or 623HP vs. Burnout); Arjun is in a standing state on frames 12-37 (returns to crouching on the final recovery frame); the upper body air invuln allows Arjun to low-profile certain reversals that are airborne on the first active frame (e.g. Blanka and Dee Jay 8KK)",
       "raw": {
         "source": "supercombo",
         "moveName": "2HP",
@@ -346,6 +354,7 @@
         "Chain",
         "Drive Rush"
       ],
+      "notes": "Chains into 5LP/2LP/2LK; very solid range for a chainable low starter",
       "raw": {
         "source": "supercombo",
         "moveName": "2LK",
@@ -376,6 +385,7 @@
       "onBlock": "-2",
       "onHit": "+5",
       "category": "normal",
+      "notes": "Great range for a safe low poke; useful out of Drive Rush for a link into 5MK (closer ranges), 2MP (farther), or SA2 (max range); pushback is too far for a true strike/throw mixup on block",
       "raw": {
         "source": "supercombo",
         "moveName": "2MK",
@@ -405,6 +415,7 @@
       "recovery": "25",
       "onBlock": "-11",
       "onHit": "KD +32",
+      "onPunishCounter": "HKD +48",
       "category": "normal",
       "cancels": [
         "Special",
@@ -638,6 +649,7 @@
         "type": "soft",
         "advantage": 36
       },
+      "notes": "Long range overhead but knockdown prevents follow-up links like standard overheads; puts opponents into a limited juggle OTG bounce that can combo when combined with Divine Pillar (or a precisely spaced OD Breathing Ring); has extremely high juggle potential for ending combos (like after Justice Beyond)",
       "raw": {
         "source": "supercombo",
         "moveName": "6HP",
@@ -671,6 +683,7 @@
         "type": "soft",
         "advantage": 40
       },
+      "notes": "Low Crush on frames 7-23; long range hopkick that knocks down on hit; can be spaced safely; puts opponent into a limited juggle state (can only combo with Divine Pillar); has extremely high juggle potential for ending combos (like after Justice Beyond)",
       "raw": {
         "source": "supercombo",
         "moveName": "6HK",
@@ -699,12 +712,13 @@
       "recovery": "20",
       "onBlock": "-3",
       "onHit": "+3",
+      "onPunishCounter": "KD +31",
       "category": "normal",
       "cancels": [
         "Super",
         "Drive Rush"
       ],
-      "notes": "3f gap between hits on block; knocks down on counter-hit/Punish Counter (canceling into Super does not combo off the knockdown)",
+      "notes": "3f gap between hits on block; safe low ender that leaves Arjun close for a strike/throw mixup on hit; leaves Arjun +1 on Block vs. Burnout (can loop pressure several times); knocks down on counter-hit/Punish Counter (canceling into Super does not combo off the knockdown); puts airborne opponents into a limited juggle state (no new combo routes but sets up a KD +42 safe jump)",
       "raw": {
         "source": "supercombo",
         "moveName": "5MK~HK",
@@ -744,7 +758,7 @@
         "type": "soft",
         "advantage": 35
       },
-      "notes": "Always a true blockstring; HP/HK follow-ups can only be input on hit",
+      "notes": "Easily hitconfirmed into for a long range knockdown; always a true blockstring; HP/HK follow-ups can only be input on hit",
       "raw": {
         "source": "supercombo",
         "moveName": "5HP~HP",
@@ -815,7 +829,7 @@
         "type": "soft",
         "advantage": 5
       },
-      "notes": "Chases the opponent down for strong midscreen oki; cannot be input on block",
+      "notes": "Chases the opponent down for strong oki anywhere on the screen; cannot be input on block; can get a meaty throw, command throw, or 3-hit confirm from 2LK; if opponent Back Rises midscreen and gets hit with 2LK, Arjun can combo into a spaced 236LP~6P for a meterless knockdown (must link final 2LP on wide characters)",
       "raw": {
         "source": "supercombo",
         "moveName": "5HP~HP~HK",
@@ -852,6 +866,7 @@
         "type": "soft",
         "advantage": 29
       },
+      "notes": "Can hold the button 30 frames for an enhanced version (releasing the button early gives the regular version with delayed timing); spike knockdown on hit; cancel does not lead to combos except a max-height juggle after anti-air 5HK into SA1; 6f blockstring gap (becomes a frame trap vs. Burnout but requires the opponent to stand block); can cancel vs. Burnout into 236HP or 623HP for a frame trap on hit or strong pressure on block; the first active frame can only connect mid-combo",
       "raw": {
         "source": "supercombo",
         "moveName": "5HK~HP",
@@ -873,7 +888,7 @@
     },
     {
       "name": "5HK~",
-      "input": "5HK~",
+      "input": "5HK~[HP]",
       "damage": "1000",
       "startup": "41",
       "active": "3",
@@ -890,11 +905,11 @@
         "type": "hard",
         "advantage": 54
       },
-      "notes": "Allows the TC to combo after a 5HK Punish Counter launch (full charge) or a high anti-air connect (partial charge)",
+      "notes": "Button must be held 30 frames (releasing early results in the uncharged version with delayed startup); a full charge allows the TC to combo after a 5HK Punish Counter launch; causes a wallsplat if opponent reaches the corner (reaches from near round-start distance); easily interruptible but can outspace many normals while charging, allowing Arjun to release the button for a whiff punish",
       "raw": {
         "source": "supercombo",
         "moveName": "5HK~",
-        "plnCmd": "5HK~",
+        "plnCmd": "5HK~[HP]",
         "startup": 41,
         "active": 3,
         "recovery": 42,
@@ -906,7 +921,7 @@
         "section": "Normals and Target Combos",
         "blockstun": 26,
         "sourceName": "5HK~",
-        "sourceInput": "5HK~",
+        "sourceInput": "5HK~[HP]",
         "cancelText": "Sp SA"
       }
     },
@@ -919,6 +934,7 @@
       "recovery": "23",
       "onBlock": "-",
       "onHit": "KD +23",
+      "onPunishCounter": "HKD +23",
       "category": "throw",
       "knockdown": {
         "type": "soft",
@@ -952,6 +968,7 @@
       "recovery": "23",
       "onBlock": "-",
       "onHit": "KD +21",
+      "onPunishCounter": "HKD +21",
       "category": "throw",
       "knockdown": {
         "type": "soft",
@@ -978,7 +995,6 @@
     },
     {
       "name": "HPHK",
-      "nameZh": "斗气迸放",
       "input": "HPHK",
       "damage": "800",
       "startup": "26",
@@ -1008,11 +1024,11 @@
         "sourceName": "HPHK",
         "sourceInput": "HPHK",
         "cancelText": "-"
-      }
+      },
+      "nameZh": "斗气迸放"
     },
     {
       "name": "6HPHK",
-      "nameZh": "斗气反攻",
       "input": "6HPHK",
       "damage": "500 recoverable",
       "startup": "20",
@@ -1025,7 +1041,7 @@
         "type": "soft",
         "advantage": 23
       },
-      "notes": "Performed by holding 6HPHK on wakeup; 5f extra recovery on hit; does not have any screen freeze except for a 12f freeze when interacting with the opponent's throw hitbox (this also refunds 1 Drive bar after punishing the throw); see Drive Reversal.",
+      "notes": "Performed by inputting 6HPHK during blockstun; 5f extra recovery on hit; freezes the screen for 4f during startup; see Drive Reversal.",
       "raw": {
         "source": "supercombo",
         "moveName": "6HPHK",
@@ -1043,7 +1059,8 @@
         "sourceName": "6HPHK",
         "sourceInput": "6HPHK",
         "cancelText": "-"
-      }
+      },
+      "nameZh": "斗气反攻"
     },
     {
       "name": "MPMK",
@@ -1084,7 +1101,7 @@
       "onBlock": "-",
       "onHit": "-",
       "category": "throw",
-      "notes": "See Drive Rush; 1-bar version performed out of a Parry; startup refers to minimum time before an attack can cancel the Drive Rush animation (if performed immediately after a successful Parry, only 1+8 startup); the first 15 recovery frames are cancelable into any attack; the final 22 recovery frames are cancelable into any attack or movement option or blocking (except Parry); only Normal and Command Normal attacks are enhanced with +4 frame advantage and improved juggle properties; Distance: ? (min/throw), ? (min/block), ? (max/final DR frame)",
+      "notes": "See Drive Rush; 1-bar version performed out of a Parry; startup refers to minimum time before an attack can cancel the Drive Rush animation (if performed immediately after a successful Parry, only 1+8 startup); the first 15 recovery frames are cancelable into any attack; the final 22 recovery frames are cancelable into any attack or movement option or blocking (except Parry); only Normal and Command Normal attacks are enhanced with +4 frame advantage and improved juggle properties; Distance: 0.421 (min/throw), 1.810 (min/block), 3.589 (max/final DR frame)",
       "raw": {
         "source": "supercombo",
         "moveName": "MPMK~66",
@@ -1139,10 +1156,12 @@
       "recovery": "17",
       "onBlock": "-2(+4)",
       "onHit": "+2(+8)",
+      "onPunishCounter": "KD +48(+54)",
       "category": "special",
       "cancels": [
         "SA3"
       ],
+      "notes": "; hitstop increased by 7f on Counter-hit / Punish Counter (increases the hitconfirm window into ~6P or SA3 by the same amount)",
       "raw": {
         "source": "supercombo",
         "moveName": "236LP",
@@ -1172,10 +1191,12 @@
       "recovery": "17",
       "onBlock": "-2(+4)",
       "onHit": "+2(+8)",
+      "onPunishCounter": "KD +48(+54)",
       "category": "special",
       "cancels": [
         "SA3"
       ],
+      "notes": "; hitstop increased by 7f on Counter-hit / Punish Counter (increases the hitconfirm window into ~6P or SA3 by the same amount)",
       "raw": {
         "source": "supercombo",
         "moveName": "236MP",
@@ -1213,7 +1234,7 @@
         "type": "soft",
         "advantage": 43
       },
-      "notes": "3f extra recovery on whiff",
+      "notes": "3f extra recovery on whiff; hitstop increased by 7f on Counter-hit / 12f on Punish Counter (increases the hitconfirm window into ~6P or SA3 by the same amount)",
       "raw": {
         "source": "supercombo",
         "moveName": "236HP",
@@ -1242,6 +1263,7 @@
       "recovery": "17(20)",
       "onBlock": "+2(+7)",
       "onHit": "KD +43(+48)",
+      "onPunishCounter": "KD +48(+53)",
       "category": "special",
       "cancels": [
         "SA2",
@@ -1251,7 +1273,7 @@
         "type": "soft",
         "advantage": 43
       },
-      "notes": "3f extra recovery on whiff",
+      "notes": "3f extra recovery on whiff; hitstop increased by 7f on Counter-hit / Punish Counter (increases the hitconfirm window into ~6P or SA3 by the same amount)",
       "raw": {
         "source": "supercombo",
         "moveName": "236PP",
@@ -1288,6 +1310,7 @@
         "type": "soft",
         "advantage": 74
       },
+      "notes": "; hitconfirm window for full sequence is increased by 7f on Counter-hit 236P and by 12f on Punish Counter 236HP due to extra hitstop",
       "raw": {
         "source": "supercombo",
         "moveName": "236P~6P",
@@ -1324,6 +1347,7 @@
         "type": "soft",
         "advantage": 74
       },
+      "notes": "; hitconfirm window for full sequence is increased by 7f on Counter-hit/Punish Counter 236PP due to extra hitstop",
       "raw": {
         "source": "supercombo",
         "moveName": "236PP~6P",
@@ -1360,7 +1384,7 @@
         "type": "soft",
         "advantage": 60
       },
-      "notes": "Launches opponent slightly upward followed by a limited juggle OTG bounce state; transitions into Justice Beyond when colliding with an active Divine Pillar; deals 600 recoverable damage on block (stacks with chip damage if the opponent is in Burnout); the active frames end immediately on block/parry or when absorbed by armor followed by a fixed 23f recovery (cannot be made safer on block with meaty timing)",
+      "notes": "Launches opponent slightly upward followed by a limited juggle OTG tumble state (can get follow-up near the corner if spaced out); transitions into Justice Beyond when colliding with an active Divine Pillar; deals 600 recoverable damage on block (stacks with chip damage if the opponent is in Burnout); the active frames end immediately on block/parry or when absorbed by armor followed by a fixed 23f recovery (cannot be made safer on block with meaty timing); Super cancelable on active frames 1-5 (cannot cancel from longer ranges)",
       "raw": {
         "source": "supercombo",
         "moveName": "623LP",
@@ -1397,7 +1421,7 @@
         "type": "soft",
         "advantage": 64
       },
-      "notes": "Launches opponent slightly upward followed by a limited juggle OTG bounce state; transitions into Justice Beyond when colliding with an active Divine Pillar; deals 700 recoverable damage on block (stacks with chip damage if the opponent is in Burnout); the active frames end immediately on block/parry or when absorbed by armor followed by a fixed 23f recovery (cannot be made safer on block with meaty timing)",
+      "notes": "Launches opponent slightly upward followed by a limited juggle OTG tumble state (can get follow-up near the corner if spaced out); transitions into Justice Beyond when colliding with an active Divine Pillar; deals 700 recoverable damage on block (stacks with chip damage if the opponent is in Burnout); the active frames end immediately on block/parry or when absorbed by armor followed by a fixed 23f recovery (cannot be made safer on block with meaty timing); Super cancelable on active frames 1-5 (cannot cancel from longer ranges)",
       "raw": {
         "source": "supercombo",
         "moveName": "623MP",
@@ -1434,7 +1458,7 @@
         "type": "soft",
         "advantage": 42
       },
-      "notes": "Reaches fullscreen; launches opponent upward followed by a limited juggle OTG bounce state; transitions into Justice Beyond when colliding with an active Divine Pillar; deals 800 recoverable damage on block (stacks with chip damage if the opponent is in Burnout); the active frames end immediately on block/parry or when absorbed by armor followed by a fixed 23f recovery (cannot gain extra block advantage with meaty timing)",
+      "notes": "Reaches fullscreen; launches opponent upward followed by a limited juggle OTG bounce state; switches sides on a midscreen hit unless used from near fullscreen range; transitions into Justice Beyond when colliding with an active Divine Pillar; deals 800 recoverable damage on block (stacks with chip damage if the opponent is in Burnout); the active frames end immediately on block/parry or when absorbed by armor followed by a fixed 23f recovery (cannot gain extra block advantage with meaty timing); Super cancelable on active frames 1-5 (cannot cancel from longer ranges)",
       "raw": {
         "source": "supercombo",
         "moveName": "623HP",
@@ -1472,7 +1496,7 @@
         "type": "soft",
         "advantage": 42
       },
-      "notes": "Reaches fullscreen; launches opponent upward followed by a limited juggle OTG bounce state; transitions into Justice Beyond when colliding with an active Divine Pillar; deals 800 recoverable damage on block (stacks with chip damage if the opponent is in Burnout); the active frames end immediately on block/parry or when absorbed by armor followed by a fixed 23f recovery (cannot gain extra block advantage with meaty timing)",
+      "notes": "Reaches fullscreen; launches opponent upward followed by a limited juggle OTG bounce state; switches sides on a midscreen hit unless used from near fullscreen range; transitions into Justice Beyond when colliding with an active Divine Pillar; deals 800 recoverable damage on block (stacks with chip damage if the opponent is in Burnout); the active frames end immediately on block/parry or when absorbed by armor followed by a fixed 23f recovery (cannot gain extra block advantage with meaty timing); Super cancelable on active frames 1-5 (cannot cancel from longer ranges)",
       "raw": {
         "source": "supercombo",
         "moveName": "623PP",
@@ -1493,40 +1517,6 @@
       }
     },
     {
-      "name": "214K~623P",
-      "input": "214K~623P",
-      "damage": "1600",
-      "startup": "15",
-      "active": "16",
-      "recovery": "27",
-      "onBlock": "-7",
-      "onHit": "KD +95~",
-      "category": "special",
-      "knockdown": {
-        "type": "soft",
-        "advantage": 95
-      },
-      "notes": "Occurs automatically when Cruel Shoulder connects with a placed Divine Pillar (startup is counted from the frame Arjun reaches the pillar); will auto-correct if Arjun is behind the opponent when swinging the pillar; no difference between strengths of Cruel Shoulder or Divine Pillar (including OD versions)",
-      "raw": {
-        "source": "supercombo",
-        "moveName": "214K~623P",
-        "plnCmd": "214K~623P",
-        "startup": 15,
-        "active": 16,
-        "recovery": 27,
-        "onBlock": -7,
-        "onHit": null,
-        "dmg": 1600,
-        "total": 57,
-        "moveType": "special",
-        "section": "Specials",
-        "blockstun": 36,
-        "sourceName": "214K~623P",
-        "sourceInput": "214K~623P",
-        "cancelText": "-"
-      }
-    },
-    {
       "name": "236K",
       "input": "236K",
       "damage": "600",
@@ -1543,7 +1533,7 @@
         "type": "soft",
         "advantage": 42
       },
-      "notes": "No difference between button strengths; projectile dissipates on contact with opponent",
+      "notes": "No difference between button strengths; projectile dissipates on contact with opponent; the final cancel frame into SA3 does not combo",
       "raw": {
         "source": "supercombo",
         "moveName": "236K",
@@ -1614,7 +1604,7 @@
         "type": "soft",
         "advantage": 38
       },
-      "notes": "Button strength determines the projectile angle (LP straight, MP 45 degree angle, HP nearly vertical); shockwave has an initial hitbox in front of Arjun for 10 frames followed by a launched projectile; if the initial Breathing Ring was dissipated on hit/block or by colliding with another projectile, only this short range shockwave will come out (less useful in ranged fireball wars)",
+      "notes": "Button strength determines the projectile angle (LP straight, MP 45 degree angle, HP nearly vertical); shockwave has an initial hitbox in front of Arjun for 10 frames followed by a launched projectile; if the initial Breathing Ring was dissipated on hit/block or by colliding with another projectile, only this short range shockwave will come out (less useful in ranged fireball wars); meter data refers to close shockwave / ranged projectile (HP projectile deals more Drive damage on Punish Counter)",
       "raw": {
         "source": "supercombo",
         "moveName": "236K~6P",
@@ -1683,13 +1673,14 @@
       "onHit": "KD +42",
       "category": "special",
       "cancels": [
-        "SA3"
+        "SA3",
+        "(1st)"
       ],
       "knockdown": {
         "type": "soft",
         "advantage": 42
       },
-      "notes": "Button strength determines pillar distance (LK close, MK middle, HK far); holding the button results in a delayed activation",
+      "notes": "Button strength determines pillar distance (LK close, MK middle, HK far); holding the button results in a delayed activation with a screen shake effect; second pillar puts the opponent into a limited juggle OTG state (can follow up with Justice Beyond); can be auto-spaced for safety on block against most characters by canceling from 2HP (also creates a frame trap)",
       "raw": {
         "source": "supercombo",
         "moveName": "214K",
@@ -1706,7 +1697,7 @@
         "blockstun": 35,
         "sourceName": "214K",
         "sourceInput": "214K",
-        "cancelText": "SA3"
+        "cancelText": "SA3 (1st)"
       }
     },
     {
@@ -1721,13 +1712,14 @@
       "category": "special",
       "cancels": [
         "SA2",
-        "SA3"
+        "SA3",
+        "(1st)"
       ],
       "knockdown": {
         "type": "soft",
         "advantage": 42
       },
-      "notes": "Button combination determines pillar distance (LK+MK close, LK+HK middle, MK+HK far); holding the buttons results in a delayed activation",
+      "notes": "Button combination determines pillar distance (LK+MK close, LK+HK middle, MK+HK far); holding the buttons results in a delayed activation with a screen shake effect; second pillar puts the opponent into a limited juggle OTG state (can follow up with Justice Beyond); can be auto-spaced for safety on block against most characters by canceling from 2HP (also creates a frame trap)",
       "raw": {
         "source": "supercombo",
         "moveName": "214KK",
@@ -1744,24 +1736,58 @@
         "blockstun": 35,
         "sourceName": "214KK",
         "sourceInput": "214KK",
-        "cancelText": "SA2 SA3"
+        "cancelText": "SA2 SA3 (1st)"
+      }
+    },
+    {
+      "name": "214K~623P",
+      "input": "214K~623P",
+      "damage": "1600",
+      "startup": "15",
+      "active": "16",
+      "recovery": "27",
+      "onBlock": "-7",
+      "onHit": "KD +95~",
+      "category": "special",
+      "knockdown": {
+        "type": "soft",
+        "advantage": 95
+      },
+      "notes": "Occurs automatically when Cruel Shoulder connects with a placed Divine Pillar (startup is counted from the frame Arjun reaches the pillar); will auto-correct if Arjun is behind the opponent when swinging the pillar; no difference between strengths of Cruel Shoulder or Divine Pillar (including OD versions); Arjun can connect with both Cruel Shoulder and Justice Beyond if the opponent is close enough to the Pillar (results in a higher KD advantage); deals 1000 recoverable damage on block (stacks with chip damage if the opponent is in Burnout); Arjun builds significant Drive Gauge on hit or block compared to most special moves (0.8 bars)",
+      "raw": {
+        "source": "supercombo",
+        "moveName": "214K~623P",
+        "plnCmd": "214K~623P",
+        "startup": 15,
+        "active": 16,
+        "recovery": 27,
+        "onBlock": -7,
+        "onHit": null,
+        "dmg": 1600,
+        "total": 57,
+        "moveType": "special",
+        "section": "Specials",
+        "blockstun": 36,
+        "sourceName": "214K~623P",
+        "sourceInput": "214K~623P",
+        "cancelText": "-"
       }
     },
     {
       "name": "63214P",
       "input": "63214P",
-      "damage": "1600 recoverable",
+      "damage": "1600 rec / 1800",
       "startup": "8",
       "active": "3",
       "recovery": "35",
       "onBlock": "-",
-      "onHit": "HKD +8",
+      "onHit": "HKD +8(+13)",
       "category": "special",
       "knockdown": {
         "type": "hard",
         "advantage": 8
       },
-      "notes": "Deals recoverable damage to the opponent (cannot K.O. a low-health opponent); if the opponent already accumulated any recoverable damage, it instead deals actual damage and can K.O. the opponent; can be comboed into on grounded opponents but cannot be canceled into from normals",
+      "notes": "Deals recoverable damage to the opponent (cannot K.O. a low-health opponent); if the opponent already accumulated any recoverable damage, it instead deals actual damage (+200 additional damage), can K.O. the opponent, and becomes HKD +13 leaving the opponent farther away; can be comboed into on grounded opponents but cannot be canceled into from normals; Punish Counter damage: 1840 rec / 2070",
       "raw": {
         "source": "supercombo",
         "moveName": "63214P",
@@ -1783,18 +1809,18 @@
     {
       "name": "63214PP",
       "input": "63214PP",
-      "damage": "2200 recoverable",
+      "damage": "2200 rec / 2400",
       "startup": "26",
       "active": "3",
       "recovery": "38",
       "onBlock": "-",
-      "onHit": "HKD +8",
+      "onHit": "HKD +8(+13)",
       "category": "special",
       "knockdown": {
         "type": "hard",
         "advantage": 8
       },
-      "notes": "Deals recoverable damage to the opponent (cannot K.O. a low-health opponent); if the opponent already accumulated any recoverable damage, it instead deals actual damage and can K.O. the opponent; takes a step forward on startup similar to 236PP; can be comboed into on grounded or airborne opponents but cannot be canceled into from normals",
+      "notes": "Deals recoverable damage to the opponent (cannot K.O. a low-health opponent); if the opponent already accumulated any recoverable damage, it instead deals actual damage (+200 additional damage), can K.O. the opponent, and becomes HKD +13 leaving the opponent farther away; takes a step forward on startup similar to 236PP; can be comboed into on grounded or airborne opponents but cannot be canceled into from normals; Punish Counter damage: 2530 rec / 2730",
       "raw": {
         "source": "supercombo",
         "moveName": "63214PP",
@@ -1816,18 +1842,18 @@
     {
       "name": "22HK",
       "input": "22HK",
-      "damage": "1500 recoverable",
+      "damage": "1500 rec",
       "startup": "3",
       "active": "28~",
       "recovery": "30",
-      "onBlock": "-",
+      "onBlock": "-3",
       "onHit": "KD +29",
       "category": "special",
       "knockdown": {
         "type": "soft",
         "advantage": 29
       },
-      "notes": "Absorbs any strike or projectile attack (including Super Arts) without incurring any recoverable damage; automatically performs a counter-attack when absorbing a strike (but not a projectile); can walk forward or backward while holding button (walk speed: 0.02 in either direction); counter-attack will autocorrect to face the opponent if they switch sides",
+      "notes": "Absorbs any strike or projectile attack (including Super Arts) without incurring any recoverable damage; automatically performs a counter-attack when absorbing a strike; absorbing a projectile incurs the usual 30f recovery animation after releasing the button; this counter-attack is a guaranteed punish and cannot be baited with a fast normal (only a perfectly spaced Rashid 214PP can trigger the counter-attack without being punished); counter-attack deals only recoverable damage and cannot KO the opponent; can walk forward or backward while holding button (walk speed: 0.02 in either direction); counter-attack will autocorrect to face the opponent if they switch sides; Arjun is in a counter-hit state on frames 1-2 and a Punish Counter state for the rest of the move duration (including the Moral Breakdown follow-up); depletes 0.3 Drive bars on hit; useful reversal in some blockstrings (such as Drive Impact blockstrings in Burnout if the gap is 3f or larger)",
       "raw": {
         "source": "supercombo",
         "moveName": "22HK",
@@ -1835,12 +1861,13 @@
         "startup": 3,
         "active": 28,
         "recovery": 30,
-        "onBlock": null,
+        "onBlock": -3,
         "onHit": null,
         "dmg": null,
         "total": 60,
         "moveType": "special",
         "section": "Specials",
+        "blockstun": 55,
         "sourceName": "22HK",
         "sourceInput": "22HK",
         "cancelText": "-"
@@ -1860,7 +1887,7 @@
         "type": "soft",
         "advantage": 54
       },
-      "notes": "11-hit OD-priority projectile hitbox; can be used to safely pressure without the threat of Drive Impact or reversal SA1",
+      "notes": "11-hit OD-priority projectile hitbox (disappears if Arjun is hit); can be used to safely pressure without the threat of Drive Impact or reversal SA1; puts opponent into a limited juggle state (slightly higher launch vs. airborne opponents); extremely high juggle potential (can be used for a meterless ender after Justice Beyond); Arjun is in a Punish Counter state for the entire move duration; deals 1100 recoverable damage on block (stacks with chip damage if the opponent is in Burnout); the large number of hits allows it to clash with Super projectiles long enough for Arjun to recover and punish the opponent (despite not depleting any of the Super's hits); Arjun extends a forward hurtbox on frames 28-66 that is vulnerable only to aerial strikes; Arjun will autocorrect to face the opponent if they switch sides during his counter stance",
       "raw": {
         "source": "supercombo",
         "moveName": "22HK~P",
@@ -1894,7 +1921,7 @@
         "type": "soft",
         "advantage": 43
       },
-      "notes": "12-hit Super-priority projectile hitbox; aims near the ground before sweeping outward and upward (less range on early active frames but reaches fullscreen on the final 2 hits); can hit cross-up (even on grounded opponents if they extend a forward hurtbox while behind Arjun); useful juggle ender; can be used as an anti-fireball tool at mid range (less like to punish if clashing with multiple projectile hits)",
+      "notes": "12-hit Super-priority projectile hitbox; aims near the ground before sweeping outward and upward (less range on early active frames but reaches fullscreen on the final 2 hits); can hit cross-up (even on grounded opponents if they extend a forward hurtbox while behind Arjun); useful juggle ender; can be used as an anti-fireball tool at mid range (less like to punish if clashing with multiple projectile hits); deals 100 recoverable damage on block (stacks with chip damage if the opponent is in Burnout); Active Frame distribution: 5x11,7 (hitbox expands every 5 frames); expanded head hurtbox on frames 13-85 is projectile invincible (makes Arjun more susceptible to long range jump-in punishes)",
       "raw": {
         "source": "supercombo",
         "moveName": "236236K",
@@ -1928,6 +1955,7 @@
         "type": "soft",
         "advantage": 57
       },
+      "notes": "Short horizontal range (impractical as a projectile counter); has a decent anti-air hitbox on active frames 1-2 but can whiff under close jumps; deals 200 recoverable damage on block (stacks with chip damage if the opponent is in Burnout)",
       "raw": {
         "source": "supercombo",
         "moveName": "214214P",
@@ -1961,7 +1989,7 @@
         "type": "hard",
         "advantage": 22
       },
-      "notes": "Available at 25% HP or below; cinematic time regenerates ~2.3 Drive bars for Arjun",
+      "notes": "Can be used to counter projectiles from over half screen if the opponent has an extended hurtbox; deals 300 recoverable damage on block (stacks with chip damage if the opponent is in Burnout); cinematic time regenerates ~2.1 Drive bars for Arjun",
       "raw": {
         "source": "supercombo",
         "moveName": "236236P",
@@ -1982,5 +2010,5 @@
       }
     }
   ],
-  "lastUpdated": "2026-10-16"
+  "lastUpdated": "2026-12-18"
 }

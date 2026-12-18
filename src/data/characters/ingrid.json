@@ -28,7 +28,7 @@
         "Super",
         "Drive Rush"
       ],
-      "notes": "Chains into 5LP/2LP/2LK; SA2 cancel: +1/-5",
+      "notes": "Chains into 5LP/2LP/2LK; shorter range than 2LP but links naturally into 5LP or into 2MP on counter-hit; SA2 cancel: +1/-5",
       "raw": {
         "source": "supercombo",
         "moveName": "5LP",
@@ -65,7 +65,7 @@
         "Target Combo",
         "Drive Rush"
       ],
-      "notes": "True blockstring when chained into 5MP~MK even at max delay; SA2 cancel: +5/+4",
+      "notes": "Strong meaty option due to high active frame count (up to +5 oH / +4 oB); true blockstring when chained into 5MP~MK even at max delay; SA2 cancel: +5/+4",
       "raw": {
         "source": "supercombo",
         "moveName": "5MP",
@@ -96,7 +96,7 @@
       "onBlock": "-5",
       "onHit": "+3",
       "category": "normal",
-      "notes": "1f extra recovery on whiff and block",
+      "notes": "1f extra recovery on whiff and block; long range whiff punish tool (links to 6HP at nearly any range on Punish Counter); extends a hurtbox 1f before active that is vulnerable to projectiles",
       "raw": {
         "source": "supercombo",
         "moveName": "5HP",
@@ -125,14 +125,14 @@
       "active": "3",
       "recovery": "11",
       "onBlock": "-3",
-      "onHit": "+2",
+      "onHit": "+3",
       "category": "normal",
       "cancels": [
         "Special",
         "Super",
         "Drive Rush"
       ],
-      "notes": "DR cancel is delayed until after the 3rd active frame; SA2 cancel: +2/-3",
+      "notes": "Longest range of Ingrid's light normals (but relatively short for a 5f light); DR cancel is delayed until after active frames; SA2 cancel: +3/-3",
       "raw": {
         "source": "supercombo",
         "moveName": "5LK",
@@ -141,13 +141,13 @@
         "active": 3,
         "recovery": 11,
         "onBlock": -3,
-        "onHit": 2,
+        "onHit": 3,
         "dmg": 300,
         "total": 18,
         "moveType": "normal",
         "section": "Normals and Target Combos",
         "blockstun": 11,
-        "hitstun": 16,
+        "hitstun": 17,
         "sourceName": "5LK",
         "sourceInput": "5LK",
         "cancelText": "Sp SA"
@@ -161,14 +161,14 @@
       "active": "4",
       "recovery": "16",
       "onBlock": "-3",
-      "onHit": "+3",
+      "onHit": "+4",
       "category": "normal",
       "cancels": [
         "Special",
         "Super",
         "Drive Rush"
       ],
-      "notes": "SA2 cancel: +9/+3",
+      "notes": "Has forward movement on startup (allows Ingrid to maintain a consistent corner spacing when canceling into Sun Shot); highest damage and hitstun out of Ingrid's cancelable mediums; DR/PC version combos into 236HK making it a strong whiff punish tool or DR combo extension; SA2 cancel: +10/+3",
       "raw": {
         "source": "supercombo",
         "moveName": "5MK",
@@ -177,13 +177,13 @@
         "active": 4,
         "recovery": 16,
         "onBlock": -3,
-        "onHit": 3,
+        "onHit": 4,
         "dmg": 700,
         "total": 27,
         "moveType": "normal",
         "section": "Normals and Target Combos",
         "blockstun": 17,
-        "hitstun": 23,
+        "hitstun": 24,
         "sourceName": "5MK",
         "sourceInput": "5MK",
         "cancelText": "Sp SA"
@@ -204,7 +204,7 @@
         "(2nd)",
         "Drive Rush"
       ],
-      "notes": "Super cancel is delayed until after active frames; SA2 cancel: +10/+4",
+      "notes": "2 hits; only the 2nd hit is Super cancelable; Super cancel is delayed until after active frames; puts airborne opponents into a limited juggle OTG state that can juggle into SA1/SA3 (or pick up a post-SA2 juggle if the opponent is high enough); active frames 1-3 hit upward but have poor anti-air hitbox priority; Counter-hit/Punish Counter bonus advantage applies to both hits; strong approach tool out of Drive Rush (links to mediums on hit or grants a +2 strike/throw/shimmy mixup on block); SA2 cancel: +10/+4",
       "raw": {
         "source": "supercombo",
         "moveName": "5HK",
@@ -241,7 +241,7 @@
         "Super",
         "Drive Rush"
       ],
-      "notes": "Chains into 5LP/2LP/2LK; DR cancel is delayed until after active frames; topmost hurtbox on frames 1-5 is vulnerable only to aerial strikes (preventing its use as an anti-air); SA2 cancel: +1/-4",
+      "notes": "Chains into 5LP/2LP/2LK; more range and less pushback than 5LP but worse hit advantage (cannot link on hit to 5LK or on counter-hit to 2MP); DR cancel is delayed until after active frames; topmost hurtbox on frames 1-5 is vulnerable only to aerial strikes (preventing its use as an anti-air); SA2 cancel: +1/-4",
       "raw": {
         "source": "supercombo",
         "moveName": "2LP",
@@ -277,7 +277,7 @@
         "Super",
         "Drive Rush"
       ],
-      "notes": "3f extra recovery on whiff; topmost hurtbox on frames 1-10 is vulnerable only to aerial strikes (preventing its use as an anti-air); SA2 cancel: +8/+1",
+      "notes": "3f extra recovery on whiff; one of Ingrid's primary buffer tools (less range than 5MK/2HP but also less likely to be whiff punished); links into 5MP on crouching opponents or into 5LK vs. standing/crouching; high active frame count (up to +9 oH / +2 oB with meaty timing); topmost hurtbox on frames 1-10 is vulnerable only to aerial strikes (preventing its use as an anti-air); SA2 cancel: +8/+1",
       "raw": {
         "source": "supercombo",
         "moveName": "2MP",
@@ -313,7 +313,7 @@
         "Super",
         "Drive Rush"
       ],
-      "notes": "SA2 cancel: +10/+8",
+      "notes": "Ingrid's longest ranged fully cancelable poke with a strong disjointed hitbox; much safer on block than most similar pokes (sets up a +3 strike/throw/shimmy mixup when used out of Drive Rush on block); has an extended hurtbox on whiff until the end of recovery; SA2 cancel: +10/+8",
       "raw": {
         "source": "supercombo",
         "moveName": "2HP",
@@ -384,7 +384,7 @@
         "Super",
         "Drive Rush"
       ],
-      "notes": "Special/DR cancel (but not DI cancel) is delayed until after active frames; SA2 cancel: +7/+0",
+      "notes": "Slightly below average range for a cancelable low poke; Special/DR cancel (but not DI cancel) is delayed until after active frames; SA2 cancel: +7/+0",
       "raw": {
         "source": "supercombo",
         "moveName": "2MK",
@@ -414,11 +414,13 @@
       "recovery": "25",
       "onBlock": "-12",
       "onHit": "KD +30",
+      "onPunishCounter": "HKD +45",
       "category": "normal",
       "knockdown": {
         "type": "soft",
         "advantage": 30
       },
+      "notes": "Solid range and hitbox priority; has juggle potential without Drive Rush",
       "raw": {
         "source": "supercombo",
         "moveName": "2HK",
@@ -638,7 +640,7 @@
       "onBlock": "-3",
       "onHit": "+3",
       "category": "normal",
-      "notes": "Very high active frame count for an overhead (up to +6 oH / 0 oB with meaty timing)",
+      "notes": "Short range for an overhead; high active frame count (up to +6 oH / 0 oB with meaty timing for a potential meterless medium link); puts airborne opponents into a limited juggle OTG state",
       "raw": {
         "source": "supercombo",
         "moveName": "6MP",
@@ -677,7 +679,7 @@
         "type": "soft",
         "advantage": 38
       },
-      "notes": "3f extra recovery on whiff; cancelable into j.214P on hit or block (cancel is delayed until after 1st recovery frame); KD +10 after cancel into j.214LP; can lead to huge damage with Sun Crests and j.214PP hitconfirm; high pushback keeps it safe on block in most scenarios",
+      "notes": "3f extra recovery on whiff; Low Crush on frames 9-19 (not airborne); cancelable into j.214P on hit or block (cancel is delayed until after 1st recovery frame); j.214P cancel can be interrupted with 4-5f normals or air-invuln specials; KD +10 after cancel into j.214LP; can lead to huge damage with Sun Crests and j.214PP hitconfirm; high pushback keeps it safe on block in most scenarios; puts the opponent into a free juggle state on hit or maintains the existing juggle count",
       "raw": {
         "source": "supercombo",
         "moveName": "6HP",
@@ -711,7 +713,7 @@
         "Target Combo",
         "Drive Rush"
       ],
-      "notes": "6f blockstring gap into 4MK~HP TC (up to 8f if delayed)",
+      "notes": "Foot hurtbox shifts backward on frames 5-11f (more effective against low pokes); has strong hitbox priority and a hitconfirmable TC extension; 6f blockstring gap into 4MK~HP TC (up to 8f if delayed)",
       "raw": {
         "source": "supercombo",
         "moveName": "4MK",
@@ -750,7 +752,7 @@
         "type": "soft",
         "advantage": 45
       },
-      "notes": "Whiffs on crouching opponents; slow but solid anti-air with an extremely rewarding Target Combo juggle follow-up; strong hitbox but no head or upper body invincibility (likely to trade if not timed early); cannot hit cross-up; very short horizontal range on grounded opponents; 7f blockstring gap into 4HP~HP TC (up to 11f if delayed)",
+      "notes": "Whiffs on crouching opponents; slow but solid anti-air with an extremely rewarding Target Combo juggle follow-up; strong hitbox but no head or upper body invincibility (likely to trade if not timed early); puts the opponent into a free juggle state on hit; cannot hit cross-up; very short horizontal range on grounded opponents; 7f blockstring gap into 4HP~HP TC (up to 11f if delayed); Ingrid shifts backward during startup unless she is fully cornered",
       "raw": {
         "source": "supercombo",
         "moveName": "4HP",
@@ -785,7 +787,7 @@
         "Super",
         "Drive Rush"
       ],
-      "notes": "True blockstring even at max delay; SA2 cancel: +9/+1",
+      "notes": "Important combo tool for converting from Ingrid's 6f medium; true blockstring even at max delay; 2nd hit keeps airborne opponents in a juggle state (does not increase the juggle counter); SA2 cancel: +9/+1",
       "raw": {
         "source": "supercombo",
         "moveName": "5MP~MK",
@@ -820,7 +822,7 @@
         "type": "soft",
         "advantage": 44
       },
-      "notes": "6f blockstring gap between hits (up to 8f if delayed)",
+      "notes": "TC extension that makes 4MK a solid whiff punishing tool; puts opponents into a limited juggle state and does not increase the juggle counter on airborne opponents; 6f blockstring gap between hits (up to 8f if delayed)",
       "raw": {
         "source": "supercombo",
         "moveName": "4MK~HP",
@@ -858,7 +860,7 @@
         "type": "soft",
         "advantage": 43
       },
-      "notes": "Whiffs on crouching opponents (opponent can crouch block even after stand blocking the initial 4HP); reduced KD Advantage if only the 2nd hit connects on a grounded opponent; 7f blockstring gap between hits (up to 11f if delayed); SA2 cancel: KD+53/+0",
+      "notes": "Whiffs on crouching opponents (opponent can crouch block even after stand blocking the initial 4HP); puts opponents into a limited juggle state; reduced KD Advantage if only the 2nd hit connects on a grounded opponent; 7f blockstring gap between hits (up to 11f if delayed); SA2 cancel: KD+53/+0",
       "raw": {
         "source": "supercombo",
         "moveName": "4HP~HP",
@@ -892,7 +894,7 @@
         "type": "soft",
         "advantage": 20
       },
-      "notes": "Puts airborne opponents into a limited juggle state",
+      "notes": "Puts airborne opponents into a limited juggle state; cannot hit grounded opponents (too slow to connect even after max-height j.HK); 1st hit pulls opponents inward (if the 2nd hit whiffs, opponent can fly over Ingrid for a side switch)",
       "raw": {
         "source": "supercombo",
         "moveName": "j.HK~j.HK",
@@ -920,12 +922,13 @@
       "recovery": "23",
       "onBlock": "-",
       "onHit": "KD +21",
+      "onPunishCounter": "HKD +21",
       "category": "throw",
       "knockdown": {
         "type": "soft",
         "advantage": 21
       },
-      "notes": "No true throw loop, but can dash to become +1 for a corner pseudo-throw loop (also in range for a 2-hit light confirm); can set up a LP Sun Shot that allows Ingrid to dash in with frame advantage while recovering quickly enough to anti-air if the opponent jumps out of the corner; a successful Throw Escape builds 0.5 Drive bars for the defender; Throw Escape is awarded to a random player if input simultaneously",
+      "notes": "No true throw loop, but can dash to become +1 for a corner pseudo-throw loop (also in range for a 2-hit light confirm); can follow with Drive Rush normals like 5HK/2HP; can set up a LP Sun Shot that allows Ingrid to dash in with frame advantage while recovering quickly enough to anti-air if the opponent jumps out of the corner; can throw opponent into falling projectiles after SA2 activation (limited juggle state and the throw itself deals full damage); Drive Rush + Throw has a reduced Juggle Start value, allowing more juggle routes when comboed into SA2; a successful Throw Escape builds 0.5 Drive bars for the defender; Throw Escape is awarded to a random player if input simultaneously",
       "raw": {
         "source": "supercombo",
         "moveName": "LPLK",
@@ -953,12 +956,13 @@
       "recovery": "23",
       "onBlock": "-",
       "onHit": "KD +20",
+      "onPunishCounter": "HKD +20",
       "category": "throw",
       "knockdown": {
         "type": "soft",
         "advantage": 20
       },
-      "notes": "Side switch; no true throw oki after corner side switch but can threaten with ranged normals, forward dash (+0), or Drive Rush normals; can set up a LP Sun Shot that allows Ingrid to dash in with frame advantage while recovering quickly enough to anti-air if the opponent jumps out of the corner; a successful Throw Escape builds 0.5 Drive bars for the defender; Throw Escape is awarded to a random player if input simultaneously",
+      "notes": "Side switch; no true throw oki after corner side switch but can threaten with ranged normals, forward dash (+0), or Drive Rush normals like 5MP/5HK/2HP; can set up a LP Sun Shot that allows Ingrid to dash in with frame advantage while recovering quickly enough to anti-air if the opponent jumps out of the corner; can throw opponent into falling projectiles after SA2 activation (free juggle state with no damage scaling, since the throw itself does not deal damage in this scenario); a successful Throw Escape builds 0.5 Drive bars for the defender; Throw Escape is awarded to a random player if input simultaneously",
       "raw": {
         "source": "supercombo",
         "moveName": "4LPLK",
@@ -1024,7 +1028,7 @@
         "type": "soft",
         "advantage": 23
       },
-      "notes": "Performed by holding 6HPHK on wakeup; 5f extra recovery on hit; does not have any screen freeze except for a 12f freeze when interacting with the opponent's throw hitbox (this also refunds 1 Drive bar after punishing the throw); see Drive Reversal.",
+      "notes": "Performed by inputting 6HPHK during blockstun; 5f extra recovery on hit; freezes the screen for 4f during startup; see Drive Reversal.",
       "raw": {
         "source": "supercombo",
         "moveName": "6HPHK",
@@ -1142,7 +1146,7 @@
       "cancels": [
         "SA3"
       ],
-      "notes": "Sends a slower projectile forward a short distance that pauses before continuing forward; useful approach tool that can be followed up with Drive Rush pressure from midrange; can only have 1 meterless Sun Shot on-screen at a time (but can be used in conjunction with OD Sun Shot)",
+      "notes": "1-hit projectile; sends a slower projectile forward a short distance that pauses before continuing forward; hold button 17f for charged version (faster ending projectile speed); puts airborne opponents into a limited juggle state; useful approach tool that can be followed up with Drive Rush pressure from midrange; can only have 1 meterless Sun Shot on-screen at a time (but can be used in conjunction with OD Sun Shot); projectile disappears 1f after Ingrid is hit; extends a slight projectile invuln hand hitbox on frames 18-44 and a foot hurtbox on frames 18-45",
       "raw": {
         "source": "supercombo",
         "moveName": "236LP",
@@ -1173,7 +1177,7 @@
       "cancels": [
         "SA3"
       ],
-      "notes": "Sends a projectile forward a medium distance that pauses before continuing forward; can only have 1 meterless Sun Shot on-screen at a time (but can be used in conjunction with OD Sun Shot)",
+      "notes": "1-hit projectile; sends a projectile forward a medium distance that pauses before continuing forward; hold button 17f for charged version (faster ending projectile speed); puts airborne opponents into a limited juggle state; can only have 1 meterless Sun Shot on-screen at a time (but can be used in conjunction with OD Sun Shot); projectile disappears 1f after Ingrid is hit; extends a slight projectile invuln hand hitbox on frames 18-44 and a foot hurtbox on frames 18-45",
       "raw": {
         "source": "supercombo",
         "moveName": "236MP",
@@ -1204,7 +1208,7 @@
       "cancels": [
         "SA3"
       ],
-      "notes": "Uncharged version has 2f extra whiff recovery if the projectile does not connect within the first 40 frames; sends a projectile upward that pauses before either coming back down (uncharged) or continuing straight forward mid-air (charged); charged version is useful for baiting a whiffed parry or punishing opponents trying to jump out of Ingrid's projectile zoning; uncharged version can be used to safely stock a Sun Crest at mid range if the opponent doesn't jump over it; can only have 1 meterless Sun Shot on-screen at a time (but can be used in conjunction with OD Sun Shot)",
+      "notes": "1-hit projectile; uncharged version has 2f extra whiff recovery if the projectile does not connect within the first 40 frames; sends a projectile upward that stays active for 39f, then descends for another 20f; hold button 15f for charged version that instead flies straight forward mid-air; puts airborne opponents into a limited juggle state; charged version is useful for baiting a whiffed parry or punishing opponents trying to jump out of Ingrid's projectile zoning; uncharged version can be used to safely stock a Sun Crest at mid range if the opponent doesn't jump over it; can only have 1 meterless Sun Shot on-screen at a time (but can be used in conjunction with OD Sun Shot); projectile disappears 1f after Ingrid is hit; extends a slight projectile invuln hand hitbox on frames 16-45 and a foot hurtbox on frames 16-44",
       "raw": {
         "source": "supercombo",
         "moveName": "236HP",
@@ -1240,7 +1244,7 @@
         "type": "soft",
         "advantage": 52
       },
-      "notes": "LP+MP gives the shorter/slower 236LP version (most useful for approaching from midrange); LP+MP gives the farther/faster 236MP version (more useful as a traditional zoning projectile); can only have 1 OD Sun Shot on-screen at a time (but can be used in conjunction with another meterless Sun Shot); SA2 cancel: KD+61/+10",
+      "notes": "2-hit OD projectile; LP+MP gives the shorter/slower 236LP version (most useful for approaching from midrange); LP+HP gives the farther/faster 236MP version (more useful as a traditional zoning projectile); hold button 17f for charged version (faster ending projectile speed); 2nd hit puts opponents into a limited juggle state; can only have 1 OD Sun Shot on-screen at a time (but can be used in conjunction with another meterless Sun Shot); projectile disappears 1f after Ingrid is hit; extends a slight projectile invuln hand hitbox on frames 18-44 and a foot hurtbox on frames 18-45; SA2 cancel: KD+61/+10",
       "raw": {
         "source": "supercombo",
         "moveName": "236LPMP or 236LPHP",
@@ -1276,7 +1280,7 @@
         "type": "soft",
         "advantage": 53
       },
-      "notes": "Uncharged version has 2f extra whiff recovery if the projectile does not connect within the first 35 frames; button combination determines projectile strength (LP+MP / LP+HP / MP+HP); sends a projectile upward that pauses before either coming back down (uncharged) or continuing straight forward mid-air (charged); charged version is useful for baiting a whiffed parry or punishing opponents trying to jump out of Ingrid's projectile zoning; uncharged version can be used to safely stock a Sun Crest at mid range if the opponent doesn't jump over it; can only have 1 OD Sun Shot on-screen at a time (but can be used in conjunction with another meterless Sun Shot); SA2 cancel: KD+61/+10",
+      "notes": "2-hit OD projectile; uncharged version has 2f extra whiff recovery if the projectile does not connect within the first 35 frames; sends a projectile upward that stays active for 39f, then descends for another 20f; hold button 15f for charged version that instead flies straight forward mid-air; 2nd hit puts opponents into a limited juggle state; charged version is useful for baiting a whiffed parry or punishing opponents trying to jump out of Ingrid's projectile zoning; uncharged version can be used to safely stock a Sun Crest at mid range if the opponent doesn't jump over it; can only have 1 OD Sun Shot on-screen at a time (but can be used in conjunction with another meterless Sun Shot); projectile disappears 1f after Ingrid is hit; extends a slight projectile invuln hand hitbox on frames 16-45 and a foot hurtbox on frames 16-44; SA2 cancel: KD+61/+10",
       "raw": {
         "source": "supercombo",
         "moveName": "236MPHP",
@@ -1304,7 +1308,7 @@
       "onBlock": "-",
       "onHit": "-",
       "category": "special",
-      "notes": "Builds 1 Sun Crest on frame 47; can hold the button to build up to 4 Sun Crests (stocks build slightly more quickly when held); held version builds Sun Crests on frames 42/88/134/182 (releasing the button early causes each stock level to be built 5f later); held version ends once 4 Sun Crests have been accumulated regardless of the initial stock count; button must be held for 23f (2-stock) / 85f (3-stock) / 131f (4-stock) respectively; if activated with 4 Sun Crests, Ingrid instead builds 3000 Drive gauge every 46 frames",
+      "notes": "Builds Sun Crests up to a maximum of 4 stocks; can hold the button to extend the move and build stocks slightly more quickly (ends automatically upon reaching 4 stocks); Lv.1 (unheld version): 48F total, stock is built on frame 47 (or frame 42 when continuing to Lv.2 Hold); Lv.2 Hold: 94F total, button must be held 23F, 2nd stock is built on frame 93 (or frame 88 when continuing to Lv.3 Hold); Lv.3 Hold: 140F total, button must be held 85F, 3rd stock is built on frame 139 (or frame 134 when continuing to Lv.4 Hold); Lv.4 Hold: 186F total, button must be held 131F, 4th stock is built on frame 182; if activated with 4 Sun Crests, Ingrid instead builds 3000 Drive gauge every 46 frames (frame data is identical to the regular version but the button can be held indefinitely); Ingrid is in a counter-hit state for the entire duration; hurtbox expands upward on frames 10-44 (Lv.1) / 10-84 (Lv.2) / 10-130 (Lv.3) / 10-184 (Lv.4)",
       "raw": {
         "source": "supercombo",
         "moveName": "214LP (HOLD OK)",
@@ -1339,7 +1343,7 @@
         "type": "soft",
         "advantage": 47
       },
-      "notes": "With 0 Sun Crests, this version also comes out when input with HP",
+      "notes": "1-hit projectile hitbox; this version also comes out when input with HP button if Ingrid has 0 Sun Crests; puts the opponent into a limited juggle state (corner follow-ups possible on a high connect like 4HP~HP > 214MP); extends a foot hurtbox and a projectile invincible arm hurtbox on frames 22-41",
       "raw": {
         "source": "supercombo",
         "moveName": "214MP",
@@ -1376,7 +1380,7 @@
         "type": "soft",
         "advantage": 68
       },
-      "notes": "Consumes 1 Sun Crest for more hits, extra damage, and longer range compared to the 0-stock MP/HP version",
+      "notes": "2-hit projectile hitbox; consumes 1 Sun Crest for more hits, extra damage, and longer range compared to the 0-stock MP/HP version; stock is consumed on frame 2; identical to the 0-stock OD version except for projectile priority and Super cancelability; puts the opponent into a limited juggle state (can follow up in the corner or with a midscreen DR~6HP); extends a foot hurtbox and a projectile invincible arm hurtbox on frames 19-38",
       "raw": {
         "source": "supercombo",
         "moveName": "214HP (1 Stock)",
@@ -1413,7 +1417,7 @@
         "type": "soft",
         "advantage": 76
       },
-      "notes": "Consumes 2 Sun Crests for more hits, extra damage, and longer range compared to the 1-stock HP version",
+      "notes": "3-hit projectile hitbox; consumes 2 Sun Crests for more hits, extra damage, and longer range compared to the 1-stock HP version; stocks are consumed on frame 2 and the first active frame (only 1 stock is consumed if interrupted on startup); identical to the 1-stock OD version except for projectile priority and Super cancelability; puts the opponent into a limited juggle state (can follow up anywhere with 6KKK or in the corner with 236HP > 236HP for a safe jump); extends a foot hurtbox and a projectile invincible arm hurtbox on frames 19-38",
       "raw": {
         "source": "supercombo",
         "moveName": "214HP (2 Stock)",
@@ -1451,7 +1455,7 @@
         "type": "soft",
         "advantage": 68
       },
-      "notes": "Has the properties of the 1-stock HP version without spending any Sun Crests; SA2 cancel: KD+75/+11",
+      "notes": "2-hit OD projectile hitbox; identical to the 1-stock HP version except for projectile priority and SA2 cancelability; puts the opponent into a limited juggle state (can follow up in the corner or with a midscreen DR~6HP); extends a foot hurtbox and a projectile invincible arm hurtbox on frames 19-38; SA2 cancel: KD+75/+11",
       "raw": {
         "source": "supercombo",
         "moveName": "214PP",
@@ -1489,7 +1493,7 @@
         "type": "soft",
         "advantage": 76
       },
-      "notes": "Has the properties of the 2-stock HP version but only costs 1 Sun Crest; has more hits, extra damage, and longer range compared to 0-stock OD version; SA2 cancel: KD+83/+12",
+      "notes": "3-hit OD projectile hitbox; identical to the 2-stock HP version except for projectile priority and SA2 cancelability; has more hits, extra damage, and longer range compared to 0-stock OD version; stock is consumed on frame 2; puts the opponent into a limited juggle state (can follow up anywhere with 6KKK or in the corner with 236HP > 236HP for a safe jump); extends a foot hurtbox and a projectile invincible arm hurtbox on frames 19-38; SA2 cancel: KD+83/+12",
       "raw": {
         "source": "supercombo",
         "moveName": "214PP (1 Stock)",
@@ -1527,7 +1531,7 @@
         "type": "soft",
         "advantage": 87
       },
-      "notes": "Has properties greater than the 2-stock HP version or 1-stock OD version for 2 Sun Crests; SA2 cancel: KD+94/+16",
+      "notes": "4-hit OD projectile hitbox; has properties greater than the 2-stock HP version or 1-stock OD version for 2 Sun Crests; stocks are consumed on frame 2 and the first active frame (only 1 stock is consumed if interrupted on startup); launches the opponent high into a free juggle state (can follow up with moves like 2KKK, Dash + 236HK, or Walk/Dash + j.HK~j.HK); opponent flies backward ~50% faster on airborne hits (prevents some juggle follow-ups like midscreen 2KKK); extends a foot hurtbox and a projectile invincible arm hurtbox on frames 19-38; SA2 cancel: KD+94/+16",
       "raw": {
         "source": "supercombo",
         "moveName": "214PP (2 Stock)",
@@ -1557,7 +1561,7 @@
       "onBlock": "-",
       "onHit": "-",
       "category": "special",
-      "notes": "Can be used during Forward/Neutral jump only on frames 17-33; builds 1 Sun Crest on frame 47; the animation lasts 48f regardless of when it was input during the jump (more total recovery if input late in the jump arc); landing recovery ranges from 8-30f depending on activation time; Ingrid is in a counter-hit state for the entire duration and a Forced Knockdown state during all airborne frames; if performed with 4 Sun Crests, Ingrid builds 3000 Drive gauge instead; can be canceled into from 6HP",
+      "notes": "Can be used during Forward/Neutral jump only on frames 17-33; builds 1 Sun Crest on frame 47 (1f before end of recovery); the animation lasts 48f regardless of when it was input during the jump (more total recovery if input late in the jump arc); landing recovery ranges from 8-30f depending on activation time; Ingrid is in a counter-hit state for the entire duration and a Forced Knockdown state during all airborne frames; if performed with 4 Sun Crests, Ingrid builds 3000 Drive gauge instead; can be canceled into from 6HP (on hit becomes KD +10, on block becomes -32 and shifts backward); extends a large full-body hurtbox for the entire move duration; can be used after midscreen 236HK (earliest timing) to gain a stock while maintaining KD +5 oki after a forward dash",
       "raw": {
         "source": "supercombo",
         "moveName": "j.214LP",
@@ -1581,15 +1585,15 @@
       "damage": "900",
       "startup": "22",
       "active": "8",
-      "recovery": "10 land",
-      "onBlock": "-5(+3)",
-      "onHit": "KD +43(+51)",
+      "recovery": "8(10) land",
+      "onBlock": "-5(+6)",
+      "onHit": "KD +43(+55)",
       "category": "special",
       "knockdown": {
         "type": "soft",
         "advantage": 43
       },
-      "notes": "Can be used during Forward/Neutral jump only on frames 13-37; Ingrid will land before the projectile comes out if activated on jump frame 30-37; with 0 Sun Crests, this version also comes out when input with HP; can be canceled into from 6HP; puts opponents into a limited juggle state (corner follow-ups possible if input low to the ground); Ingrid is in a crouching state on the final landing recovery frame",
+      "notes": "1-hit projectile hitbox; can be used during Forward/Neutral jump only on frames 13-37; Ingrid will land before the projectile comes out if activated on jump frame 30-37; this version also comes out when input with HP button if Ingrid has 0 Sun Crests; can be canceled into from 6HP (on hit becomes KD +36, on block becomes -11 vs. standing, -10 vs. crouching); puts opponents into a limited juggle state (corner follow-ups possible if input low to the ground); 2f extra landing recovery when performed from a neutral jump; Ingrid is in a crouching state on the final landing recovery frame; extends a large full-body hurtbox until Ingrid lands (lower body hurtbox is projectile invincible); can be used after corner 236HK launch (earliest timing), allowing Ingrid to land and build another Sun Crest without losing corner oki; hitbox is considered both a projectile and an airborne attack (loses to both types of invuln)",
       "raw": {
         "source": "supercombo",
         "moveName": "j.214MP",
@@ -1603,7 +1607,7 @@
         "total": 39,
         "moveType": "special",
         "section": "Specials",
-        "blockstun": 13,
+        "blockstun": 11,
         "sourceName": "j.214MP",
         "sourceInput": "j.214MP",
         "cancelText": "-"
@@ -1615,15 +1619,15 @@
       "damage": "1100 (800,300)",
       "startup": "22",
       "active": "8",
-      "recovery": "10 land",
-      "onBlock": "-4(+7)",
-      "onHit": "KD +44(+55)",
+      "recovery": "8(10) land",
+      "onBlock": "-4(+13)",
+      "onHit": "KD +44(+61)",
       "category": "special",
       "knockdown": {
         "type": "soft",
         "advantage": 44
       },
-      "notes": "Can be used during Forward/Neutral jump only on frames 13-37; Ingrid will land before the projectile comes out if activated on jump frame 30-37; consumes 1 Sun Crest for more hits, extra damage, and longer range compared to 0-stock MP/HP version; can be canceled into from 6HP; puts opponents into a limited juggle state (corner follow-ups possible if input low to the ground); Ingrid is in a crouching state on the final landing recovery frame",
+      "notes": "2-hit projectile hitbox; can be used during Forward/Neutral jump only on frames 13-37; Ingrid will land before the projectile comes out if activated on jump frame 30-37; consumes 1 Sun Crest for more hits, extra damage, and longer range compared to 0-stock MP/HP version; stock is consumed on frame 2; can be canceled into from 6HP (on hit becomes KD +40, on block becomes -10 vs. standing, -9 vs. crouching); puts opponents into a limited juggle state (corner follow-ups possible if input low to the ground); 2f extra landing recovery when performed from a neutral jump; Ingrid is in a crouching state on the final landing recovery frame; extends a large full-body hurtbox until Ingrid lands (lower body hurtbox is projectile invincible); hitbox is considered both a projectile and an airborne attack (loses to both types of invuln)",
       "raw": {
         "source": "supercombo",
         "moveName": "j.214HP (1 Stock)",
@@ -1637,7 +1641,7 @@
         "total": 39,
         "moveType": "special",
         "section": "Specials",
-        "blockstun": 14,
+        "blockstun": 12,
         "sourceName": "j.214HP (1 Stock)",
         "sourceInput": "j.214HP (1 Stock)",
         "cancelText": "-"
@@ -1649,15 +1653,15 @@
       "damage": "1350 (450x3)",
       "startup": "22",
       "active": "8",
-      "recovery": "8 land",
-      "onBlock": "-3(+8)",
-      "onHit": "KD +60(+71)",
+      "recovery": "5(8) land",
+      "onBlock": "-3(+15)",
+      "onHit": "KD +60(+78)",
       "category": "special",
       "knockdown": {
         "type": "soft",
         "advantage": 60
       },
-      "notes": "Can be used during Forward/Neutral jump only on frames 13-37; Ingrid will land before the projectile comes out if activated on jump frame 30-37; consumes 1 Sun Crest for more hits, extra damage, and longer range compared to 1-stock HP version; can be canceled into from 6HP; launches opponents upward into a limited juggle state; Ingrid is in a crouching state on the final landing recovery frame",
+      "notes": "3-hit projectile hitbox; can be used during Forward/Neutral jump only on frames 13-37; Ingrid will land before the projectile comes out if activated on jump frame 30-37; consumes 2 Sun Crests for more hits, extra damage, and longer range compared to 1-stock HP version; stocks are consumed on frame 2 and the first active frame (only 1 stock is consumed if interrupted on startup or if Ingrid lands before active); can be canceled into from 6HP (on hit becomes KD +55, on block becomes -6 vs. standing, -5 vs. crouching); launches opponents upward into a limited juggle state; 3f extra landing recovery when performed from a neutral jump; Ingrid is in a crouching state on the final landing recovery frame; extends a large full-body hurtbox until Ingrid lands (lower body hurtbox is projectile invincible); hitbox is considered both a projectile and an airborne attack (loses to both types of invuln)",
       "raw": {
         "source": "supercombo",
         "moveName": "j.214HP (2 Stock)",
@@ -1671,7 +1675,7 @@
         "total": 37,
         "moveType": "special",
         "section": "Specials",
-        "blockstun": 13,
+        "blockstun": 10,
         "sourceName": "j.214HP (2 Stock)",
         "sourceInput": "j.214HP (2 Stock)",
         "cancelText": "-"
@@ -1683,15 +1687,15 @@
       "damage": "1100 (800,300)",
       "startup": "22",
       "active": "8",
-      "recovery": "10 land",
-      "onBlock": "-4(+7)",
-      "onHit": "KD +44(+55)",
+      "recovery": "8(10) land",
+      "onBlock": "-4(+13)",
+      "onHit": "KD +44(+61)",
       "category": "special",
       "knockdown": {
         "type": "soft",
         "advantage": 44
       },
-      "notes": "Can be used during Forward/Neutral jump only on frames 13-37; Ingrid will land before the projectile comes out if activated on jump frame 30-37; has the properties of the 1-stock HP version without spending any Sun Crests; can be canceled into from 6HP; puts opponents into a limited juggle state (corner follow-ups possible if input low to the ground); Ingrid is in a crouching state on the final landing recovery frame",
+      "notes": "2-hit OD projectile hitbox; can be used during Forward/Neutral jump only on frames 13-37; Ingrid will land before the projectile comes out if activated on jump frame 30-37; has the properties of the 1-stock HP version without spending any Sun Crests; can be canceled into from 6HP (on hit becomes KD +40, on block becomes -10 vs. standing, -9 vs. crouching); puts opponents into a limited juggle state (corner follow-ups possible if input low to the ground); 2f extra landing recovery when performed from a neutral jump; Ingrid is in a crouching state on the final landing recovery frame; extends a large full-body hurtbox until Ingrid lands (lower body hurtbox is projectile invincible); hitbox is considered both a projectile and an airborne attack (loses to both types of invuln)",
       "raw": {
         "source": "supercombo",
         "moveName": "j.214PP",
@@ -1705,7 +1709,7 @@
         "total": 39,
         "moveType": "special",
         "section": "Specials",
-        "blockstun": 14,
+        "blockstun": 12,
         "sourceName": "j.214PP",
         "sourceInput": "j.214PP",
         "cancelText": "-"
@@ -1717,15 +1721,15 @@
       "damage": "1350 (450x3)",
       "startup": "22",
       "active": "8",
-      "recovery": "8 land",
-      "onBlock": "-4(+8)",
-      "onHit": "KD +59(+71)",
+      "recovery": "5(8) land",
+      "onBlock": "-4(+15)",
+      "onHit": "KD +59(+78)",
       "category": "special",
       "knockdown": {
         "type": "soft",
         "advantage": 59
       },
-      "notes": "Can be used during Forward/Neutral jump only on frames 13-37; Ingrid will land before the projectile comes out if activated on jump frame 30-37; has the properties of the 2-stock HP version but only costs 1 Sun Crest; can be canceled into from 6HP; launches opponents upward into a limited juggle state; Ingrid is in a crouching state on the final landing recovery frame",
+      "notes": "3-hit OD projectile hitbox; can be used during Forward/Neutral jump only on frames 13-37; Ingrid will land before the projectile comes out if activated on jump frame 30-37; has the properties of the 2-stock HP version but only costs 1 Sun Crest; stock is consumed on frame 2; can be canceled into from 6HP (on hit becomes KD +55, on block becomes -6 vs. standing, -5 vs. crouching); launches opponents upward into a limited juggle state; 3f extra landing recovery when performed from a neutral jump; Ingrid is in a crouching state on the final landing recovery frame; extends a large full-body hurtbox until Ingrid lands (lower body hurtbox is projectile invincible); hitbox is considered both a projectile and an airborne attack (loses to both types of invuln)",
       "raw": {
         "source": "supercombo",
         "moveName": "j.214PP (1 Stock)",
@@ -1739,7 +1743,7 @@
         "total": 37,
         "moveType": "special",
         "section": "Specials",
-        "blockstun": 12,
+        "blockstun": 9,
         "sourceName": "j.214PP (1 Stock)",
         "sourceInput": "j.214PP (1 Stock)",
         "cancelText": "-"
@@ -1752,14 +1756,14 @@
       "startup": "22",
       "active": "8",
       "recovery": "5 land",
-      "onBlock": "+4(+15)",
-      "onHit": "KD +73(+84)",
+      "onBlock": "+4(+19)",
+      "onHit": "KD +73(+88)",
       "category": "special",
       "knockdown": {
         "type": "soft",
         "advantage": 73
       },
-      "notes": "Can be used during Forward/Neutral jump only on frames 13-37; Ingrid will land before the projectile comes out if activated on jump frame 30-37; has properties greater than the 2-stock HP version or 1-stock OD version for 2 Sun Crests; can be canceled into from 6HP; puts opponents into a free juggle OTG bounce state; if the opponent Perfect Parries and Ingrid lands before all 4 hits connect, all remaining hits will fail to come out resulting in worse frame advantage; Ingrid is in a crouching state on the final landing recovery frame",
+      "notes": "4-hit OD projectile hitbox; can be used during Forward/Neutral jump only on frames 13-37; Ingrid will land before the projectile comes out if activated on jump frame 30-37; has properties greater than the 2-stock HP version or 1-stock OD version for 2 Sun Crests; stocks are consumed on frame 2 and the first active frame (only 1 stock is consumed if interrupted on startup or if Ingrid lands before active); can be canceled into from 6HP (on hit becomes KD +66, on block becomes +1 vs. standing, +2 vs. crouching); puts opponents into a free juggle OTG bounce state; if the opponent Perfect Parries and Ingrid lands before all 4 hits connect, all remaining hits will fail to come out resulting in worse frame advantage; Ingrid is in a crouching state on the final landing recovery frame; extends a large full-body hurtbox until Ingrid lands (lower body hurtbox is projectile invincible); hitbox is considered both a projectile and an airborne attack (loses to both types of invuln)",
       "raw": {
         "source": "supercombo",
         "moveName": "j.214PP (2 Stock)",
@@ -1793,7 +1797,7 @@
         "type": "soft",
         "advantage": 36
       },
-      "notes": "Strong anti-air but cannot hit cross-up; deals 200 less damage on active frames 4-10",
+      "notes": "Strong anti-air but cannot hit cross-up; deals 200 less damage and has reduced advantage (KD +32~38) on active frames 4-10",
       "raw": {
         "source": "supercombo",
         "moveName": "236LK",
@@ -1861,7 +1865,7 @@
         "type": "soft",
         "advantage": 28
       },
-      "notes": "4 hits; Low Crush 25-35f (not airborne during these frames); on hit, Ingrid recovers mid-air on frame 77 with the opponent in a limited juggle state (can follow up with j.MP knockdown / j.HP reset / j.214P)",
+      "notes": "4 hits (only 3 hits on block/whiff); Low Crush 25-35f (not airborne during these frames); on hit, Ingrid recovers mid-air on frame 77 with the opponent in a limited juggle state (can follow up with j.MP knockdown / j.HP reset / j.214P)",
       "raw": {
         "source": "supercombo",
         "moveName": "236HK",
@@ -1900,7 +1904,7 @@
         "type": "soft",
         "advantage": 40
       },
-      "notes": "3 hits with a 4th hit occurring on hit only; Low Crush 14-26f (not airborne); safe buffer option that becomes +1 vs. Burnout; SA2 cancel: +15/+5",
+      "notes": "4 hits (only 3 hits on block/whiff); Low Crush 14-26f (not airborne); safe buffer option that becomes +1 vs. Burnout; forces stand on the first 3 hits; carries over Counter-Hit / Punish Counter bonus frame advantage through the first 3 hits (affects SA2 cancel advantage); SA2 cancel: +15/+5",
       "raw": {
         "source": "supercombo",
         "moveName": "236KK",
@@ -1934,7 +1938,7 @@
         "type": "soft",
         "advantage": 23
       },
-      "notes": "Counter that can absorb strikes (resulting in a counter-attack) or dissipate 1-hit non-Super projectiles; counter-attack is a strike knockdown that can be blocked if triggered by a low-recovery attack; absorbing a projectile results in 28f total recovery (often punishable if done from longer ranges); can be used to counter most strike-based Supers (useful option out of Drive Rush cancel on reaction to opponent's Super freeze)",
+      "notes": "Counter that can absorb strikes (resulting in a counter-attack) or dissipate 1-hit non-Super projectiles; counter-attack is a strike knockdown that can be blocked if triggered by a low-recovery attack; counter-attack has 12f startup / 3f active / 21f recovery / 45f total animation / 1-14 fully invuln / Armor Break / no collision box 1-14f (some moves can pass through before counter-attack connects); absorbing a projectile results in 28f total recovery (often punishable if done from longer ranges); can be used to counter most strike-based Supers (useful option out of Drive Rush cancel on reaction to opponent's Super freeze); Ingrid is in a counter-hit state on frames 1-5 and a Punish Counter state for the rest of the move's duration; extends a vulnerable arm hurtbox on frames 21-36 if the counter whiffs",
       "raw": {
         "source": "supercombo",
         "moveName": "22K",
@@ -1968,7 +1972,7 @@
         "type": "soft",
         "advantage": 52
       },
-      "notes": "Counter that can absorb strikes/throws (resulting in a counter-attack) or dissipate non-Super projectiles even with multiple hits; counter-attack is a strike knockdown that can be blocked if triggered by a safe jump (3f leniency on safe jump timing); after absorbing a projectile hit, Ingrid incurs up to 9f fully invincible recovery per hit (refreshing for each new hit absorbed) followed by 15f vulnerable recovery; can be used to counter most Supers (useful option out of Drive Rush cancel on reaction to opponent's Super freeze); Ingrid is +12 before opponent hits the ground but too far away for a juggle",
+      "notes": "Counter that can absorb strikes/throws (resulting in a counter-attack) or dissipate non-Super projectiles even with multiple hits; counter-attack is a strike knockdown that can be blocked if triggered by a safe jump (3f leniency on safe jump timing); counter-attack has 6f startup / 6f active / 21f recovery / 40f total animation / 1-11 fully invuln / Armor Break / no collision box 1-11f (some moves can pass through before counter-attack connects); after absorbing a projectile hit, Ingrid incurs up to 9f fully invincible recovery per hit (refreshing for each new hit absorbed) followed by 15f vulnerable recovery; can be used to counter most Supers (useful option out of Drive Rush cancel on reaction to opponent's Super freeze); extends a vulnerable arm hurtbox on frames 21-36 if the counter whiffs",
       "raw": {
         "source": "supercombo",
         "moveName": "22KK",
@@ -2002,7 +2006,7 @@
         "type": "soft",
         "advantage": 44
       },
-      "notes": "Teleports forward to the opponent's location and performs a kick that is safe on block; puts opponents into a limited juggle state (follow-ups possible on a corner airborne connect); can whiff in juggle routes where the opponent is flying backward too quickly",
+      "notes": "Teleports forward to the opponent's location and performs a kick that is safe on block; puts opponents into a limited juggle state (follow-ups possible on a corner airborne connect); can whiff in juggle routes where the opponent is flying backward too quickly; vulnerable for 8f after reappearing (can be countered on reaction)",
       "raw": {
         "source": "supercombo",
         "moveName": "6KKK",
@@ -2036,7 +2040,7 @@
         "type": "soft",
         "advantage": 48
       },
-      "notes": "Teleports above the opponent and comes down with an overhead strike that is plus on block; puts opponents into a limited juggle state (follow-ups possible in the corner); puts airborne opponents into a limited juggle OTG bounce state; can whiff over opponents that are walking forward",
+      "notes": "Teleports above the opponent and comes down with an overhead strike that is plus on block; puts grounded opponents into a limited juggle state (follow-ups possible in the corner); puts airborne opponents into a limited juggle OTG bounce state (follow-ups possible anywhere on screen); can whiff over opponents that are walking forward; vulnerable for 15f after reappearing (can be countered on reaction)",
       "raw": {
         "source": "supercombo",
         "moveName": "2KKK",
@@ -2066,7 +2070,7 @@
       "onBlock": "-",
       "onHit": "-",
       "category": "special",
-      "notes": "Teleports away from the opponent; 22 vulnerable recovery frames after reappearing; Distance: 1.74",
+      "notes": "Teleports away from the opponent; Ingrid is in a counter-hit state on frames 1-12 (before disappearing); after reappearing, Ingrid incurs 22 vulnerable recovery frames with an extended forward hurtbox (Punish Counter state); can use the teleport animation to bait an anti-air reaction to the Forward/Air versions of Vanishing Sun; Distance: 1.74",
       "raw": {
         "source": "supercombo",
         "moveName": "4KKK",
@@ -2334,7 +2338,7 @@
       "category": "special",
       "knockdown": {
         "type": "soft",
-        "advantage": 124
+        "advantage": -124
       },
       "notes": "Slow 3-bar Super with low damage relative to its meter cost; unsafe on hit or block; on hit, Ingrid returns and high-fives the Monoid (can transform into Dark Ingrid using the LP~LP~4~LK~HK input before the high five, becoming much more unsafe on hit); Modern Controls: 214236H",
       "raw": {
@@ -2358,7 +2362,7 @@
     },
     {
       "name": "236236K (0 Stock)",
-      "input": "236236K (0 Stock)",
+      "input": "236236K",
       "damage": "1900",
       "startup": "11",
       "active": "5(14)7(11)3",
@@ -2370,11 +2374,11 @@
         "type": "hard",
         "advantage": 12
       },
-      "notes": "Can hold the button to spend up to 2 Sun Crests (+400 damage per crest but reduced oki); sends opponent ~1/2 screen away on hit; Ingrid's primary reversal while in Burnout; hitbox has a dead zone that can cause it to whiff through high airborne opponents; solid anti-air but cannot hit cross-up; 1st hit deals 400 damage and puts the opponent into a limited juggle state if it trades with a projectile (high float for easy hitconfirm)",
+      "notes": "Can hold the button to spend up to 2 Sun Crests (+400 damage per crest but reduced oki); sends opponent ~1/2 screen away on hit; Ingrid's primary reversal while in Burnout (but slow startup makes it susceptible to safejab pressure); hitbox has a dead zone that can cause it to whiff through high airborne opponents; solid anti-air but cannot hit cross-up; 1st hit deals 400 damage and puts the opponent into a limited juggle state if it trades with a projectile (high float for easy hitconfirm)",
       "raw": {
         "source": "supercombo",
         "moveName": "236236K (0 Stock)",
-        "plnCmd": "236236K (0 Stock)",
+        "plnCmd": "236236K",
         "startup": 11,
         "active": 40,
         "recovery": 79,
@@ -2386,13 +2390,13 @@
         "section": "Supers",
         "blockstun": 20,
         "sourceName": "236236K (0 Stock)",
-        "sourceInput": "236236K (0 Stock)",
+        "sourceInput": "236236K",
         "cancelText": "-"
       }
     },
     {
-      "name": "236236 (1 Stock)",
-      "input": "236236 (1 Stock)",
+      "name": "236236{K}",
+      "input": "236236{K}",
       "damage": "2300",
       "startup": "11",
       "active": "5(14)7(11)3",
@@ -2407,8 +2411,8 @@
       "notes": "Hold the button for 30 frames to spend 1 Sun Crest for 400 extra damage and a farther knockdown; sends opponent ~2/3 screen away on hit; hitbox has a dead zone that can cause it to whiff through high airborne opponents; solid anti-air but cannot hit cross-up; 1st hit deals 400 damage and puts the opponent into a limited juggle state if it trades with a projectile (high float for easy hitconfirm)",
       "raw": {
         "source": "supercombo",
-        "moveName": "236236 (1 Stock)",
-        "plnCmd": "236236 (1 Stock)",
+        "moveName": "236236{K}",
+        "plnCmd": "236236{K}",
         "startup": 11,
         "active": 40,
         "recovery": 79,
@@ -2419,14 +2423,14 @@
         "moveType": "super",
         "section": "Supers",
         "blockstun": 20,
-        "sourceName": "236236 (1 Stock)",
-        "sourceInput": "236236 (1 Stock)",
+        "sourceName": "236236{K}",
+        "sourceInput": "236236{K}",
         "cancelText": "-"
       }
     },
     {
-      "name": "236236 (2 Stock)",
-      "input": "236236 (2 Stock)",
+      "name": "236236 (1 Stock)",
+      "input": "236236[K]",
       "damage": "2700",
       "startup": "11",
       "active": "5(14)7(11)3",
@@ -2441,8 +2445,8 @@
       "notes": "Hold the button for 60 frames to spend 2 Sun Crests for 800 extra damage and a farther knockdown; sends opponent a full screen away on hit; hitbox has a dead zone that can cause it to whiff through high airborne opponents; solid anti-air but cannot hit cross-up; 1st hit deals 400 damage and puts the opponent into a limited juggle state if it trades with a projectile (high float for easy hitconfirm)",
       "raw": {
         "source": "supercombo",
-        "moveName": "236236 (2 Stock)",
-        "plnCmd": "236236 (2 Stock)",
+        "moveName": "236236 (1 Stock)",
+        "plnCmd": "236236[K]",
         "startup": 11,
         "active": 40,
         "recovery": 79,
@@ -2453,14 +2457,14 @@
         "moveType": "super",
         "section": "Supers",
         "blockstun": 20,
-        "sourceName": "236236 (2 Stock)",
-        "sourceInput": "236236 (2 Stock)",
+        "sourceName": "236236 (1 Stock)",
+        "sourceInput": "236236[K]",
         "cancelText": "-"
       }
     },
     {
       "name": "214214P (0 Stock)",
-      "input": "214214P (0 Stock)",
+      "input": "214214P",
       "damage": "1600(250x4,300x2)",
       "startup": "1",
       "active": "-",
@@ -2468,11 +2472,11 @@
       "onBlock": "-",
       "onHit": "-",
       "category": "super",
-      "notes": "Fires beacon into the air that spawns 3 downward-hitting Super-priority projectiles (these projectiles disappear if Ingrid is hit); button strength determines beacon position (Modern Controls: hold back/neutral/forward to control position); LP version appears in front of the opponent, MP version appears above the opponent, HP version appears behind the opponent (except at fullscreen distance); can hold the button to spend up to 2 Sun Crests for additional projectiles; projectile startup varies based on strength: LP 103f / MP 68f / HP 98f; gap between blocked projectiles is 8f / 7f (varies when switching between stand/crouch block, but always large enough to throw between projectiles); grounded opponents are put into a free juggle state by the 3rd projectile (1st/2nd keep the opponent grounded); airborne opponents are put into a free juggle state or maintain the existing juggle count; Ingrid cannot gain additional Super gauge while the projectiles are active or until the current combo ends",
+      "notes": "Fires beacon into the air that spawns 3 downward-hitting Super-priority projectiles (these projectiles disappear if Ingrid is hit); button strength determines beacon position (Modern Controls: hold back/neutral/forward to control position); LP version appears in front of the opponent, MP version appears above the opponent, HP version appears behind the opponent (except at fullscreen distance); can hold the button to spend up to 2 Sun Crests for additional projectiles; projectile startup varies based on strength: LP 103f / MP 68f / HP 98f; gap between blocked projectiles is 8f / 7f (varies when switching between stand/crouch block, but always large enough to throw between projectiles); grounded opponents are put into a free juggle state by the 3rd projectile (1st/2nd keep the opponent grounded); airborne opponents are put into a free juggle state or maintain the existing juggle count; Ingrid cannot gain additional Super gauge while the projectiles are active or until the current combo ends; after SA2 activation, can combo after a Forward Throw (limited juggle) or Back Throw (free juggle)",
       "raw": {
         "source": "supercombo",
         "moveName": "214214P (0 Stock)",
-        "plnCmd": "214214P (0 Stock)",
+        "plnCmd": "214214P",
         "startup": 1,
         "active": null,
         "recovery": 12,
@@ -2482,13 +2486,13 @@
         "moveType": "super",
         "section": "Supers",
         "sourceName": "214214P (0 Stock)",
-        "sourceInput": "214214P (0 Stock)",
+        "sourceInput": "214214P",
         "cancelText": "-"
       }
     },
     {
-      "name": "214214 (1 Stock)",
-      "input": "214214 (1 Stock)",
+      "name": "214214{P}",
+      "input": "214214{P}",
       "damage": "2400(250x4,300x2,400x2)",
       "startup": "1",
       "active": "-",
@@ -2496,11 +2500,39 @@
       "onBlock": "-",
       "onHit": "-",
       "category": "super",
-      "notes": "Button must be held 26f during Super freeze; fires beacon into the air that spawns 4 sets of downward-hitting Super-priority projectiles (these projectiles disappear if Ingrid is hit); button strength determines beacon position (Modern Controls: hold back/neutral/forward to control position); LP version appears in front of the opponent, MP version appears above the opponent, HP version appears behind the opponent (except at fullscreen distance); consumes 1 Sun Crest in exchange for the additional projectiles; projectile startup varies based on strength: LP 103f / MP 68f / HP 98f; gap between blocked projectiles is 8f / 7f / 10f (varies when switching between stand/crouch block, but always large enough to throw between projectiles); grounded opponents are put into a free juggle state by the 3rd projectile (1st/2nd/4th keep the opponent grounded); airborne opponents are put into a free juggle state or maintain the existing juggle count; Ingrid cannot gain additional Super gauge while the projectiles are active or until the current combo ends",
+      "notes": "Button must be held 26f during Super freeze; fires beacon into the air that spawns 4 sets of downward-hitting Super-priority projectiles (these projectiles disappear if Ingrid is hit); button strength determines beacon position (Modern Controls: hold back/neutral/forward to control position); LP version appears in front of the opponent, MP version appears above the opponent, HP version appears behind the opponent (except at fullscreen distance); consumes 1 Sun Crest in exchange for the additional projectiles; projectile startup varies based on strength: LP 103f / MP 68f / HP 98f; gap between blocked projectiles is 8f / 7f / 10f (varies when switching between stand/crouch block, but always large enough to throw between projectiles); grounded opponents are put into a free juggle state by the 3rd projectile (1st/2nd/4th keep the opponent grounded); airborne opponents are put into a free juggle state or maintain the existing juggle count; Ingrid cannot gain additional Super gauge while the projectiles are active or until the current combo ends; after SA2 activation, can combo after a Forward Throw (limited juggle) or Back Throw (free juggle)",
+      "raw": {
+        "source": "supercombo",
+        "moveName": "214214{P}",
+        "plnCmd": "214214{P}",
+        "startup": 1,
+        "active": null,
+        "recovery": 12,
+        "onBlock": null,
+        "onHit": null,
+        "dmg": null,
+        "moveType": "super",
+        "section": "Supers",
+        "sourceName": "214214{P}",
+        "sourceInput": "214214{P}",
+        "cancelText": "-"
+      }
+    },
+    {
+      "name": "214214 (1 Stock)",
+      "input": "214214[P]",
+      "damage": "3400(250x4,300x2,400x2,500x2)",
+      "startup": "1",
+      "active": "-",
+      "recovery": "12",
+      "onBlock": "-",
+      "onHit": "-",
+      "category": "super",
+      "notes": "Button must be held 71f during Super freeze; fires beacon into the air that spawns 5 sets of downward-hitting Super-priority projectiles (these projectiles disappear if Ingrid is hit); button strength determines beacon position (Modern Controls: hold back/neutral/forward to control position); LP version appears in front of the opponent, MP version appears above the opponent, HP version appears behind the opponent (except at fullscreen distance); consumes 2 Sun Crests in exchange for the additional projectiles; projectile startup varies based on strength: LP 103f / MP 68f / HP 98f; gap between blocked projectiles is 8f / 7f / 10f / 7f (varies when switching between stand/crouch block, but always large enough to throw between projectiles); grounded opponents are put into a free juggle state by the 3rd projectile (1st/2nd/4th keep the opponent grounded); airborne opponents are put into a free juggle state or maintain the existing juggle count; 5th hit puts opponent into an OTG bounce state; Ingrid cannot gain additional Super gauge while the projectiles are active or until the current combo ends; after SA2 activation, can combo after a Forward Throw (limited juggle) or Back Throw (free juggle)",
       "raw": {
         "source": "supercombo",
         "moveName": "214214 (1 Stock)",
-        "plnCmd": "214214 (1 Stock)",
+        "plnCmd": "214214[P]",
         "startup": 1,
         "active": null,
         "recovery": 12,
@@ -2510,35 +2542,7 @@
         "moveType": "super",
         "section": "Supers",
         "sourceName": "214214 (1 Stock)",
-        "sourceInput": "214214 (1 Stock)",
-        "cancelText": "-"
-      }
-    },
-    {
-      "name": "214214 (2 Stock)",
-      "input": "214214 (2 Stock)",
-      "damage": "3400(250x4,300x2,400x2,500x2)",
-      "startup": "1",
-      "active": "-",
-      "recovery": "12",
-      "onBlock": "-",
-      "onHit": "-",
-      "category": "super",
-      "notes": "Button must be held 71f during Super freeze; fires beacon into the air that spawns 5 sets of downward-hitting Super-priority projectiles (these projectiles disappear if Ingrid is hit); button strength determines beacon position (Modern Controls: hold back/neutral/forward to control position); LP version appears in front of the opponent, MP version appears above the opponent, HP version appears behind the opponent (except at fullscreen distance); consumes 2 Sun Crests in exchange for the additional projectiles; projectile startup varies based on strength: LP 103f / MP 68f / HP 98f; gap between blocked projectiles is 8f / 7f / 10f / 7f (varies when switching between stand/crouch block, but always large enough to throw between projectiles); grounded opponents are put into a free juggle state by the 3rd projectile (1st/2nd/4th keep the opponent grounded); airborne opponents are put into a free juggle state or maintain the existing juggle count; 5th hit puts opponent into an OTG bounce state; Ingrid cannot gain additional Super gauge while the projectiles are active or until the current combo ends",
-      "raw": {
-        "source": "supercombo",
-        "moveName": "214214 (2 Stock)",
-        "plnCmd": "214214 (2 Stock)",
-        "startup": 1,
-        "active": null,
-        "recovery": 12,
-        "onBlock": null,
-        "onHit": null,
-        "dmg": null,
-        "moveType": "super",
-        "section": "Supers",
-        "sourceName": "214214 (2 Stock)",
-        "sourceInput": "214214 (2 Stock)",
+        "sourceInput": "214214[P]",
         "cancelText": "-"
       }
     },
@@ -2556,7 +2560,7 @@
         "type": "hard",
         "advantage": 30
       },
-      "notes": "Projectile hitbox that targets the opponent's position (can be avoided if opponent is ascending, like jumping after the Super freeze); available at 25% HP or below; cinematic time regenerates ~2.3 Drive bars for Ingrid; very slow startup makes it a poor reversal",
+      "notes": "Projectile hitbox that targets the opponent's position 8f before it becomes active (can continue moving slightly upward after this point); the opponent can avoid the projectile by moving quickly (like a fast Drive Rush or jumping after the Super freeze); cinematic time regenerates ~2.1 Drive bars for Ingrid; very slow startup makes it a poor reversal",
       "raw": {
         "source": "supercombo",
         "moveName": "236236P",
@@ -2610,5 +2614,5 @@
       }
     }
   ],
-  "lastUpdated": "2026-06-03"
+  "lastUpdated": "2026-12-18"
 }

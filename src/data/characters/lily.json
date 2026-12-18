@@ -97,7 +97,7 @@
         "Super",
         "Drive Rush"
       ],
-      "notes": "Punish Counter crumple state is +5 before opponent becomes airborne and +28 to land a juggle follow-up; Punish Counter puts airborne opponents into limited juggle state (requires very precise timing); extends a large hurtbox 1f before active that is vulnerable to projectiles; no head hurtbox on frames 9-34; special/DR cancel is delayed until after 2nd active frame",
+      "notes": "Punish Counter crumple state is +5 before opponent becomes airborne and +28 to land a juggle follow-up; Punish Counter puts airborne opponents into limited juggle state (requires very precise timing); extends a large hurtbox 1f before active that is vulnerable to projectiles; no head hurtbox on frames 9-34; special/DR/DI cancel is delayed until after 2nd active frame; Lily's best link after Punish Counter 5LP due to its range and damage",
       "raw": {
         "source": "supercombo",
         "moveName": "Stand HP",
@@ -203,8 +203,9 @@
       "recovery": "21",
       "onBlock": "-5",
       "onHit": "+1",
+      "onPunishCounter": "KD +47",
       "category": "normal",
-      "notes": "Solid poke with good range and high pushback; useful whiff punish due to the Punish Counter knockdown; Punish Counter puts airborne opponents into limited juggle state; extends a hurtbox 1f before active that is vulnerable to projectiles",
+      "notes": "Solid poke with good range and high pushback; knocks down on Counter-hit (+40) or Punish Counter (+47); Counter-hit/Punish Counter puts opponents into limited juggle state (can combo in the corner on trade or against an airborne opponent); extends a hurtbox 1f before active that is vulnerable to projectiles",
       "raw": {
         "source": "supercombo",
         "moveName": "Stand HK",
@@ -268,31 +269,31 @@
       "name": "Crouch MP",
       "input": "2MP",
       "damage": "700",
-      "startup": "8",
+      "startup": "7",
       "active": "3",
       "recovery": "18",
-      "onBlock": "-3",
+      "onBlock": "-2",
       "onHit": "+1",
       "category": "normal",
       "cancels": [
         "Super",
         "Drive Rush"
       ],
-      "notes": "Strong poke with great hitbox priority; can buffer into Super Arts (SA2 is likely to whiff if buffered as a counterpoke); topmost hurtbox on frames 1-10 is vulnerable only to aerial strikes (preventing its use as an anti-air)",
+      "notes": "Strong poke with great hitbox priority; can buffer into Super Arts (SA2 is likely to whiff if buffered as a counterpoke); topmost hurtbox on frames 1-10 is vulnerable only to aerial strikes (preventing its use as an anti-air); extends a wide hurtbox until the end of recovery",
       "raw": {
         "source": "supercombo",
         "moveName": "Crouch MP",
         "plnCmd": "2MP",
-        "startup": 8,
+        "startup": 7,
         "active": 3,
         "recovery": 18,
-        "onBlock": -3,
+        "onBlock": -2,
         "onHit": 1,
         "dmg": 700,
-        "total": 28,
+        "total": 27,
         "moveType": "normal",
         "section": "Normals and Target Combos",
-        "blockstun": 18,
+        "blockstun": 19,
         "hitstun": 22,
         "sourceName": "Crouch MP",
         "sourceInput": "2MP",
@@ -316,7 +317,7 @@
         "(2nd)",
         "Drive Rush"
       ],
-      "notes": "Counter-hit/Punish Counter puts airborne opponents into limited juggle state; incredible anti-air hitbox but cannot hit cross-up; ; special/DR cancel is delayed until after 4th active frame (2nd active frame of 2nd hit); has an extended hurtbox on whiff until the end of recovery",
+      "notes": "Counter-hit/Punish Counter puts airborne opponents into limited juggle state; incredible anti-air hitbox but cannot hit cross-up; ; special/DR/DI cancel is delayed until after 4th active frame (2nd active frame of 2nd hit); has an extended hurtbox on whiff until the end of recovery",
       "raw": {
         "source": "supercombo",
         "moveName": "Crouch HP",
@@ -389,7 +390,7 @@
         "Super",
         "Drive Rush"
       ],
-      "notes": "Slow and stubby compared to most cancelable 2MKs in the game; Range: 1.364; special/DR cancel is delayed until after active frames",
+      "notes": "Slow and stubby compared to most cancelable 2MKs in the game; special/DR/DI cancel is delayed until after active frames",
       "raw": {
         "source": "supercombo",
         "moveName": "Crouch MK",
@@ -420,6 +421,7 @@
       "recovery": "24",
       "onBlock": "-12",
       "onHit": "KD +32",
+      "onPunishCounter": "HKD +47",
       "category": "normal",
       "knockdown": {
         "type": "soft",
@@ -683,43 +685,6 @@
       "nameZh": "沙漠风暴1"
     },
     {
-      "name": "Horn Breaker",
-      "input": "4HP",
-      "damage": "1000",
-      "startup": "14",
-      "active": "4",
-      "recovery": "18",
-      "onBlock": "-2",
-      "onHit": "+5",
-      "category": "normal",
-      "cancels": [
-        "Special",
-        "Super",
-        "Drive Rush"
-      ],
-      "notes": "Good range, strong hitbox priority (strong bufferable neutral tool); extends a hurtbox in front of body until the end of recovery",
-      "raw": {
-        "source": "supercombo",
-        "moveName": "Horn Breaker",
-        "plnCmd": "4HP",
-        "startup": 14,
-        "active": 4,
-        "recovery": 18,
-        "onBlock": -2,
-        "onHit": 5,
-        "dmg": 1000,
-        "total": 35,
-        "moveType": "normal",
-        "section": "Normals and Target Combos",
-        "blockstun": 20,
-        "hitstun": 27,
-        "sourceName": "Horn Breaker",
-        "sourceInput": "4HP",
-        "cancelText": "Sp SA"
-      },
-      "nameZh": "断角击"
-    },
-    {
       "name": "Ridge Thrust",
       "input": "3HP",
       "damage": "900",
@@ -750,6 +715,43 @@
         "cancelText": "-"
       },
       "nameZh": "山脊突刺"
+    },
+    {
+      "name": "Horn Breaker",
+      "input": "4HP",
+      "damage": "1000",
+      "startup": "14",
+      "active": "4",
+      "recovery": "18(20)",
+      "onBlock": "-2",
+      "onHit": "+5",
+      "category": "normal",
+      "cancels": [
+        "Special",
+        "Super",
+        "Drive Rush"
+      ],
+      "notes": "2f extra recovery on whiff; good range, strong hitbox priority (strong bufferable neutral tool); extends a hurtbox in front of body until the end of recovery",
+      "raw": {
+        "source": "supercombo",
+        "moveName": "Horn Breaker",
+        "plnCmd": "4HP",
+        "startup": 14,
+        "active": 4,
+        "recovery": 20,
+        "onBlock": -2,
+        "onHit": 5,
+        "dmg": 1000,
+        "total": 37,
+        "moveType": "normal",
+        "section": "Normals and Target Combos",
+        "blockstun": 20,
+        "hitstun": 27,
+        "sourceName": "Horn Breaker",
+        "sourceInput": "4HP",
+        "cancelText": "Sp SA"
+      },
+      "nameZh": "断角击"
     },
     {
       "name": "Great Spin",
@@ -855,8 +857,8 @@
       "nameZh": "沙漠风暴3"
     },
     {
-      "name": "Double Arrow",
-      "input": "j.MP~MP",
+      "name": "j.MP~j.MP",
+      "input": "j.MP~j.MP",
       "damage": "700",
       "startup": "10",
       "active": "3",
@@ -871,8 +873,8 @@
       "notes": "Puts airborne opponents into limited juggle state",
       "raw": {
         "source": "supercombo",
-        "moveName": "Double Arrow",
-        "plnCmd": "j.MP~MP",
+        "moveName": "j.MP~j.MP",
+        "plnCmd": "j.MP~j.MP",
         "startup": 10,
         "active": 3,
         "recovery": 3,
@@ -882,11 +884,10 @@
         "total": 15,
         "moveType": "normal",
         "section": "Normals and Target Combos",
-        "sourceName": "Double Arrow",
-        "sourceInput": "j.MP~MP",
+        "sourceName": "j.MP~j.MP",
+        "sourceInput": "j.MP~j.MP",
         "cancelText": "SA2"
-      },
-      "nameZh": "双重飞箭"
+      }
     },
     {
       "name": "Canyon Throw",
@@ -897,12 +898,13 @@
       "recovery": "23",
       "onBlock": "-",
       "onHit": "KD +20",
+      "onPunishCounter": "HKD +20",
       "category": "throw",
       "knockdown": {
         "type": "soft",
         "advantage": 20
       },
-      "notes": "Can Drive Rush for a corner strike/throw mixup; has a true walking throw loop vs. Blanka/E.Honda/Zangief that requires frame perfect timing; a successful Throw Escape builds 1 Drive bar and 1000 Super gauge (10% bar); Throw Escape is awarded to a random player if input simultaneously",
+      "notes": "Can Drive Rush for a corner strike/throw mixup; has a true walking throw loop vs. Blanka/E.Honda/Zangief that requires frame perfect timing; a successful Throw Escape builds 0.5 Drive bars for the defender; Throw Escape is awarded to a random player if input simultaneously",
       "raw": {
         "source": "supercombo",
         "moveName": "Canyon Throw",
@@ -931,12 +933,13 @@
       "recovery": "23",
       "onBlock": "-",
       "onHit": "KD +32",
+      "onPunishCounter": "HKD +32",
       "category": "throw",
       "knockdown": {
         "type": "soft",
         "advantage": 32
       },
-      "notes": "Side switch; requires Drive Rush to land another meaty throw after cornering opponent; can also use immediate 236MK to become +4 on block for a mixup (or Windclad 236LK to become +3); forward dash can set up a meaty normal but no real throw mixup; a successful Throw Escape builds 1 Drive bar and 1000 Super gauge (10% bar); Throw Escape is awarded to a random player if input simultaneously",
+      "notes": "Side switch; requires Drive Rush to land another meaty throw after cornering opponent; can also use immediate 236MK to become +4 on block for a mixup (or Windclad 236LK to become +3); forward dash can set up a meaty normal but no real throw mixup; a successful Throw Escape builds 0.5 Drive bars for the defender; Throw Escape is awarded to a random player if input simultaneously",
       "raw": {
         "source": "supercombo",
         "moveName": "Falling Cliff",
@@ -1004,7 +1007,7 @@
         "type": "soft",
         "advantage": 23
       },
-      "notes": "Performed by holding 6HPHK on wakeup; 5f extra recovery on hit; does not have any screen freeze; see Drive Reversal.",
+      "notes": "Performed by inputting 6HPHK during blockstun; 5f extra recovery on hit; freezes the screen for 4f during startup; see Drive Reversal.",
       "raw": {
         "source": "supercombo",
         "moveName": "Cross Hammer (Block)",
@@ -1115,7 +1118,45 @@
     },
     {
       "name": "Condor Wind (stock)",
-      "input": "214LP",
+      "input": "214LP (HOLD OK)",
+      "damage": "900",
+      "startup": "19",
+      "active": "4",
+      "recovery": "25",
+      "onBlock": "-8",
+      "onHit": "KD +16",
+      "category": "special",
+      "cancels": [
+        "SA3*"
+      ],
+      "knockdown": {
+        "type": "soft",
+        "advantage": 16
+      },
+      "notes": "Does not grant a Windclad Stock like the MP/HP/OD Attack versions; holding LP for 16f or longer results in non-attack version instead; puts airborne opponents into OTG bounce state (no juggle but greatly improves KD Advantage); cancel into SA3 does not combo (only useful when absorbed by armor); cancels and self-hitstop do not occur until after the 2nd active frame; head hurtbox shrinks on frames 19-38; true blockstring when canceled from 2HP/4HP/6HP and can be spaced safely against most characters",
+      "raw": {
+        "source": "supercombo",
+        "moveName": "Condor Wind (stock)",
+        "plnCmd": "214LP (HOLD OK)",
+        "startup": 19,
+        "active": 4,
+        "recovery": 25,
+        "onBlock": -8,
+        "onHit": null,
+        "dmg": 900,
+        "total": 47,
+        "moveType": "special",
+        "section": "Specials",
+        "blockstun": 21,
+        "sourceName": "Condor Wind (stock)",
+        "sourceInput": "214LP (HOLD OK)",
+        "cancelText": "SA3*"
+      },
+      "nameZh": "兀鹰之风(存量)"
+    },
+    {
+      "name": "Condor Wind (stock)",
+      "input": "214[LP]",
       "damage": "-",
       "startup": "46(71/90)",
       "active": "-",
@@ -1123,11 +1164,11 @@
       "onBlock": "-",
       "onHit": "-",
       "category": "special",
-      "notes": "Windclad stock gained on frame 46 (frames 71 and 90 if held); LP must be held for 59f/89f for Lv.2/Lv.3 versions (releasing too early extends the animation without building a stock); can build up to 3 Windclad stocks; stocks can be spent for enhanced versions of Condor Spire, Tomahawk Buster, or Condor Dive",
+      "notes": "LP must be held 16f for the non-attack version to come out; starts recovery after 27 frames if LP is released or any kick button is held; Windclad stock gained on frame 46 (frames 71 and 90 if held longer); LP must be held for 59f/89f for Lv.2/Lv.3 versions (releasing too early extends the animation without building a stock); can build up to 3 Windclad stocks; stocks can be spent for enhanced versions of Condor Spire, Tomahawk Buster, or Condor Dive",
       "raw": {
         "source": "supercombo",
         "moveName": "Condor Wind (stock)",
-        "plnCmd": "214LP",
+        "plnCmd": "214[LP]",
         "startup": 46,
         "active": null,
         "recovery": 19,
@@ -1137,7 +1178,7 @@
         "moveType": "special",
         "section": "Specials",
         "sourceName": "Condor Wind (stock)",
-        "sourceInput": "214LP",
+        "sourceInput": "214[LP]",
         "cancelText": "-"
       },
       "nameZh": "兀鹰之风(存量)"
@@ -1256,7 +1297,7 @@
     },
     {
       "name": "Condor Wind (stock)",
-      "input": "214",
+      "input": "214[PP]",
       "damage": "-",
       "startup": "38",
       "active": "-",
@@ -1268,7 +1309,7 @@
       "raw": {
         "source": "supercombo",
         "moveName": "Condor Wind (stock)",
-        "plnCmd": "214",
+        "plnCmd": "214[PP]",
         "startup": 38,
         "active": null,
         "recovery": 2,
@@ -1278,7 +1319,7 @@
         "moveType": "special",
         "section": "Specials",
         "sourceName": "Condor Wind (stock)",
-        "sourceInput": "214",
+        "sourceInput": "214[PP]",
         "cancelText": "-"
       },
       "nameZh": "兀鹰之风(存量)"
@@ -1316,7 +1357,7 @@
         "sourceInput": "236LK",
         "cancelText": "-"
       },
-      "nameZh": "兀鹰螺旋"
+      "nameZh": "兀鹰螺旋(风缠)"
     },
     {
       "name": "Condor Spire",
@@ -1351,7 +1392,7 @@
         "sourceInput": "236MK",
         "cancelText": "-"
       },
-      "nameZh": "兀鹰螺旋"
+      "nameZh": "兀鹰螺旋(风缠)"
     },
     {
       "name": "Condor Spire",
@@ -1386,7 +1427,7 @@
         "sourceInput": "236HK",
         "cancelText": "-"
       },
-      "nameZh": "兀鹰螺旋"
+      "nameZh": "兀鹰螺旋(风缠)"
     },
     {
       "name": "Condor Spire",
@@ -1405,7 +1446,7 @@
         "type": "soft",
         "advantage": 43
       },
-      "notes": "Can be spaced out for better frame advantage, allowing a strike/throw mixup on block; puts opponent into limited juggle state on hit (corner juggle follow-up is possible when hitting on active frame 5 or later); SA2 hitconfirm time decreases when connecting from longer ranges; travels further when inputted with MK+HK or Modern A+3S",
+      "notes": "Button combination determines travel distance; far version MK+HK (Modern A), short version LK+MK / LK+HK (Modern A / A); can be spaced out for better frame advantage, allowing a strike/throw mixup on block; short version is easier to space on later active frames for frame advantage (extends a proximity guard box beyond its max range); puts opponent into limited juggle state on hit (corner juggle follow-up is possible when hitting on active frame 5 or later); SA2 hitconfirm time decreases when connecting from longer ranges",
       "raw": {
         "source": "supercombo",
         "moveName": "Condor Spire",
@@ -1428,7 +1469,7 @@
     },
     {
       "name": "Condor Spire (Windclad)",
-      "input": "236LK (Windclad)",
+      "input": "W.236LK",
       "damage": "100x2,800",
       "startup": "9",
       "active": "5(6)11,7",
@@ -1444,7 +1485,7 @@
       "raw": {
         "source": "supercombo",
         "moveName": "Condor Spire (Windclad)",
-        "plnCmd": "236LK (Windclad)",
+        "plnCmd": "W.236LK",
         "startup": 9,
         "active": 29,
         "recovery": 14,
@@ -1456,14 +1497,14 @@
         "section": "Specials",
         "blockstun": 44,
         "sourceName": "Condor Spire (Windclad)",
-        "sourceInput": "236LK (Windclad)",
+        "sourceInput": "W.236LK",
         "cancelText": "-"
       },
       "nameZh": "兀鹰螺旋(风缠)"
     },
     {
       "name": "Condor Spire (Windclad)",
-      "input": "236MK (Windclad)",
+      "input": "W.236MK",
       "damage": "100x2,900",
       "startup": "13",
       "active": "5(6)11,7",
@@ -1479,7 +1520,7 @@
       "raw": {
         "source": "supercombo",
         "moveName": "Condor Spire (Windclad)",
-        "plnCmd": "236MK (Windclad)",
+        "plnCmd": "W.236MK",
         "startup": 13,
         "active": 29,
         "recovery": 14,
@@ -1491,14 +1532,14 @@
         "section": "Specials",
         "blockstun": 44,
         "sourceName": "Condor Spire (Windclad)",
-        "sourceInput": "236MK (Windclad)",
+        "sourceInput": "W.236MK",
         "cancelText": "-"
       },
       "nameZh": "兀鹰螺旋(风缠)"
     },
     {
       "name": "Condor Spire (Windclad)",
-      "input": "236HK (Windclad)",
+      "input": "W.236HK",
       "damage": "100x2,1000",
       "startup": "17",
       "active": "5(6)11,7",
@@ -1514,7 +1555,7 @@
       "raw": {
         "source": "supercombo",
         "moveName": "Condor Spire (Windclad)",
-        "plnCmd": "236HK (Windclad)",
+        "plnCmd": "W.236HK",
         "startup": 17,
         "active": 29,
         "recovery": 14,
@@ -1526,14 +1567,14 @@
         "section": "Specials",
         "blockstun": 44,
         "sourceName": "Condor Spire (Windclad)",
-        "sourceInput": "236HK (Windclad)",
+        "sourceInput": "W.236HK",
         "cancelText": "-"
       },
       "nameZh": "兀鹰螺旋(风缠)"
     },
     {
-      "name": "236MK+HK (Windclad)",
-      "input": "236MK+HK (Windclad)",
+      "name": "W.236MKHK",
+      "input": "W.236MKHK",
       "damage": "100x2,1000",
       "startup": "9",
       "active": "14,3,7",
@@ -1548,11 +1589,11 @@
         "type": "soft",
         "advantage": 56
       },
-      "notes": "Consumes 1 Windclad Stock; 3 hits (can lose hits from farther range); can be spaced out for better frame advantage if only 3rd hit connects; puts opponent into limited juggle state on hit; can land a follow-up juggle with 16f startup (up to 22f startup on max range connect); SA2 hitconfirm time decreases when connecting from longer ranges; longer travel distance and more advantage on hit than the LK+K version",
+      "notes": "Consumes 1 Windclad Stock; 3 hits (can lose hits from farther range); can be spaced out for better frame advantage if only 3rd hit connects; puts opponent into limited juggle state on hit; can land a follow-up juggle with 16f startup (up to 22f startup on max range connect); SA2 hitconfirm time decreases when connecting from longer ranges; longer travel distance and more knockdown advantage than the LKK version; range on the 3rd hit's first active frame: 3.351",
       "raw": {
         "source": "supercombo",
-        "moveName": "236MK+HK (Windclad)",
-        "plnCmd": "236MK+HK (Windclad)",
+        "moveName": "W.236MKHK",
+        "plnCmd": "W.236MKHK",
         "startup": 9,
         "active": 24,
         "recovery": 14,
@@ -1563,14 +1604,14 @@
         "moveType": "special",
         "section": "Specials",
         "blockstun": 40,
-        "sourceName": "236MK+HK (Windclad)",
-        "sourceInput": "236MK+HK (Windclad)",
+        "sourceName": "W.236MKHK",
+        "sourceInput": "W.236MKHK",
         "cancelText": "SA2"
       }
     },
     {
-      "name": "236LK+K (Windclad)",
-      "input": "236LK+K (Windclad)",
+      "name": "W.236LKMK or W.236LKHK",
+      "input": "W.236LKMK or W.236LKHK",
       "damage": "100x2,1000",
       "startup": "9",
       "active": "14,3,7",
@@ -1585,11 +1626,11 @@
         "type": "soft",
         "advantage": 44
       },
-      "notes": "Consumes 1 Windclad Stock; 3 hits (can lose hits from farther range); can be spaced out for better frame advantage if only 3rd hit connects; puts opponent into limited juggle state on hit; can land a follow-up juggle with 16f startup (up to 22f startup on max range connect); SA2 hitconfirm time decreases when connecting from longer ranges; shorter travel distance and less advantage on hit than the MK+HK version",
+      "notes": "Consumes 1 Windclad Stock; 3 hits (can lose hits from farther range); can be spaced out for better frame advantage if only 3rd hit connects; puts opponent into limited juggle state on hit; can land a follow-up juggle with 8f startup (up to 14f startup on max range connect); SA2 hitconfirm time decreases when connecting from longer ranges; shorter travel distance and less knockdown advantage than the MKHK version; easier to space on a late active frame (becomes safe to Drive Reversal); range on the 3rd hit's first active frame: 2.876",
       "raw": {
         "source": "supercombo",
-        "moveName": "236LK+K (Windclad)",
-        "plnCmd": "236LK+K (Windclad)",
+        "moveName": "W.236LKMK or W.236LKHK",
+        "plnCmd": "W.236LKMK or W.236LKHK",
         "startup": 9,
         "active": 24,
         "recovery": 14,
@@ -1600,8 +1641,8 @@
         "moveType": "special",
         "section": "Specials",
         "blockstun": 40,
-        "sourceName": "236LK+K (Windclad)",
-        "sourceInput": "236LK+K (Windclad)",
+        "sourceName": "W.236LKMK or W.236LKHK",
+        "sourceInput": "W.236LKMK or W.236LKHK",
         "cancelText": "SA2"
       }
     },
@@ -1638,7 +1679,7 @@
         "sourceInput": "623LP",
         "cancelText": "-"
       },
-      "nameZh": "战斧破坏者"
+      "nameZh": "战斧破坏者(风缠)"
     },
     {
       "name": "Tomahawk Buster",
@@ -1673,7 +1714,7 @@
         "sourceInput": "623MP",
         "cancelText": "-"
       },
-      "nameZh": "战斧破坏者"
+      "nameZh": "战斧破坏者(风缠)"
     },
     {
       "name": "Tomahawk Buster",
@@ -1708,7 +1749,7 @@
         "sourceInput": "623HP",
         "cancelText": "-"
       },
-      "nameZh": "战斧破坏者"
+      "nameZh": "战斧破坏者(风缠)"
     },
     {
       "name": "Tomahawk Buster",
@@ -1747,11 +1788,11 @@
         "sourceInput": "623PP",
         "cancelText": "j.PPP (hit)"
       },
-      "nameZh": "战斧破坏者"
+      "nameZh": "战斧破坏者(风缠)"
     },
     {
       "name": "Tomahawk Buster (Windclad)",
-      "input": "623LP (Windclad)",
+      "input": "W.623LP",
       "damage": "400,600",
       "startup": "4",
       "active": "4,9",
@@ -1767,7 +1808,7 @@
       "raw": {
         "source": "supercombo",
         "moveName": "Tomahawk Buster (Windclad)",
-        "plnCmd": "623LP (Windclad)",
+        "plnCmd": "W.623LP",
         "startup": 4,
         "active": 13,
         "recovery": 33,
@@ -1779,14 +1820,14 @@
         "section": "Specials",
         "blockstun": 21,
         "sourceName": "Tomahawk Buster (Windclad)",
-        "sourceInput": "623LP (Windclad)",
+        "sourceInput": "W.623LP",
         "cancelText": "-"
       },
       "nameZh": "战斧破坏者(风缠)"
     },
     {
       "name": "Tomahawk Buster (Windclad)",
-      "input": "623MP (Windclad)",
+      "input": "W.623MP",
       "damage": "400,800",
       "startup": "6",
       "active": "4,10",
@@ -1802,7 +1843,7 @@
       "raw": {
         "source": "supercombo",
         "moveName": "Tomahawk Buster (Windclad)",
-        "plnCmd": "623MP (Windclad)",
+        "plnCmd": "W.623MP",
         "startup": 6,
         "active": 14,
         "recovery": 37,
@@ -1814,14 +1855,14 @@
         "section": "Specials",
         "blockstun": 21,
         "sourceName": "Tomahawk Buster (Windclad)",
-        "sourceInput": "623MP (Windclad)",
+        "sourceInput": "W.623MP",
         "cancelText": "-"
       },
       "nameZh": "战斧破坏者(风缠)"
     },
     {
       "name": "Tomahawk Buster (Windclad)",
-      "input": "623HP (Windclad)",
+      "input": "W.623HP",
       "damage": "400,1000",
       "startup": "8",
       "active": "4,12",
@@ -1837,7 +1878,7 @@
       "raw": {
         "source": "supercombo",
         "moveName": "Tomahawk Buster (Windclad)",
-        "plnCmd": "623HP (Windclad)",
+        "plnCmd": "W.623HP",
         "startup": 8,
         "active": 16,
         "recovery": 38,
@@ -1849,14 +1890,14 @@
         "section": "Specials",
         "blockstun": 21,
         "sourceName": "Tomahawk Buster (Windclad)",
-        "sourceInput": "623HP (Windclad)",
+        "sourceInput": "W.623HP",
         "cancelText": "-"
       },
       "nameZh": "战斧破坏者(风缠)"
     },
     {
       "name": "Tomahawk Buster (Windclad)",
-      "input": "623PP (Windclad)",
+      "input": "W.623PP",
       "damage": "400,600x2",
       "startup": "4",
       "active": "2,2,10",
@@ -1876,7 +1917,7 @@
       "raw": {
         "source": "supercombo",
         "moveName": "Tomahawk Buster (Windclad)",
-        "plnCmd": "623PP (Windclad)",
+        "plnCmd": "W.623PP",
         "startup": 4,
         "active": 14,
         "recovery": 43,
@@ -1888,7 +1929,7 @@
         "section": "Specials",
         "blockstun": 22,
         "sourceName": "Tomahawk Buster (Windclad)",
-        "sourceInput": "623PP (Windclad)",
+        "sourceInput": "W.623PP",
         "cancelText": "j.PPP (hit)"
       },
       "nameZh": "战斧破坏者(风缠)"
@@ -1926,7 +1967,7 @@
         "sourceInput": "j.PP",
         "cancelText": "-"
       },
-      "nameZh": "兀鹰俯冲"
+      "nameZh": "兀鹰俯冲(风缠)"
     },
     {
       "name": "Condor Dive",
@@ -1961,11 +2002,11 @@
         "sourceInput": "j.PPP",
         "cancelText": "-"
       },
-      "nameZh": "兀鹰俯冲"
+      "nameZh": "兀鹰俯冲(风缠)"
     },
     {
       "name": "Condor Dive (Windclad)",
-      "input": "j.PP (Windclad)",
+      "input": "W.j.PP",
       "damage": "200,800",
       "startup": "12",
       "active": "11(17)",
@@ -1974,18 +2015,17 @@
       "onHit": "KD +34(+40)",
       "category": "special",
       "cancels": [
-        "Windclad",
-        "j.PP(P)"
+        "Sp*"
       ],
       "knockdown": {
         "type": "soft",
         "advantage": 34
       },
-      "notes": "Consumes 1 Windclad Stock; usable during neutral/forward jump; final active frame has an expanded downward hitbox; can hit cross-up; bounces farther away on block than regular version, making it harder for some characters to punish; cancelable into a follow-up dive at the cost of 1 Windclad stock and optionally 1 Drive bar",
+      "notes": "Consumes 1 Windclad Stock; usable during neutral/forward jump; final active frame has an expanded downward hitbox; can hit cross-up; bounces farther away on block than regular version, making it harder for some characters to punish; cancelable into a follow-up Dive at the cost of 1 Windclad stock (and 1 Drive bar for OD version); hitconfirm time refers to follow-up Dive cancel window at the lowest/highest connect (actual timing to combo into follow-up is variable)",
       "raw": {
         "source": "supercombo",
         "moveName": "Condor Dive (Windclad)",
-        "plnCmd": "j.PP (Windclad)",
+        "plnCmd": "W.j.PP",
         "startup": 12,
         "active": 28,
         "recovery": 24,
@@ -1997,14 +2037,14 @@
         "section": "Specials",
         "blockstun": 28,
         "sourceName": "Condor Dive (Windclad)",
-        "sourceInput": "j.PP (Windclad)",
-        "cancelText": "Windclad j.PP(P)"
+        "sourceInput": "W.j.PP",
+        "cancelText": "Sp*"
       },
       "nameZh": "兀鹰俯冲(风缠)"
     },
     {
       "name": "Condor Dive (Windclad)",
-      "input": "j.PPP (Windclad)",
+      "input": "W.j.PPP",
       "damage": "200,1400",
       "startup": "12",
       "active": "10(14)",
@@ -2013,18 +2053,17 @@
       "onHit": "KD +41(+47)",
       "category": "special",
       "cancels": [
-        "Windclad",
-        "j.PP(P)"
+        "Sp*"
       ],
       "knockdown": {
         "type": "soft",
         "advantage": 41
       },
-      "notes": "Consumes 1 Windclad Stock; usable during neutral/forward jump, or canceled from 623PP on hit; final active frame has an expanded downward hitbox; can hit cross-up; bounces farther away on block than regular version, making it harder for some characters to punish; cancelable into a follow-up dive at the cost of 1 Windclad stock and optionally 1 Drive bar",
+      "notes": "Consumes 1 Windclad Stock; usable during neutral/forward jump, or canceled from 623PP on hit; final active frame has an expanded downward hitbox; can hit cross-up; bounces farther away on block than regular version, making it harder for some characters to punish; cancelable into a follow-up Dive at the cost of 1 Windclad stock (and 1 Drive bar for OD version); hitconfirm time refers to follow-up Dive cancel window at the lowest/highest connect (actual timing to combo into follow-up is variable)",
       "raw": {
         "source": "supercombo",
         "moveName": "Condor Dive (Windclad)",
-        "plnCmd": "j.PPP (Windclad)",
+        "plnCmd": "W.j.PPP",
         "startup": 12,
         "active": 24,
         "recovery": 24,
@@ -2036,17 +2075,17 @@
         "section": "Specials",
         "blockstun": 24,
         "sourceName": "Condor Dive (Windclad)",
-        "sourceInput": "j.PPP (Windclad)",
-        "cancelText": "Windclad j.PP(P)"
+        "sourceInput": "W.j.PPP",
+        "cancelText": "Sp*"
       },
       "nameZh": "兀鹰俯冲(风缠)"
     },
     {
       "name": "j.PP~PP (Windclad)",
-      "input": "j.PP~PP (Windclad)",
+      "input": "W.j.PP~PP",
       "damage": "200,600",
       "startup": "12",
-      "active": "11(17)",
+      "active": "5(14)",
       "recovery": "5+19 land",
       "onBlock": "-24(-19)",
       "onHit": "KD +27(+33)",
@@ -2055,32 +2094,32 @@
         "type": "soft",
         "advantage": 27
       },
-      "notes": "Consumes 1 additional Windclad Stock; can be canceled from j.PP or j.PPP; final active frame has an expanded downward hitbox",
+      "notes": "Consumes 1 additional Windclad Stock; can be canceled from Windclad j.PP or j.PPP; final active frame has an expanded downward hitbox; min/max active frame count refers grounded opponents only (can bounce higher vs. point blank airborne opponent; can be used to extend combos or stop opponents from moving forward to punish the initial Condor Dive",
       "raw": {
         "source": "supercombo",
         "moveName": "j.PP~PP (Windclad)",
-        "plnCmd": "j.PP~PP (Windclad)",
+        "plnCmd": "W.j.PP~PP",
         "startup": 12,
-        "active": 28,
+        "active": 19,
         "recovery": 24,
         "onBlock": -24,
         "onHit": null,
         "dmg": 200,
-        "total": 63,
+        "total": 54,
         "moveType": "special",
         "section": "Specials",
-        "blockstun": 28,
+        "blockstun": 19,
         "sourceName": "j.PP~PP (Windclad)",
-        "sourceInput": "j.PP~PP (Windclad)",
+        "sourceInput": "W.j.PP~PP",
         "cancelText": "-"
       }
     },
     {
       "name": "j.PP~PPP (Windclad)",
-      "input": "j.PP~PPP (Windclad)",
+      "input": "W.j.PP~PPP",
       "damage": "200,1000",
       "startup": "12",
-      "active": "10(14)",
+      "active": "5(12)",
       "recovery": "5+19 land",
       "onBlock": "-24(-19)",
       "onHit": "HKD +44(+49)",
@@ -2089,30 +2128,30 @@
         "type": "hard",
         "advantage": 44
       },
-      "notes": "Consumes 1 additional Windclad Stock and 1 Drive bar; can be canceled from j.PP or j.PPP; final active frame has an expanded downward hitbox",
+      "notes": "Consumes 1 additional Windclad Stock and 1 Drive bar; can be canceled from Windclad j.PP or j.PPP; final active frame has an expanded downward hitbox; Hard Knockdown on hit that allows Lily to dash twice for oki anywhere on the screen; can be used to extend combos or stop opponents from moving forward to punish the initial Condor Dive",
       "raw": {
         "source": "supercombo",
         "moveName": "j.PP~PPP (Windclad)",
-        "plnCmd": "j.PP~PPP (Windclad)",
+        "plnCmd": "W.j.PP~PPP",
         "startup": 12,
-        "active": 24,
+        "active": 17,
         "recovery": 24,
         "onBlock": -24,
         "onHit": null,
         "dmg": 200,
-        "total": 59,
+        "total": 52,
         "moveType": "special",
         "section": "Specials",
-        "blockstun": 24,
+        "blockstun": 17,
         "sourceName": "j.PP~PPP (Windclad)",
-        "sourceInput": "j.PP~PPP (Windclad)",
+        "sourceInput": "W.j.PP~PPP",
         "cancelText": "-"
       }
     },
     {
       "name": "Mexican Typhoon",
       "input": "360+LP",
-      "damage": "2000 (2300)",
+      "damage": "2000",
       "startup": "5",
       "active": "3",
       "recovery": "53",
@@ -2123,7 +2162,7 @@
         "type": "hard",
         "advantage": 28
       },
-      "notes": "Puts Lily fullscreen after successful grab; Range: 1.38",
+      "notes": "Puts Lily fullscreen after successful grab; Range: 1.38; 2300 damage on Punish Counter",
       "raw": {
         "source": "supercombo",
         "moveName": "Mexican Typhoon",
@@ -2146,7 +2185,7 @@
     {
       "name": "Mexican Typhoon",
       "input": "360+MP",
-      "damage": "2400 (2760)",
+      "damage": "2400",
       "startup": "5",
       "active": "3",
       "recovery": "53",
@@ -2157,7 +2196,7 @@
         "type": "hard",
         "advantage": 28
       },
-      "notes": "Puts Lily fullscreen after successful grab; Range: 1.23",
+      "notes": "Puts Lily fullscreen after successful grab; Range: 1.23; 2760 damage on Punish Counter",
       "raw": {
         "source": "supercombo",
         "moveName": "Mexican Typhoon",
@@ -2180,7 +2219,7 @@
     {
       "name": "Mexican Typhoon",
       "input": "360+HP",
-      "damage": "2800 (3220)",
+      "damage": "2800",
       "startup": "5",
       "active": "3",
       "recovery": "53",
@@ -2191,7 +2230,7 @@
         "type": "hard",
         "advantage": 28
       },
-      "notes": "Puts Lily fullscreen after successful grab; Range: 0.98",
+      "notes": "Puts Lily fullscreen after successful grab; Range: 0.98; 3220 damage on Punish Counter",
       "raw": {
         "source": "supercombo",
         "moveName": "Mexican Typhoon",
@@ -2214,7 +2253,7 @@
     {
       "name": "Mexican Typhoon",
       "input": "360+PP",
-      "damage": "2900 (3350)",
+      "damage": "2900",
       "startup": "5",
       "active": "3",
       "recovery": "53",
@@ -2225,7 +2264,7 @@
         "type": "hard",
         "advantage": 28
       },
-      "notes": "Puts Lily fullscreen after successful grab; Range: 1.38",
+      "notes": "Puts Lily fullscreen after successful grab; Range: 1.38; 3350 damage on Punish Counter",
       "raw": {
         "source": "supercombo",
         "moveName": "Mexican Typhoon",
@@ -2294,7 +2333,7 @@
         "type": "soft",
         "advantage": 42
       },
-      "notes": "Consumes 1 Windclad stock (+300 damage, +4 KD Adv, better horizontal range in both directions); connects 11 times vs. stand block, 8 times vs. crouch block (affects Block Adv, Chip Damage, and Drive Damage); hits on both sides of Lily (good anti-air against cross-ups); must be Perfect Parried twice (3 times for tall standing characters); suction effect on hit (can be used against extended projectile hurtboxes); Dmg distribution: 100x12,1700",
+      "notes": "Connects 7 times vs. stand block, 5 times vs. crouch block (affects Block Adv, Chip Damage, and Drive Damage); hits on both sides of Lily (good anti-air against cross-ups); must be Perfect Parried twice (3 times for tall standing characters); suction effect on hit (can be used against extended projectile hurtboxes); Dmg distribution: 100x7,1900",
       "raw": {
         "source": "supercombo",
         "moveName": "Thunderbird",
@@ -2329,7 +2368,7 @@
         "type": "soft",
         "advantage": 36
       },
-      "notes": "2f startup if canceled from OD Condor Spire (this version's Full Invuln lasts 1-41f); consumes 1 Windclad stock (+300 damage, +4 KD Adv, better horizontal range in both directions); total recovery time before landing depends on activation height; hits on both sides of Lily; if input after a cross-up jump, Lily turns to face the opponent (can be used to escape anti-air punish after jumping out of corner); Dmg distribution: 100x12,1700",
+      "notes": "2f startup if canceled from OD Condor Spire (this version's Full Invuln lasts 1-41f); total recovery time before landing depends on activation height; hits on both sides of Lily; if input after a cross-up jump, Lily turns to face the opponent (can be used to escape anti-air punish after jumping out of corner); Dmg distribution: 100x7,1900",
       "raw": {
         "source": "supercombo",
         "moveName": "Soaring Thunderbird",
@@ -2364,7 +2403,7 @@
         "type": "hard",
         "advantage": 4
       },
-      "notes": "Can be jumped out of during startup; can be comboed into like a hit-grab (immediate damage scaling applies to any combo into SA3); available at 25% HP or below; cinematic time regenerates ~2.4 Drive bars for Lily; Range: 1.728 (1.755 on 2nd active frame)",
+      "notes": "Can be jumped out of during startup; can be comboed into like a hit-grab (immediate damage scaling applies to any combo into SA3); cinematic time regenerates ~1.7 Drive bars for Lily; Range: 1.728 (1.755 on 2nd active frame)",
       "raw": {
         "source": "supercombo",
         "moveName": "Raging Typhoon",
@@ -2385,5 +2424,5 @@
       "nameZh": "狂怒台风"
     }
   ],
-  "lastUpdated": "2026-03-19"
+  "lastUpdated": "2026-12-18"
 }

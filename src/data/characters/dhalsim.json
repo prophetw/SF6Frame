@@ -91,6 +91,7 @@
       "recovery": "27",
       "onBlock": "-11",
       "onHit": "-6",
+      "onPunishCounter": "KD +32",
       "category": "normal",
       "notes": "Long range poke; extended hurtbox lingers for the first 16 recovery frames (slightly retracts on 12-16f of recovery), making it easily whiff punished even at max range",
       "raw": {
@@ -198,7 +199,7 @@
         "Super",
         "Drive Rush"
       ],
-      "notes": "Only the closest hitbox can hit crouching opponents; mid-range hitbox whiffs on crouching opponents unless they extend a vertical hurtbox; the 2 farthest hitboxes whiff on all crouching opponents (even with an extended vertical hurtbox); extremely long range cancelable poke and anti-air; puts airborne opponents into limited juggle state; stagger on Punish Counter can combo into 5HP at most ranges, or can confirm into Drive Rush for stronger punishes; leg has an extended hurtbox 2f before active that is vulnerable to projectiles, and 1f before active that can be counterpoked; tip of Dhalsim's foot hurtbox is anti-air invincible on frames 16-23; special/DR cancel is delayed until after 2nd recovery frame",
+      "notes": "Only the closest hitbox can hit crouching opponents; mid-range hitbox whiffs on crouching opponents unless they extend a vertical hurtbox; the 2 farthest hitboxes whiff on all crouching opponents (even with an extended vertical hurtbox); extremely long range cancelable poke and anti-air; puts airborne opponents into limited juggle state; stagger on Punish Counter can combo into 5HP at most ranges, or can confirm into Drive Rush for stronger punishes; leg has an extended hurtbox 2f before active that is vulnerable to projectiles, and 1f before active that can be counterpoked; tip of Dhalsim's foot hurtbox is anti-air invincible on frames 16-23; special/DR/DI cancel is delayed until after 2nd recovery frame",
       "raw": {
         "source": "supercombo",
         "moveName": "Stand HK",
@@ -400,6 +401,7 @@
       "recovery": "20",
       "onBlock": "-16(-1)",
       "onHit": "HKD +22(+37)",
+      "onPunishCounter": "HKD +37(+52)",
       "category": "normal",
       "knockdown": {
         "type": "hard",
@@ -472,7 +474,7 @@
         "Special",
         "Drive Rush"
       ],
-      "notes": "Cancelable into Float, Air Teleport, or Yoga Comet; great horizontal range for use as an air-to-air; does not hit overhead and cannot hit crouching opponents unless they extend a vertical hurtbox; lower body projectile invuln 9-25f except around attack hitbox (cannot be used to avoid the 2nd hit of JP's OD Amnesia bombs)",
+      "notes": "Cancelable into Float, Air Teleport, Yoga Comet, Drill Kick, or Yoga Mummy; great horizontal range for use as an air-to-air; does not hit overhead and cannot hit crouching opponents unless they extend a vertical hurtbox; lower body projectile invuln 9-25f except around attack hitbox (cannot be used to avoid the 2nd hit of JP's OD Amnesia bombs); when juggled into, puts opponent into a limited juggle state (has a higher Juggle Increase value mid-juggle); can be comboed into after OD Yoga Flame (then canceled into Yoga Mummy to keep the opponent juggled)",
       "raw": {
         "source": "supercombo",
         "moveName": "Jump MP",
@@ -637,7 +639,7 @@
         "Super",
         "Drive Rush"
       ],
-      "notes": "Forces stand on hit; good close-range anti-air but cannot hit cross-up; active frames 2-6 whiff on crouching opponents unless they extend a vertical hurtbox (making it a poor meaty option); all active frames are cancelable giving it a lenient hitconfirm window; special/DR cancel is delayed until after 4th active frame",
+      "notes": "Forces stand on hit; good close-range anti-air but cannot hit cross-up; active frames 2-6 whiff on crouching opponents unless they extend a vertical hurtbox (making it a poor meaty option); all active frames are cancelable giving it a lenient hitconfirm window; special/DR/DI cancel is delayed until after 4th active frame",
       "raw": {
         "source": "supercombo",
         "moveName": "Yoga Uppercut",
@@ -853,7 +855,7 @@
         "Super",
         "Drive Rush"
       ],
-      "notes": "Acts like a standard cancelable 2MK but with below-average range; Range: 1.19; DR cancel is delayed until after active frames",
+      "notes": "Acts like a standard cancelable 2MK but with below-average range; DR cancel is delayed until after active frames",
       "raw": {
         "source": "supercombo",
         "moveName": "Thrust Kick",
@@ -884,6 +886,7 @@
       "recovery": "22",
       "onBlock": "-7",
       "onHit": "KD +33",
+      "onPunishCounter": "HKD +48",
       "category": "normal",
       "knockdown": {
         "type": "soft",
@@ -924,7 +927,7 @@
         "Special",
         "Drive Rush"
       ],
-      "notes": "Cancelable into Air Teleport or Yoga Comet until the final 6 active frames before landing; can come out on 8th airborne jump frame at the earliest; puts airborne opponent into limited juggle state",
+      "notes": "Cancelable into Air Teleport or Yoga Comet until the final 6 active frames before landing; can come out on 8th airborne jump frame at the earliest; puts airborne opponent into limited juggle state; can be used after OD Yoga Flame ~ j.MP to extend the juggle into any Super after landing",
       "raw": {
         "source": "supercombo",
         "moveName": "Yoga Mummy",
@@ -953,7 +956,7 @@
       "onBlock": "-30(+5)",
       "onHit": "-23(+12)",
       "category": "normal",
-      "notes": "Shallow trajectory; advantage depends on connect height; 5f extra landing recovery on whiff; Dhalsim is in a crouching state during landing recovery; can come out on 8th airborne jump frame at the earliest; foot and lower body projectile invuln 9f~land",
+      "notes": "Shallow trajectory; advantage depends on connect height; 5f extra landing recovery on whiff; Dhalsim is in a crouching state during landing recovery; can come out on 8th airborne jump frame at the earliest; foot and lower body projectile invuln 9f~land; can be used after air-to-air j.MP to land safely",
       "raw": {
         "source": "supercombo",
         "moveName": "Drill Kick",
@@ -982,7 +985,7 @@
       "onBlock": "-20(+5)",
       "onHit": "-15(+10)",
       "category": "normal",
-      "notes": "Medium trajectory; advantage depends on connect height; 5f extra landing recovery on whiff; Dhalsim is in a crouching state during landing recovery; can come out on 8th airborne jump frame at the earliest; foot projectile invuln 9f~land",
+      "notes": "Medium trajectory; advantage depends on connect height; 5f extra landing recovery on whiff; Dhalsim is in a crouching state during landing recovery; can come out on 8th airborne jump frame at the earliest; foot projectile invuln 9f~land; can be used after air-to-air j.MP to land safely",
       "raw": {
         "source": "supercombo",
         "moveName": "Drill Kick",
@@ -1011,7 +1014,7 @@
       "onBlock": "-22(+5)",
       "onHit": "-17(+10)",
       "category": "normal",
-      "notes": "Steep trajectory; advantage depends on connect height; 5f extra landing recovery on whiff; Dhalsim is in a crouching state during landing recovery; can come out on 8th airborne jump frame at the earliest; foot projectile invuln 9f~land",
+      "notes": "Steep trajectory; advantage depends on connect height; 5f extra landing recovery on whiff; Dhalsim is in a crouching state during landing recovery; can come out on 8th airborne jump frame at the earliest; foot projectile invuln 9f~land; can be used after air-to-air j.MP to land safely",
       "raw": {
         "source": "supercombo",
         "moveName": "Drill Kick",
@@ -1039,12 +1042,13 @@
       "recovery": "23",
       "onBlock": "-",
       "onHit": "KD +31",
+      "onPunishCounter": "HKD +31",
       "category": "throw",
       "knockdown": {
         "type": "soft",
         "advantage": 31
       },
-      "notes": "Allows for a corner throw loop; walk for manual timing, dash (+6) and delay throw by 1-4f, or whiff 2LK (+5) for auto-timing; a successful Throw Escape builds 1 Drive bar and 1000 Super gauge (10% bar); Throw Escape is awarded to a random player if input simultaneously",
+      "notes": "Allows for a corner throw loop; walk for manual timing, dash (+6) and delay throw by 1-4f, or whiff 2LK (+5) for auto-timing; a successful Throw Escape builds 0.5 Drive bars for the defender; Throw Escape is awarded to a random player if input simultaneously",
       "raw": {
         "source": "supercombo",
         "moveName": "Yoga Smash",
@@ -1073,12 +1077,13 @@
       "recovery": "23",
       "onBlock": "-",
       "onHit": "KD +19",
+      "onPunishCounter": "HKD +19",
       "category": "throw",
       "knockdown": {
         "type": "soft",
         "advantage": 19
       },
-      "notes": "Side switch; no meaty throw after throwing opponent into corner, but can meaty with 2MK (0 oB) or DR 4MK (+6 oB); a successful Throw Escape builds 1 Drive bar and 1000 Super gauge (10% bar); Throw Escape is awarded to a random player if input simultaneously",
+      "notes": "Side switch; no meaty throw after throwing opponent into corner, but can meaty with 2MK (0 oB) or DR 4MK (+6 oB); a successful Throw Escape builds 0.5 Drive bars for the defender; Throw Escape is awarded to a random player if input simultaneously",
       "raw": {
         "source": "supercombo",
         "moveName": "Yoga Throw",
@@ -1107,12 +1112,13 @@
       "recovery": "23",
       "onBlock": "-",
       "onHit": "KD +35",
+      "onPunishCounter": "HKD +35",
       "category": "throw",
       "knockdown": {
         "type": "soft",
         "advantage": 35
       },
-      "notes": "Throws opponent full screen; allows for a corner throw loop with manual timing (+10 after dash, or walk); a successful Throw Escape builds 1 Drive bar and 1000 Super gauge (10% bar); Throw Escape is awarded to a random player if input simultaneously",
+      "notes": "Throws opponent full screen; allows for a corner throw loop with manual timing (+10 after dash, or walk); a successful Throw Escape builds 0.5 Drive bars for the defender; Throw Escape is awarded to a random player if input simultaneously",
       "raw": {
         "source": "supercombo",
         "moveName": "Yoga Splash",
@@ -1180,7 +1186,7 @@
         "type": "soft",
         "advantage": 24
       },
-      "notes": "2 hits; performed by holding 6HPHK on wakeup; 6f extra recovery on hit; both hits knock down; does not have any screen freeze; if 1st hit is Perfect Parried, opponent can interrupt with a move 7f or faster; see Drive Reversal.",
+      "notes": "2 hits; performed by inputting 6HPHK during blockstun; 6f extra recovery on hit; both hits knock down; freezes the screen for 4f during startup; if 1st hit is Perfect Parried, opponent can interrupt with a move 7f or faster; see Drive Reversal.",
       "raw": {
         "source": "supercombo",
         "moveName": "Yoga Illusion (Block)",
@@ -1302,7 +1308,7 @@
       "cancels": [
         "SA3"
       ],
-      "notes": "1-hit projectile; can hold the button for charged 2-hit version (releasing the button early throws the regular version with 11f startup); speed depends on button strength (LP slowest, MP mid, HP fastest); frame advantage increases significantly outside of close range",
+      "notes": "1-hit projectile; can hold the button for charged 2-hit version (releasing the button before 27f throws the regular version with 9f additional startup); speed depends on button strength (LP slowest, MP mid, HP fastest); frame advantage increases significantly outside of close range; can be performed while an OD Yoga Arch projectile is active on-screen (but not while any other 236P/236K projectile is active)",
       "raw": {
         "source": "supercombo",
         "moveName": "Yoga Fire",
@@ -1323,7 +1329,7 @@
     },
     {
       "name": "Yoga Fire (hold)",
-      "input": "236",
+      "input": "236[P]",
       "damage": "400x2",
       "startup": "43",
       "active": "-",
@@ -1338,11 +1344,11 @@
         "type": "soft",
         "advantage": 51
       },
-      "notes": "2-hit projectile; speed depends on button strength (LP slowest, MP mid, HP fastest); frame advantage increases significantly outside of close range",
+      "notes": "2-hit projectile; speed depends on button strength (LP slowest, MP mid, HP fastest); button must be held 27 frames for full charge; frame advantage increases significantly outside of close range; can be performed while an OD Yoga Arch projectile is active on-screen (but not while any other 236P/236K projectile is active)",
       "raw": {
         "source": "supercombo",
         "moveName": "Yoga Fire (hold)",
-        "plnCmd": "236",
+        "plnCmd": "236[P]",
         "startup": 43,
         "active": null,
         "recovery": 30,
@@ -1352,7 +1358,7 @@
         "moveType": "special",
         "section": "Specials",
         "sourceName": "Yoga Fire (hold)",
-        "sourceInput": "236",
+        "sourceInput": "236[P]",
         "cancelText": "SA3"
       },
       "nameZh": "瑜伽火(蓄力)"
@@ -1375,7 +1381,7 @@
         "type": "soft",
         "advantage": 49
       },
-      "notes": "2-hit OD projectile; speed depends on button combination (LP+MP slowest, LP+HP mid, MP+HP fastest); frame advantage increases significantly outside of close range",
+      "notes": "2-hit OD projectile; speed depends on button combination (LP+MP slowest, LP+HP mid, MP+HP fastest); frame advantage increases significantly outside of close range; cannot be performed while any other 236P/236K projectile is active on-screen (but can be followed up with meterless 236K immediately)",
       "raw": {
         "source": "supercombo",
         "moveName": "Yoga Fire",
@@ -1407,7 +1413,7 @@
       "cancels": [
         "SA3"
       ],
-      "notes": "1-hit projectile thrown upward before coming down; button strength determines projectile speed and max distance (LK short, MK mid, HK far); upon hitting the floor, creates a larger stationary hitbox that lasts 10f; frame advantage refers to point blank upward hit",
+      "notes": "1-hit projectile thrown upward before coming down; button strength determines projectile speed and max distance (LK short, MK mid, HK far); upon hitting the floor, creates a larger stationary hitbox that lasts 10f; frame advantage refers to point blank upward hit; can be performed while an OD Yoga Fire projectile is active on-screen (but not while any other 236P/236K projectile is active)",
       "raw": {
         "source": "supercombo",
         "moveName": "Yoga Arch",
@@ -1440,7 +1446,7 @@
         "SA2",
         "SA3"
       ],
-      "notes": "2-hit OD projectile thrown upward before coming down; button combination determines projectile speed and max distance (LKMK short, LKHK mid, MKHK far); projectile bounces twice toward the opponent upon hitting the floor (can only change direction on the first bounce); after the final bounce, creates a larger stationary hitbox that lasts 10f; projectile dissipates if completely off-screen; frame advantage refers to point blank upward hit, and varies significantly depending on range (canceling into 236KK can create enough pushback for much better frame advantage)",
+      "notes": "2-hit OD projectile thrown upward before coming down; button combination determines projectile speed and max distance (LKMK short, LKHK mid, MKHK far); projectile bounces twice toward the opponent upon hitting the floor (can only change direction on the first bounce); after the final bounce, creates a larger stationary hitbox that lasts 10f; projectile dissipates if completely off-screen; frame advantage refers to point blank upward hit, and varies significantly depending on range (canceling into 236KK can create enough pushback for much better frame advantage); cannot be performed while any other 236P/236K projectile is active on-screen (but can be followed up with meterless 236P immediately)",
       "raw": {
         "source": "supercombo",
         "moveName": "Yoga Arch",
@@ -1579,9 +1585,9 @@
       "damage": "100x2,200x3 (800)",
       "startup": "18",
       "active": "5,5,5,5,5",
-      "recovery": "24",
+      "recovery": "19(24)",
       "onBlock": "-11",
-      "onHit": "KD +50",
+      "onHit": "KD +51",
       "category": "special",
       "cancels": [
         "SA2",
@@ -1589,9 +1595,9 @@
       ],
       "knockdown": {
         "type": "soft",
-        "advantage": 50
+        "advantage": 51
       },
-      "notes": "5-hit OD projectile hitbox that launches opponent upward into a limited juggle state; causes free juggle state if only the 5th hit connects vs. airborne opponent; 5th hit does not connect on grounded opponents (only 4 hits on block); SA3 cancel has 2f startup to ensure combo consistency",
+      "notes": "5-hit OD projectile hitbox that launches opponent upward into a limited juggle state; 5f extra recovery on whiff/block; causes free juggle state if only the 5th hit connects vs. airborne opponent; 5th hit does not connect on grounded opponents (only 4 hits on block); SA3 cancel has 2f startup to ensure combo consistency; can juggle into immediate j.MP to extend the combo",
       "raw": {
         "source": "supercombo",
         "moveName": "Yoga Flame",
@@ -1605,7 +1611,7 @@
         "total": 66,
         "moveType": "special",
         "section": "Specials",
-        "blockstun": 38,
+        "blockstun": 33,
         "sourceName": "Yoga Flame",
         "sourceInput": "63214PP",
         "cancelText": "SA2 SA3"
@@ -1804,7 +1810,7 @@
       "onBlock": "+6~",
       "onHit": "+5~",
       "category": "special",
-      "notes": "Frame advantage refers to close range minimum height version; Dhalsim can perform air normals and specials mid-air after throwing projectile on frame 50 onward (cannot perform multiple Yoga Floats or Air Teleports in one jump, and cannot throw another OD Yoga Comet until the first has disappeared); can come out on 2nd airborne jump frame at the earliest; at minimum height, Dhalsim is too low to follow up with Float, j.2LP, or j.2K (but can still teleport); if projectile hits the floor, creates a stationary hitbox that lasts 10f on the ground; can be performed from any jump direction",
+      "notes": "Frame advantage refers to close range minimum height version; Dhalsim can perform air normals and specials mid-air after throwing projectile on frame 45 onward (cannot perform multiple Yoga Floats or Air Teleports in one jump, and cannot throw another OD Yoga Comet until the first has disappeared); can come out on 2nd airborne jump frame at the earliest; at minimum height, Dhalsim is too low to follow up with Float, j.2LP, or j.2K (but can still teleport); if projectile hits the floor, creates a stationary hitbox that lasts 10f on the ground; can be performed from any jump direction",
       "raw": {
         "source": "supercombo",
         "moveName": "Yoga Comet",
@@ -1893,7 +1899,7 @@
       "onBlock": "-",
       "onHit": "-",
       "category": "special",
-      "notes": "6PPP version crosses up (but cannot switch sides with fully cornered opponent); 6KKK version stays on same side next to opponent; 4PPP and 4KKK versions are identical; 7f extra recovery on backward version",
+      "notes": "6PPP version crosses up (but cannot switch sides with fully cornered opponent); 6KKK version stays on same side next to opponent; 4PPP and 4KKK travel back (Distance: 1.5 units); 7f extra recovery on backward version",
       "raw": {
         "source": "supercombo",
         "moveName": "Yoga Teleport",
@@ -1922,7 +1928,7 @@
       "onBlock": "-",
       "onHit": "-",
       "category": "special",
-      "notes": "Punish Counter state until landing; recovery refers to vulnerable air recovery time before Dhalsim can act (air moves can be used after 29f forward, 35f back); total recovery time depends on activation height; j.6PPP version crosses up (but cannot switch sides with fully cornered opponent); j.6KKK version stays on same side; j.4KKK version travels back slightly farther (2.5 units) than j.4PPP version (1.5 units); 4f extra air recovery on backward version",
+      "notes": "Punish Counter state until landing; recovery refers to vulnerable air recovery time before Dhalsim can act (air moves can be used after 29f forward, 35f back); total recovery time depends on activation height; 4f extra air recovery on backward version; j.6PPP (j.6LMH) version crosses up (but cannot switch sides with fully cornered opponent); j.6KKK (j.6S) version stays on same side; j.4PPP (j.4S) version travels back (Distance: 1.5 units); j.4KKK (j.4LMH) version travels back slightly farther (Distance: 2.5 units);",
       "raw": {
         "source": "supercombo",
         "moveName": "Aerial Yoga Teleport",
@@ -2114,7 +2120,7 @@
     },
     {
       "name": "Yoga Sunburst",
-      "input": "214214",
+      "input": "214214[K]",
       "damage": "375x8,1000 (4000)",
       "startup": "71~91",
       "active": "-",
@@ -2130,7 +2136,7 @@
       "raw": {
         "source": "supercombo",
         "moveName": "Yoga Sunburst",
-        "plnCmd": "214214",
+        "plnCmd": "214214[K]",
         "startup": 71,
         "active": null,
         "recovery": 58,
@@ -2140,7 +2146,7 @@
         "moveType": "super",
         "section": "Supers",
         "sourceName": "Yoga Sunburst",
-        "sourceInput": "214214",
+        "sourceInput": "214214[K]",
         "cancelText": "-"
       },
       "nameZh": "瑜伽日炎"
@@ -2159,7 +2165,7 @@
         "type": "hard",
         "advantage": 19
       },
-      "notes": "Available at 25% HP or below; cinematic time regenerates ~2.4 Drive bars for Dhalsim; 2f startup when canceled from 63214P",
+      "notes": "Cinematic time regenerates ~2 Drive bars for Dhalsim; 2f startup when canceled from 63214P; *Self-hitstop does not occur until 3rd active frame on block (incorrectly appears to have 7 active frames and 20f blockstun)",
       "raw": {
         "source": "supercombo",
         "moveName": "Merciless Yoga",
@@ -2181,5 +2187,5 @@
       "nameZh": "无情瑜伽"
     }
   ],
-  "lastUpdated": "2026-03-19"
+  "lastUpdated": "2026-12-18"
 }

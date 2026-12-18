@@ -96,13 +96,13 @@
       "active": "3",
       "recovery": "17(20)",
       "onBlock": "+1(+3)",
-      "onHit": "+4(+6)",
+      "onHit": "+5(+7)",
       "category": "normal",
       "cancels": [
         "Super",
         "Drive Rush"
       ],
-      "notes": "Slow advancing poke with good hitbox priority; 3f extra recovery on whiff/armor; can be spaced for better frame advantage; can be hitconfirmed into Super; slams airborne opponents down into limited juggle OTG state (higher bounce on Punish Counter allows more juggle follow-ups); extends a hurtbox 1f before active that is vulnerable to projectiles",
+      "notes": "Slow advancing poke with good hitbox priority; 3f extra recovery on whiff/armor; can be spaced for better frame advantage (but gains no links at this range due to pushback); can be hitconfirmed into Super; slams airborne opponents down into limited juggle OTG state (higher bounce on Punish Counter allows more juggle follow-ups); extends a hurtbox 1f before active that is vulnerable to projectiles",
       "raw": {
         "source": "supercombo",
         "moveName": "Stand HP",
@@ -111,13 +111,13 @@
         "active": 3,
         "recovery": 20,
         "onBlock": 1,
-        "onHit": 4,
+        "onHit": 5,
         "dmg": 1000,
         "total": 41,
         "moveType": "normal",
         "section": "Normals and Target Combos",
         "blockstun": 21,
-        "hitstun": 24,
+        "hitstun": 25,
         "sourceName": "Stand HP",
         "sourceInput": "5HP",
         "cancelText": "SA"
@@ -388,7 +388,7 @@
         "Super",
         "Drive Rush"
       ],
-      "notes": "Solid cancelable low poke; DR cancel is delayed until after active frames; extends a wide hurtbox through the first 9 recovery frames before starting to recede; Range: 1.482",
+      "notes": "Solid cancelable low poke; DR cancel is delayed until after active frames; extends a wide hurtbox through the first 9 recovery frames before starting to recede",
       "raw": {
         "source": "supercombo",
         "moveName": "Crouch MK",
@@ -419,6 +419,7 @@
       "recovery": "26",
       "onBlock": "-12",
       "onHit": "KD +29",
+      "onPunishCounter": "HKD +45",
       "category": "normal",
       "knockdown": {
         "type": "soft",
@@ -719,6 +720,7 @@
       "recovery": "23",
       "onBlock": "-15(-6)",
       "onHit": "KD +25(+34)",
+      "onPunishCounter": "HKD +41(+50)",
       "category": "normal",
       "knockdown": {
         "type": "soft",
@@ -848,12 +850,13 @@
       "recovery": "23",
       "onBlock": "-",
       "onHit": "KD +21",
+      "onPunishCounter": "HKD +21",
       "category": "throw",
       "knockdown": {
         "type": "soft",
         "advantage": 21
       },
-      "notes": "Can dash for auto-timed +2 corner throw loop, or walk for manual timing (better for baiting throw tech); a successful Throw Escape builds 1 Drive bar and 1000 Super gauge (10% bar); Throw Escape is awarded to a random player if input simultaneously",
+      "notes": "Can dash for auto-timed +2 corner throw loop, or walk for manual timing (better for baiting throw tech); a successful Throw Escape builds 0.5 Drive bars for the defender; Throw Escape is awarded to a random player if input simultaneously",
       "raw": {
         "source": "supercombo",
         "moveName": "Deadly Throw",
@@ -882,12 +885,13 @@
       "recovery": "23",
       "onBlock": "-",
       "onHit": "KD +18",
+      "onPunishCounter": "HKD +18",
       "category": "throw",
       "knockdown": {
         "type": "soft",
         "advantage": 18
       },
-      "notes": "Side switches; can Drive Rush for oki after throwing opponent into corner (DR~5MP is auto-timed for tick throw or combo), or pressure with ranged normals (no real midscreen oki); a successful Throw Escape builds 1 Drive bar and 1000 Super gauge (10% bar); Throw Escape is awarded to a random player if input simultaneously",
+      "notes": "Side switches; can Drive Rush for oki after throwing opponent into corner (DR~5MP is auto-timed for tick throw or combo), or pressure with ranged normals (no real midscreen oki); a successful Throw Escape builds 0.5 Drive bars for the defender; Throw Escape is awarded to a random player if input simultaneously",
       "raw": {
         "source": "supercombo",
         "moveName": "Death Tower",
@@ -955,7 +959,7 @@
         "type": "soft",
         "advantage": 23
       },
-      "notes": "Performed by holding 6HPHK on wakeup; 5f extra recovery on hit; does not have any screen freeze; see Drive Reversal.",
+      "notes": "Performed by inputting 6HPHK during blockstun; 5f extra recovery on hit; freezes the screen for 4f during startup; see Drive Reversal.",
       "raw": {
         "source": "supercombo",
         "moveName": "Hell Drive (Block)",
@@ -1065,8 +1069,40 @@
       "nameZh": "斗气冲锋取消"
     },
     {
+      "name": "214P Detonation",
+      "input": "214P Detonation",
+      "damage": "500",
+      "startup": "300",
+      "active": "1",
+      "recovery": "-",
+      "onBlock": "-",
+      "onHit": "KD",
+      "category": "special",
+      "knockdown": {
+        "type": "soft",
+        "advantage": 25
+      },
+      "notes": "Projectile hitbox (can be avoided with projectile invuln moves, including some with upper-body invuln); Mine dissipates if Bison is hit; explosion happens automatically 300f after a mine has been planted by the 2nd hit of Backfist Combo; also triggered by Psycho Crusher, Backfist Combo, and Devil Reverse on hit/block (only Backfist Combo triggers the detonation on Perfect Parry); explosion puts opponent into free juggle state or maintains existing juggle state; performing Forward Taunt causes Bison to start a countdown to trigger the explosion; explosion only counts as a hit for damage scaling when the timer expires (not when automatically activated from a special move); deals increased Drive Damage on block (5000) if detonated with Backfist Combo or Devil Reverse; can be absorbed by armor but cannot be countered with moves like Arjun 22HK or Ingrid 22KK that otherwise absorb projectiles",
+      "raw": {
+        "source": "supercombo",
+        "moveName": "214P Detonation",
+        "plnCmd": "214P Detonation",
+        "startup": 300,
+        "active": 1,
+        "recovery": null,
+        "onBlock": null,
+        "onHit": null,
+        "dmg": 500,
+        "moveType": "special",
+        "section": "Specials",
+        "sourceName": "214P Detonation",
+        "sourceInput": "214P Detonation",
+        "cancelText": "-"
+      }
+    },
+    {
       "name": "Psycho Crusher Attack",
-      "input": "6LP",
+      "input": "[4]6LP",
       "damage": "1200",
       "startup": "14",
       "active": "16",
@@ -1081,11 +1117,11 @@
         "type": "soft",
         "advantage": 24
       },
-      "notes": "45f charge time (charge lasts 8f after releasing back direction, and must be holding forward when LP is input); strike hitbox surrounded by a 1-hit projectile clash hitbox on frames 14-29; detonates Psycho Mine on hit/block (does not trigger on Perfect Parry); puts opponent into limited juggle state (cancel into SA3 connects before Psycho Mine explodes); KD advantage depends on spacing (+41 close range, +42 most mid ranges, +39 on last active frame); useful pressure tool after Backfist Combo due to its block advantage, but is susceptible to Perfect Parry; when Perfect Parried, Bison will usually be airborne as the opponent punishes",
+      "notes": "45f charge time (charge lasts 8f after releasing back direction, and must be holding forward when LP is input); 1-hit projectile clash hitbox on frames 14-29",
       "raw": {
         "source": "supercombo",
         "moveName": "Psycho Crusher Attack",
-        "plnCmd": "6LP",
+        "plnCmd": "[4]6LP",
         "startup": 14,
         "active": 16,
         "recovery": 24,
@@ -1097,14 +1133,14 @@
         "section": "Specials",
         "blockstun": 20,
         "sourceName": "Psycho Crusher Attack",
-        "sourceInput": "6LP",
+        "sourceInput": "[4]6LP",
         "cancelText": "SA3"
       },
       "nameZh": "精神粉碎击"
     },
     {
       "name": "Psycho Crusher Attack",
-      "input": "6MP",
+      "input": "[4]6MP",
       "damage": "1400",
       "startup": "20",
       "active": "16",
@@ -1119,11 +1155,11 @@
         "type": "soft",
         "advantage": 24
       },
-      "notes": "45f charge time (charge lasts 8f after releasing back direction, and must be holding forward when MP is input); strike hitbox surrounded by a 1-hit projectile clash hitbox on frames 20-35; detonates Psycho Mine on hit/block (does not trigger on Perfect Parry); puts opponent into limited juggle state (cancel into SA3 connects before Psycho Mine explodes); KD advantage depends on spacing (+41 close range, +42 most mid ranges, +39 on last active frame); useful pressure tool after Backfist Combo due to its block advantage, but is susceptible to Perfect Parry; when Perfect Parried, Bison will usually be airborne as the opponent punishes",
+      "notes": "45f charge time (charge lasts 8f after releasing back direction, and must be holding forward when MP is input); 1-hit projectile clash hitbox on frames 20-35",
       "raw": {
         "source": "supercombo",
         "moveName": "Psycho Crusher Attack",
-        "plnCmd": "6MP",
+        "plnCmd": "[4]6MP",
         "startup": 20,
         "active": 16,
         "recovery": 24,
@@ -1135,14 +1171,52 @@
         "section": "Specials",
         "blockstun": 20,
         "sourceName": "Psycho Crusher Attack",
-        "sourceInput": "6MP",
+        "sourceInput": "[4]6MP",
         "cancelText": "SA3"
       },
       "nameZh": "精神粉碎击"
     },
     {
+      "name": "Psycho Hammer",
+      "input": "[4]6HP",
+      "damage": "1600",
+      "startup": "24",
+      "active": "26",
+      "recovery": "24",
+      "onBlock": "-23(+2)",
+      "onHit": "KD +14(+39)",
+      "category": "special",
+      "cancels": [
+        "SA3"
+      ],
+      "knockdown": {
+        "type": "soft",
+        "advantage": 14
+      },
+      "notes": "45f charge time (charge lasts 8f after releasing back direction, and must be holding forward when HP is input); 1-hit projectile clash hitbox on frames 24-49",
+      "raw": {
+        "source": "supercombo",
+        "moveName": "Psycho Hammer",
+        "plnCmd": "[4]6HP",
+        "startup": 24,
+        "active": 26,
+        "recovery": 24,
+        "onBlock": -23,
+        "onHit": null,
+        "dmg": 1600,
+        "total": 73,
+        "moveType": "special",
+        "section": "Specials",
+        "blockstun": 27,
+        "sourceName": "Psycho Hammer",
+        "sourceInput": "[4]6HP",
+        "cancelText": "SA3"
+      },
+      "nameZh": "精神战锤"
+    },
+    {
       "name": "Psycho Crusher Attack",
-      "input": "6PP",
+      "input": "[4]6PP",
       "damage": "400x2,500 (1300)",
       "startup": "16",
       "active": "7,6,3",
@@ -1158,11 +1232,11 @@
         "type": "soft",
         "advantage": 35
       },
-      "notes": "45f charge time (charge lasts 8f after releasing back direction, and must be holding forward when PP is input); strike hitbox (no projectile clash since Bison has full projectile invuln); detonates Psycho Mine on hit/block (does not trigger on Perfect Parry); launches opponent high into a limited juggle state, followed by an OTG bounce; when juggling late on these OTG bounce frames, an extra 10% Immediate Scaling is applied to the follow-ups (but an earlier juggle has no extra scaling); useful pressure tool after Backfist Combo due to its block advantage, but is susceptible to Perfect Parry; when Perfect Parried, Bison will usually be airborne as the opponent punishes; POSSIBLE BUG: on a high airborne connect, the automatic follow-up will not trigger, but explosion still occurs; however, the opponent is still considered to have a Psycho Mine on their body which can be detonated again",
+      "notes": "45f charge time (charge lasts 8f after releasing back direction, and must be holding forward when PP is input); cancel into SA2 does not combo",
       "raw": {
         "source": "supercombo",
         "moveName": "Psycho Crusher Attack",
-        "plnCmd": "6PP",
+        "plnCmd": "[4]6PP",
         "startup": 16,
         "active": 16,
         "recovery": 20,
@@ -1174,7 +1248,7 @@
         "section": "Specials",
         "blockstun": 33,
         "sourceName": "Psycho Crusher Attack",
-        "sourceInput": "6PP",
+        "sourceInput": "[4]6PP",
         "cancelText": "SA2* SA3"
       },
       "nameZh": "精神粉碎击"
@@ -1345,7 +1419,7 @@
         "type": "soft",
         "advantage": 21
       },
-      "notes": "Detonates Psycho Mine on hit/block; Mine detonation does not count as a hit for damage scaling; puts opponent into limited juggle state; sets up auto-timed safe jump vs. grounded or low-height opponents; 2nd hit triggers Mine detonation even on Perfect Parry (punishable 5f gap before explosion hits); lets Bison maintain pressure on block; can be timed to plant another Psycho Mine if the previous one detonates during this attack's hitstun",
+      "notes": "Plants Psycho Mine onto opponent on 2nd hit (detonates after 300f or when another Backfist Combo, Psycho Crusher, or Devil Reverse connects); useful ender for many juggles (higher KD advantage in high-connect juggles); 3f extra recovery on hit",
       "raw": {
         "source": "supercombo",
         "moveName": "Backfist Combo",
@@ -1384,7 +1458,7 @@
         "type": "soft",
         "advantage": 20
       },
-      "notes": "Detonates Psycho Mine on hit/block; Mine detonation does not count as a hit for damage scaling; puts opponent into limited juggle state; sets up auto-timed safe jump vs. grounded or low-height opponents; 2nd hit triggers Mine detonation even on Perfect Parry (punishable 5f gap before explosion hits); lets Bison maintain pressure on block; can be timed to plant another Psycho Mine if the previous one detonates during this attack's hitstun",
+      "notes": "Plants Psycho Mine onto opponent on 2nd hit (detonates after 300f or when another Backfist Combo, Psycho Crusher, or Devil Reverse connects); useful ender for some juggles (higher KD advantage in high-connect juggles); +23 KD Advantage sets up a dash into strike/throw mixup, or a perfectly meaty 6HP (+5 oH / -1 oB); 3f extra recovery on hit",
       "raw": {
         "source": "supercombo",
         "moveName": "Backfist Combo",
@@ -1423,7 +1497,7 @@
         "type": "soft",
         "advantage": 31
       },
-      "notes": "Detonates Psycho Mine on hit/block; Mine detonation does not count as a hit for damage scaling; puts opponent into limited juggle state that allows follow-up juggles (but loses the safe jump from the LP/MP version); 2nd hit triggers Mine detonation even on Perfect Parry (punishable 5f gap before explosion hits); lets Bison maintain pressure on block; can be timed to plant another Psycho Mine if the previous one detonates during this attack's hitstun; POSSIBLE BUG: builds more Super gauge when comboed into compared to raw connect",
+      "notes": "Plants Psycho Mine onto opponent on 2nd hit (detonates after 300f or when another Backfist Combo, Psycho Crusher, or Devil Reverse connects); useful ender for some juggles (higher KD advantage in high-connect juggles); Potential Bug: builds more Super gauge on hit when comboed into (denoted with [] in data)",
       "raw": {
         "source": "supercombo",
         "moveName": "Backfist Combo",
@@ -1463,7 +1537,7 @@
         "type": "soft",
         "advantage": 24
       },
-      "notes": "Detonates Psycho Mine on hit/block; Mine detonation does not count as a hit for damage scaling; launches opponent into a limited juggle state that allows follow-up juggles; 3rd hit triggers Mine detonation even on Perfect Parry (punishable 5f gap before explosion hits); does not let Bison maintain block pressure like the meterless versions; can be timed to plant another Psycho Mine if the previous one detonates during this attack's hitstun",
+      "notes": "Plants Psycho Mine onto opponent on 2nd hit (detonates after 300f or when another Backfist Combo, Psycho Crusher, or Devil Reverse connects); puts opponent into limited juggle OTG state on hit; useful ender for some juggles (higher KD advantage in high-connect juggles)",
       "raw": {
         "source": "supercombo",
         "moveName": "Backfist Combo",
@@ -1486,7 +1560,7 @@
     },
     {
       "name": "Shadow Rise",
-      "input": "8K",
+      "input": "[2]8K",
       "damage": "-",
       "startup": "18~46",
       "active": "-",
@@ -1498,7 +1572,7 @@
       "raw": {
         "source": "supercombo",
         "moveName": "Shadow Rise",
-        "plnCmd": "8K",
+        "plnCmd": "[2]8K",
         "startup": 18,
         "active": null,
         "recovery": 26,
@@ -1508,26 +1582,26 @@
         "moveType": "special",
         "section": "Specials",
         "sourceName": "Shadow Rise",
-        "sourceInput": "8K",
+        "sourceInput": "[2]8K",
         "cancelText": "-"
       },
       "nameZh": "暗影升起"
     },
     {
       "name": "Shadow Rise",
-      "input": "8KK",
+      "input": "[2]8KK",
       "damage": "-",
-      "startup": "16~42",
+      "startup": "16~47",
       "active": "-",
       "recovery": "5 land",
       "onBlock": "-",
       "onHit": "-",
       "category": "special",
-      "notes": "40f charge time (charge lasts 10f after releasing down direction); automatically tracks opponent's location; follow-ups will become their respective OD versions without spending additional Drive gauge; Bison is in a crouching state on the final landing recovery frame",
+      "notes": "40f charge time (charge lasts 10f after releasing down direction); automatically tracks opponent's location; horizontal travel speed depends on distance from opponent (much faster than HK Shadow Rise when used from longer ranges); follow-ups will become their respective OD versions without spending additional Drive gauge; Bison is in a crouching state on the final landing recovery frame",
       "raw": {
         "source": "supercombo",
         "moveName": "Shadow Rise",
-        "plnCmd": "8KK",
+        "plnCmd": "[2]8KK",
         "startup": 16,
         "active": null,
         "recovery": 5,
@@ -1537,14 +1611,14 @@
         "moveType": "special",
         "section": "Specials",
         "sourceName": "Shadow Rise",
-        "sourceInput": "8KK",
+        "sourceInput": "[2]8KK",
         "cancelText": "-"
       },
       "nameZh": "暗影升起"
     },
     {
       "name": "Devil Reverse",
-      "input": "8K~P",
+      "input": "[2]8K~P",
       "damage": "800",
       "startup": "18+16",
       "active": "until land",
@@ -1556,11 +1630,11 @@
         "type": "soft",
         "advantage": 35
       },
-      "notes": "Detonates Psycho Mine on hit/block (does not trigger on Perfect Parry); can be steered left/right; cannot hit cross-up (but will turn around if Punch is input behind the opponent); gives great advantage on block or a juggle on hit (follow-ups possible in the corner); Bison is in a crouching state during landing recovery; extends a wide full-body hurtbox forward on frame 9~ and a forward/downward hurtbox on the arms while active (easy to anti-air)",
+      "notes": "Can be steered left/right; cannot hit cross-up (but will turn around if Punch is input behind the opponent); puts opponent into limited juggle state; gives good advantage on block; final landing recovery frame is in a crouching state; extends a wide full-body hurtbox forward on frame 9~ and a forward/downward hurtbox on the arms while active (easy to anti-air)",
       "raw": {
         "source": "supercombo",
         "moveName": "Devil Reverse",
-        "plnCmd": "8K~P",
+        "plnCmd": "[2]8K~P",
         "startup": 18,
         "active": null,
         "recovery": 10,
@@ -1570,14 +1644,14 @@
         "moveType": "special",
         "section": "Specials",
         "sourceName": "Devil Reverse",
-        "sourceInput": "8K~P",
+        "sourceInput": "[2]8K~P",
         "cancelText": "-"
       },
       "nameZh": "恶魔反转"
     },
     {
       "name": "Devil Reverse",
-      "input": "8KK~P or 8K~PP",
+      "input": "[2]8KK~P or [2]8K~PP",
       "damage": "700x2 (1400)",
       "startup": "16+21",
       "active": "until land",
@@ -1589,11 +1663,11 @@
         "type": "soft",
         "advantage": 35
       },
-      "notes": "Detonates Psycho Mine on hit/block (does not trigger on Perfect Parry); can be steered left/right; cannot hit cross-up (but will turn around if Punch is input behind the opponent); gives great advantage on block or a juggle on hit (follow-ups possible in the corner); Bison is in a crouching state during landing recovery; does not extend a wide hurtbox like the meterless version, making it better for approaching",
+      "notes": "2 hits; can be steered left/right; cannot hit cross-up (but will turn around if Punch is input behind the opponent); 5f extra landing recovery on whiff; puts opponent into limited juggle state; gives good advantage on block; on whiff, final landing recovery frame is in a crouching state; on hit/block, all landing recovery frames are in a crouching state; does not extend a wide hurtbox like the meterless version, making it better for approaching",
       "raw": {
         "source": "supercombo",
         "moveName": "Devil Reverse",
-        "plnCmd": "8KK~P or 8K~PP",
+        "plnCmd": "[2]8KK~P or [2]8K~PP",
         "startup": 16,
         "active": null,
         "recovery": 10,
@@ -1603,26 +1677,27 @@
         "moveType": "special",
         "section": "Specials",
         "sourceName": "Devil Reverse",
-        "sourceInput": "8KK~P or 8K~PP",
+        "sourceInput": "[2]8KK~P or [2]8K~PP",
         "cancelText": "-"
       },
       "nameZh": "恶魔反转"
     },
     {
       "name": "Head Press",
-      "input": "8K~K",
+      "input": "[2]8K~K",
       "damage": "800",
       "startup": "18+15",
       "active": "until land",
       "recovery": "26 land",
       "onBlock": "-39(-38)",
       "onHit": "-29(-23)",
+      "onPunishCounter": "HKD +13(+15)",
       "category": "special",
       "notes": "Bounces off opponent's head on hit/block/armor (can steer left/right after bounce); can hit cross-up; Hard Knockdown on Punish Counter; puts airborne opponents into limited juggle OTG state; Bison can auto-correct to face the opponent before descending; good hitbox and delayed descent makes it tricky to anti-air; drops straight to the ground on Perfect Parry (no follow-up possible)",
       "raw": {
         "source": "supercombo",
         "moveName": "Head Press",
-        "plnCmd": "8K~K",
+        "plnCmd": "[2]8K~K",
         "startup": 18,
         "active": null,
         "recovery": 26,
@@ -1632,30 +1707,30 @@
         "moveType": "special",
         "section": "Specials",
         "sourceName": "Head Press",
-        "sourceInput": "8K~K",
+        "sourceInput": "[2]8K~K",
         "cancelText": "-"
       },
       "nameZh": "头部重压"
     },
     {
       "name": "Head Press",
-      "input": "8KK~K or 8K~KK",
+      "input": "[2]8KK~K or [2]8K~KK",
       "damage": "2000(1200)",
       "startup": "16+15",
       "active": "until land",
       "recovery": "12 land",
-      "onBlock": "+4(+7)",
+      "onBlock": "+4(+9)",
       "onHit": "HKD +27",
       "category": "special",
       "knockdown": {
         "type": "hard",
         "advantage": 27
       },
-      "notes": "Can also be input after meterless Shadow Rise; transitions to cinematic follow-up on grounded hit (causing Psycho Mine to disappear); lands near opponent on block (does not bounce like meterless version); puts airborne opponents into limited juggle OTG state, dealing 800 less damage",
+      "notes": "Can also be input after meterless Shadow Rise; transitions to cinematic follow-up on grounded hit (causing Psycho Mine to disappear); lands near opponent on block (does not bounce like meterless version); puts airborne opponents into limited juggle OTG state, dealing 800 less damage; can get better block advantage by inputting as late as possible before landing",
       "raw": {
         "source": "supercombo",
         "moveName": "Head Press",
-        "plnCmd": "8KK~K or 8K~KK",
+        "plnCmd": "[2]8KK~K or [2]8K~KK",
         "startup": 16,
         "active": null,
         "recovery": 12,
@@ -1665,14 +1740,14 @@
         "moveType": "special",
         "section": "Specials",
         "sourceName": "Head Press",
-        "sourceInput": "8KK~K or 8K~KK",
+        "sourceInput": "[2]8KK~K or [2]8K~KK",
         "cancelText": "-"
       },
       "nameZh": "头部重压"
     },
     {
       "name": "Somersault Skull Diver",
-      "input": "8K~K~P",
+      "input": "[2]8K~K~P",
       "damage": "800",
       "startup": "12",
       "active": "10",
@@ -1684,7 +1759,7 @@
       "raw": {
         "source": "supercombo",
         "moveName": "Somersault Skull Diver",
-        "plnCmd": "8K~K~P",
+        "plnCmd": "[2]8K~K~P",
         "startup": 12,
         "active": 10,
         "recovery": 10,
@@ -1697,7 +1772,7 @@
         "blockstun": 23,
         "hitstun": 28,
         "sourceName": "Somersault Skull Diver",
-        "sourceInput": "8K~K~P",
+        "sourceInput": "[2]8K~K~P",
         "cancelText": "-"
       },
       "nameZh": "空翻骷髅俯冲"
@@ -1712,7 +1787,7 @@
       "onBlock": "-",
       "onHit": "-",
       "category": "special",
-      "notes": "Shin Bison only (requires detonating Psycho Mine with Forward Taunt); 6PPP appears behind opponent unless fully cornered, and 4PPP appears directly in front of the opponent (close enough to throw or confirm 2 light normals); 4PPP teleports backward 1.50 units; 4KKK teleports backward 2.50 units; can be canceled into from normals, allowing it to dodge Drive Reversal or Drive Impact and potentially punish (-5 on immediate Teleport cancel vs. immediate Drive Reversal; distance varies by opponent)",
+      "notes": "Shin Bison only (requires detonating Psycho Mine with Forward Taunt); 6PPP appears behind opponent unless fully cornered, and 4PPP appears directly in front of the opponent (close enough to throw or confirm 2 light normals); 4PPP teleports backward 1.50 units; 4KKK teleports backward 2.50 units; Modern controls can only access the PPP versions; can be canceled into from normals, allowing it to dodge Drive Reversal or Drive Impact and potentially punish (-5 on immediate Teleport cancel vs. immediate Drive Reversal; distance varies by opponent)",
       "raw": {
         "source": "supercombo",
         "moveName": "Bison Warp",
@@ -1850,7 +1925,7 @@
         "type": "hard",
         "advantage": 15
       },
-      "notes": "Travels slightly under 1/2 screen making it a viable projectile counter; available at 25% HP or below; opponent cannot jump out after Super freeze to escape chip damage; cinematic time regenerates ~2.2 Drive bars for M. Bison; causes planted Psycho Mine to disappear; only 5f startup when canceled from special moves",
+      "notes": "Travels slightly under 1/2 screen making it a viable projectile counter; opponent cannot jump out after Super freeze to escape chip damage; cinematic time regenerates ~2 Drive bars for M. Bison; causes planted Psycho Mine to disappear; only 5f startup when canceled from special moves",
       "raw": {
         "source": "supercombo",
         "moveName": "Unlimited Psycho Crusher",
@@ -1907,5 +1982,5 @@
       "nameZh": "终极精神粉碎"
     }
   ],
-  "lastUpdated": "2026-03-19"
+  "lastUpdated": "2026-12-18"
 }

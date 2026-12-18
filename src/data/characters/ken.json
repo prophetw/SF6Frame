@@ -173,10 +173,11 @@
       "onHit": "+3",
       "category": "normal",
       "cancels": [
+        "Super",
         "Target Combo",
         "Drive Rush"
       ],
-      "notes": "Has good forward movement; whiffs on crouching opponents at farther ranges unless they extend a vertical hurtbox; hitconfirmable Target Combo follow-up makes it strong in neutral; front leg hurtbox is raised on frames 4-15, allowing it to dodge some low attacks",
+      "notes": "Has good forward movement; whiffs on crouching opponents at farther ranges unless they extend a vertical hurtbox; hitconfirmable Target Combo follow-up makes it strong in neutral; Super is much harder to hitconfirm but can buffer into a safe SA2 in neutral; front leg hurtbox is raised on frames 4-15, allowing it to dodge some low attacks",
       "raw": {
         "source": "supercombo",
         "moveName": "Stand MK",
@@ -194,7 +195,7 @@
         "hitstun": 26,
         "sourceName": "Stand MK",
         "sourceInput": "5MK",
-        "cancelText": "TC"
+        "cancelText": "SA TC"
       },
       "nameZh": "站立中脚"
     },
@@ -271,19 +272,19 @@
     {
       "name": "Crouch MP",
       "input": "2MP",
-      "damage": "700",
+      "damage": "600",
       "startup": "6",
       "active": "3",
       "recovery": "14(16)",
       "onBlock": "0",
-      "onHit": "+3",
+      "onHit": "+5",
       "category": "normal",
       "cancels": [
         "Special",
         "Super",
         "Drive Rush"
       ],
-      "notes": "Good buffer tool and great for pressure out of Drive Rush; Run~Stop cancel: -8/-11; 2f extra recovery on whiff and extends a wider hurtbox until the end of recovery; topmost hurtbox on frames 1-8 is vulnerable only to aerial strikes (preventing its use as an anti-air)",
+      "notes": "Good buffer tool and great for pressure out of Drive Rush; Run~Stop cancel: -6/-11; 2f extra recovery on whiff and extends a wider hurtbox until the end of recovery; topmost hurtbox on frames 1-8 is vulnerable only to aerial strikes (preventing its use as an anti-air); strong combo tool that can link to 5MP at point blank range; strong counter-poke that can link to 2MK on counter-hit",
       "raw": {
         "source": "supercombo",
         "moveName": "Crouch MP",
@@ -292,13 +293,13 @@
         "active": 3,
         "recovery": 16,
         "onBlock": 0,
-        "onHit": 3,
-        "dmg": 700,
+        "onHit": 5,
+        "dmg": 600,
         "total": 24,
         "moveType": "normal",
         "section": "Normals and Target Combos",
         "blockstun": 17,
-        "hitstun": 20,
+        "hitstun": 22,
         "sourceName": "Crouch MP",
         "sourceInput": "2MP",
         "cancelText": "Sp SA"
@@ -312,7 +313,7 @@
       "startup": "8",
       "active": "4",
       "recovery": "24",
-      "onBlock": "-10",
+      "onBlock": "-7",
       "onHit": "+3",
       "category": "normal",
       "cancels": [
@@ -320,7 +321,7 @@
         "Super",
         "Drive Rush"
       ],
-      "notes": "Forces stand; decent anti-air (cannot hit cross-up); only first 2 active frames are cancelable; Run~Stop cancel: +3/-10",
+      "notes": "Forces stand; decent anti-air (cannot hit cross-up); only first 2 active frames are cancelable; cancel into 236HK on block leaves a 5f gap and is DI-safe; Run~Stop cancel: +3/-7",
       "raw": {
         "source": "supercombo",
         "moveName": "Crouch HP",
@@ -328,13 +329,13 @@
         "startup": 8,
         "active": 4,
         "recovery": 24,
-        "onBlock": -10,
+        "onBlock": -7,
         "onHit": 3,
         "dmg": 800,
         "total": 35,
         "moveType": "normal",
         "section": "Normals and Target Combos",
-        "blockstun": 18,
+        "blockstun": 21,
         "hitstun": 31,
         "sourceName": "Crouch HP",
         "sourceInput": "2HP",
@@ -393,7 +394,7 @@
         "Super",
         "Drive Rush"
       ],
-      "notes": "Run~Stop cancel: -8/-12; Range: 1.46; DR cancel is delayed until after active frames",
+      "notes": "Run~Stop cancel: -8/-12; DR cancel is delayed until after active frames",
       "raw": {
         "source": "supercombo",
         "moveName": "Crouch MK",
@@ -424,6 +425,7 @@
       "recovery": "24(27)",
       "onBlock": "-10",
       "onHit": "KD +40",
+      "onPunishCounter": "HKD +47",
       "category": "normal",
       "knockdown": {
         "type": "soft",
@@ -583,7 +585,7 @@
     },
     {
       "name": "Jump MK",
-      "input": "j.mK",
+      "input": "j.MK",
       "damage": "500",
       "startup": "7",
       "active": "6",
@@ -595,7 +597,7 @@
       "raw": {
         "source": "supercombo",
         "moveName": "Jump MK",
-        "plnCmd": "j.mK",
+        "plnCmd": "j.MK",
         "startup": 7,
         "active": 6,
         "recovery": 3,
@@ -608,14 +610,14 @@
         "blockstun": 14,
         "hitstun": 18,
         "sourceName": "Jump MK",
-        "sourceInput": "j.mK",
+        "sourceInput": "j.MK",
         "cancelText": "-"
       },
       "nameZh": "跳跃中脚"
     },
     {
-      "name": "Jump HK",
-      "input": "7HK or 9HK",
+      "name": "j.HK",
+      "input": "j.HK",
       "damage": "800",
       "startup": "10",
       "active": "7",
@@ -626,8 +628,8 @@
       "notes": "Great horizontal range for a jump-in; lower body projectile invuln 10-19f except around attack hitbox (cannot be used to avoid the 2nd hit of JP's OD Amnesia bombs)",
       "raw": {
         "source": "supercombo",
-        "moveName": "Jump HK",
-        "plnCmd": "7HK or 9HK",
+        "moveName": "j.HK",
+        "plnCmd": "j.HK",
         "startup": 10,
         "active": 7,
         "recovery": 3,
@@ -639,11 +641,10 @@
         "section": "Normals and Target Combos",
         "blockstun": 17,
         "hitstun": 21,
-        "sourceName": "Jump HK",
-        "sourceInput": "7HK or 9HK",
+        "sourceName": "j.HK",
+        "sourceInput": "j.HK",
         "cancelText": "-"
-      },
-      "nameZh": "跳跃重脚"
+      }
     },
     {
       "name": "Neutral Jump HK",
@@ -694,13 +695,7 @@
       ],
       "knockdown": {
         "type": "soft",
-        "advantage": 28,
-        "alternativeAdvantages": [
-          {
-            "condition": "奋迅脚急停",
-            "advantage": 30
-          }
-        ]
+        "advantage": 28
       },
       "notes": "Puts opponent into limited juggle state; Run~Stop cancel: KD+30/-12",
       "raw": {
@@ -806,12 +801,13 @@
       "recovery": "23",
       "onBlock": "-",
       "onHit": "KD +20",
+      "onPunishCounter": "HKD +20",
       "category": "throw",
       "knockdown": {
         "type": "soft",
         "advantage": 20
       },
-      "notes": "Can walk forward for a corner throw loop with 1f timing vs. standard size characters (2f vs. Marisa, 3f vs. Blanka/E.Honda, 4f vs. Zangief); can also Drive Rush for easy manual timing (can whiff DR~5LP to bait 5f reversals, but is punished by reversal 4f lights); only +1 after forward dash (can pressure with jabs, but throw loses to 4f); can use Drive Rush meaty normals after a midscreen throw; a successful Throw Escape builds 1 Drive bar and 1000 Super gauge (10% bar); Throw Escape is awarded to a random player if input simultaneously",
+      "notes": "Can walk forward for a corner throw loop with 1f timing vs. standard size characters (2f vs. Marisa, 3f vs. Blanka/E.Honda, 4f vs. Zangief); can also Drive Rush for easy manual timing (can whiff DR~5LP to bait 5f reversals, but is punished by reversal 4f lights); only +1 after forward dash (can pressure with jabs, but throw loses to 4f); can use Drive Rush meaty normals after a midscreen throw; a successful Throw Escape builds 0.5 Drive bars for the defender; Throw Escape is awarded to a random player if input simultaneously",
       "raw": {
         "source": "supercombo",
         "moveName": "Knee Strikes",
@@ -840,12 +836,13 @@
       "recovery": "23",
       "onBlock": "-",
       "onHit": "KD +6",
+      "onPunishCounter": "HKD +6",
       "category": "throw",
       "knockdown": {
         "type": "soft",
         "advantage": 6
       },
-      "notes": "Side switches, has great corner carry; does not allow throw/strike oki after back throwing opponent into corner; a successful Throw Escape builds 1 Drive bar and 1000 Super gauge (10% bar); Throw Escape is awarded to a random player if input simultaneously",
+      "notes": "Side switches, has great corner carry; does not allow throw/strike oki after back throwing opponent into corner; a successful Throw Escape builds 0.5 Drive bars for the defender; Throw Escape is awarded to a random player if input simultaneously",
       "raw": {
         "source": "supercombo",
         "moveName": "Hell Wheel",
@@ -913,7 +910,7 @@
         "type": "soft",
         "advantage": 23
       },
-      "notes": "Performed by holding 6HPHK on wakeup; 5f extra recovery on hit; does not have any screen freeze; see Drive Reversal.",
+      "notes": "Performed by inputting 6HPHK during blockstun; 5f extra recovery on hit; freezes the screen for 4f during startup; see Drive Reversal.",
       "raw": {
         "source": "supercombo",
         "moveName": "Lightning Crack (Block)",
@@ -1742,19 +1739,56 @@
       "nameZh": "迅雷脚"
     },
     {
+      "name": "Jinrai Kick",
+      "input": "236KK",
+      "damage": "600",
+      "startup": "13",
+      "active": "2",
+      "recovery": "25",
+      "onBlock": "-7",
+      "onHit": "-4",
+      "category": "special",
+      "cancels": [
+        "SA2",
+        "SA3"
+      ],
+      "notes": "Follow-up can be delayed up to 6f if input as late as possible (affecting frame trap and juggle opportunities); follow-ups can also be input on whiff",
+      "raw": {
+        "source": "supercombo",
+        "moveName": "Jinrai Kick",
+        "plnCmd": "236KK",
+        "startup": 13,
+        "active": 2,
+        "recovery": 25,
+        "onBlock": -7,
+        "onHit": -4,
+        "dmg": 600,
+        "total": 39,
+        "moveType": "special",
+        "section": "Specials",
+        "blockstun": 20,
+        "hitstun": 23,
+        "sourceName": "Jinrai Kick",
+        "sourceInput": "236KK",
+        "cancelText": "SA2 SA3"
+      },
+      "nameZh": "迅雷脚"
+    },
+    {
       "name": "Kazekama Shin Kick",
       "input": "236K~6LK",
-      "damage": "500",
+      "damage": "600",
       "startup": "6",
       "active": "4",
       "recovery": "19",
       "onBlock": "-5",
       "onHit": "+3",
+      "onPunishCounter": "HKD +32",
       "category": "special",
       "cancels": [
         "SA3"
       ],
-      "notes": "Follow-up can be input on hit/block/whiff; using 236MK~6LK will counter-hit any opponent button; causes a +28 knockdown on Counter-hit/Punish Counter (gives good oki but prevents follow-up links)",
+      "notes": "Follow-up can be input on hit/block/whiff; using 236MK~6LK will counter-hit any opponent button; causes a +32 Hard Knockdown on Counter-hit/Punish Counter (gives good oki but prevents follow-up links)",
       "raw": {
         "source": "supercombo",
         "moveName": "Kazekama Shin Kick",
@@ -1764,7 +1798,7 @@
         "recovery": 19,
         "onBlock": -5,
         "onHit": 3,
-        "dmg": 500,
+        "dmg": 600,
         "total": 28,
         "moveType": "special",
         "section": "Specials",
@@ -1773,6 +1807,42 @@
         "sourceName": "Kazekama Shin Kick",
         "sourceInput": "236K~6LK",
         "cancelText": "SA3"
+      },
+      "nameZh": "风镰胫击"
+    },
+    {
+      "name": "Kazekama Shin Kick",
+      "input": "236KK~6LK",
+      "damage": "500",
+      "startup": "6",
+      "active": "3",
+      "recovery": "20",
+      "onBlock": "-5",
+      "onHit": "+3",
+      "category": "special",
+      "cancels": [
+        "SA2",
+        "SA3"
+      ],
+      "notes": "Follow-up can be input on hit/block/whiff; +7 Punish Counter only possible if first hit whiffs; always a true blockstring even if delayed",
+      "raw": {
+        "source": "supercombo",
+        "moveName": "Kazekama Shin Kick",
+        "plnCmd": "236KK~6LK",
+        "startup": 6,
+        "active": 3,
+        "recovery": 20,
+        "onBlock": -5,
+        "onHit": 3,
+        "dmg": 500,
+        "total": 28,
+        "moveType": "special",
+        "section": "Specials",
+        "blockstun": 18,
+        "hitstun": 26,
+        "sourceName": "Kazekama Shin Kick",
+        "sourceInput": "236KK~6LK",
+        "cancelText": "SA2 SA3"
       },
       "nameZh": "风镰胫击"
     },
@@ -1808,6 +1878,42 @@
         "sourceName": "Gorai Axe Kick",
         "sourceInput": "236K~6MK",
         "cancelText": "SA3"
+      },
+      "nameZh": "轰雷斧脚"
+    },
+    {
+      "name": "Gorai Axe Kick",
+      "input": "236KK~6MK",
+      "damage": "1000",
+      "startup": "17",
+      "active": "3",
+      "recovery": "24",
+      "onBlock": "-7",
+      "onHit": "-3",
+      "category": "special",
+      "cancels": [
+        "SA2",
+        "SA3"
+      ],
+      "notes": "Follow-up can be input on hit/block/whiff; 4f gap between hits on block, good for setting up trade combos (up to 10f gap if delayed); causes OTG bounce vs. airborne opponents; lifts Ken's leg hurtbox on frames 5-18, allowing it to dodge some low attacks",
+      "raw": {
+        "source": "supercombo",
+        "moveName": "Gorai Axe Kick",
+        "plnCmd": "236KK~6MK",
+        "startup": 17,
+        "active": 3,
+        "recovery": 24,
+        "onBlock": -7,
+        "onHit": -3,
+        "dmg": 1000,
+        "total": 43,
+        "moveType": "special",
+        "section": "Specials",
+        "blockstun": 20,
+        "hitstun": 24,
+        "sourceName": "Gorai Axe Kick",
+        "sourceInput": "236KK~6MK",
+        "cancelText": "SA2 SA3"
       },
       "nameZh": "轰雷斧脚"
     },
@@ -1850,120 +1956,12 @@
       "nameZh": "闪火截击"
     },
     {
-      "name": "Jinrai Kick",
-      "input": "236KK",
-      "damage": "600",
-      "startup": "13",
-      "active": "2",
-      "recovery": "25",
-      "onBlock": "-7",
-      "onHit": "-4",
-      "category": "special",
-      "cancels": [
-        "SA2",
-        "SA3"
-      ],
-      "notes": "Follow-up can be delayed up to 6f if input as late as possible (affecting frame trap and juggle opportunities); follow-ups can also be input on whiff",
-      "raw": {
-        "source": "supercombo",
-        "moveName": "Jinrai Kick",
-        "plnCmd": "236KK",
-        "startup": 13,
-        "active": 2,
-        "recovery": 25,
-        "onBlock": -7,
-        "onHit": -4,
-        "dmg": 600,
-        "total": 39,
-        "moveType": "special",
-        "section": "Specials",
-        "blockstun": 20,
-        "hitstun": 23,
-        "sourceName": "Jinrai Kick",
-        "sourceInput": "236KK",
-        "cancelText": "SA2 SA3"
-      },
-      "nameZh": "迅雷脚"
-    },
-    {
-      "name": "Kazekama Shin Kick",
-      "input": "236KK~6LK",
-      "damage": "500",
-      "startup": "6",
-      "active": "3",
-      "recovery": "20",
-      "onBlock": "-5",
-      "onHit": "+3",
-      "category": "special",
-      "cancels": [
-        "SA2",
-        "SA3"
-      ],
-      "notes": "Follow-up can be input on hit/block/whiff; +7 Punish Counter only possible if first hit whiffs; always a true blockstring even if delayed",
-      "raw": {
-        "source": "supercombo",
-        "moveName": "Kazekama Shin Kick",
-        "plnCmd": "236KK~6LK",
-        "startup": 6,
-        "active": 3,
-        "recovery": 20,
-        "onBlock": -5,
-        "onHit": 3,
-        "dmg": 500,
-        "total": 28,
-        "moveType": "special",
-        "section": "Specials",
-        "blockstun": 18,
-        "hitstun": 26,
-        "sourceName": "Kazekama Shin Kick",
-        "sourceInput": "236KK~6LK",
-        "cancelText": "SA2 SA3"
-      },
-      "nameZh": "风镰胫击"
-    },
-    {
-      "name": "Gorai Axe Kick",
-      "input": "236KK~6MK",
-      "damage": "1000",
-      "startup": "17",
-      "active": "3",
-      "recovery": "24",
-      "onBlock": "-7",
-      "onHit": "-3",
-      "category": "special",
-      "cancels": [
-        "SA2",
-        "SA3"
-      ],
-      "notes": "Follow-up can be input on hit/block/whiff; 4f gap between hits on block, good for setting up trade combos (up to 10f gap if delayed); causes OTG bounce vs. airborne opponents; lifts Ken's leg hurtbox on frames 5-18, allowing it to dodge some low attacks",
-      "raw": {
-        "source": "supercombo",
-        "moveName": "Gorai Axe Kick",
-        "plnCmd": "236KK~6MK",
-        "startup": 17,
-        "active": 3,
-        "recovery": 24,
-        "onBlock": -7,
-        "onHit": -3,
-        "dmg": 1000,
-        "total": 43,
-        "moveType": "special",
-        "section": "Specials",
-        "blockstun": 20,
-        "hitstun": 24,
-        "sourceName": "Gorai Axe Kick",
-        "sourceInput": "236KK~6MK",
-        "cancelText": "SA2 SA3"
-      },
-      "nameZh": "轰雷斧脚"
-    },
-    {
       "name": "Senka Snap Kick",
       "input": "236KK~6HK",
       "damage": "800",
       "startup": "10",
-      "active": "4",
-      "recovery": "20",
+      "active": "6",
+      "recovery": "18",
       "onBlock": "-4 (-18)",
       "onHit": "KD +37",
       "category": "special",
@@ -1975,14 +1973,14 @@
         "type": "soft",
         "advantage": 37
       },
-      "notes": "Follow-up can be input on hit/block/whiff; whiffs on crouching opponents (-18 vs. crouch block); true blockstring vs. stand block, can be delayed to create up to 3f gap",
+      "notes": "Follow-up can be input on hit/block/whiff; whiffs on crouching opponents (-18 vs. crouch block); true blockstring vs. stand block, can be delayed to create up to 3f gap or to connect on high-juggled opponents",
       "raw": {
         "source": "supercombo",
         "moveName": "Senka Snap Kick",
         "plnCmd": "236KK~6HK",
         "startup": 10,
-        "active": 4,
-        "recovery": 20,
+        "active": 6,
+        "recovery": 18,
         "onBlock": -4,
         "onHit": null,
         "dmg": 800,
@@ -2117,20 +2115,20 @@
       "name": "Quick Dash",
       "input": "KK",
       "damage": "-",
-      "startup": "11(45)",
+      "startup": "11(9)",
       "active": "-",
-      "recovery": "-",
+      "recovery": "45 total",
       "onBlock": "-",
       "onHit": "-",
       "category": "special",
-      "notes": "Can input follow-ups from 11-31f; follow-ups will not reverse direction if crossing under opponent; Ken is in counter-hit state for entire duration; when inputting with 5KKK takes priority over OD special moves (does not apply when inputting with 5KK after performing a special move input); Run Distance: 1.37 (early stop) / 2.92 (max)",
+      "notes": "Can input LK/MK follow-ups on frames 11-31 and HK followup on frames 9-31; follow-ups will not reverse direction if crossing under opponent; Ken is in counter-hit state for entire duration; inputting with 5KKK causes Quick Dash to take priority over OD special moves when they overlap (inputting with just 5KK gives priority to an OD special move instead); Run Distance: 2.92",
       "raw": {
         "source": "supercombo",
         "moveName": "Quick Dash",
         "plnCmd": "KK",
         "startup": 11,
         "active": null,
-        "recovery": null,
+        "recovery": 45,
         "onBlock": null,
         "onHit": null,
         "dmg": null,
@@ -2152,7 +2150,7 @@
       "onBlock": "-",
       "onHit": "-",
       "category": "special",
-      "notes": "27f is fastest total Run~Stop time; Ken is in counter-hit state for entire duration",
+      "notes": "27f is fastest total Run~Stop time; Ken is in counter-hit state for entire duration; no head hurtbox during the entire 16f recovery; Run Distance: 1.37 (earliest stop)",
       "raw": {
         "source": "supercombo",
         "moveName": "Emergency Stop",
@@ -2175,7 +2173,7 @@
       "name": "Thunder Kick",
       "input": "KK~MK",
       "damage": "1000",
-      "startup": "29",
+      "startup": "11+18",
       "active": "3",
       "recovery": "20",
       "onBlock": "-3",
@@ -2189,13 +2187,13 @@
         "source": "supercombo",
         "moveName": "Thunder Kick",
         "plnCmd": "KK~MK",
-        "startup": 29,
+        "startup": 11,
         "active": 3,
         "recovery": 20,
         "onBlock": -3,
         "onHit": 3,
         "dmg": 1000,
-        "total": 51,
+        "total": 33,
         "moveType": "special",
         "section": "Specials",
         "blockstun": 20,
@@ -2210,31 +2208,31 @@
       "name": "Forward Step Kick",
       "input": "KK~HK",
       "damage": "800",
-      "startup": "21",
+      "startup": "9+8",
       "active": "4",
-      "recovery": "20",
+      "recovery": "20(24)",
       "onBlock": "-4",
-      "onHit": "+3",
+      "onHit": "+1",
       "category": "special",
       "cancels": [
         "Super"
       ],
-      "notes": "Acts like a Normal Attack for Super canceling (including no extra damage scaling when canceled to SA3); puts airborne opponents into limited juggle state; can be spaced safely in neutral, or used as a frame trap out of 5HP~Run (allowing a link on counter-hit); extends a forward hurtbox during recovery",
+      "notes": "Acts like a Normal Attack for Super canceling (including no extra damage scaling when canceled to SA3); puts airborne opponents into limited juggle state; unsafe at closer ranges but can be spaced safely; extends a forward hurtbox during recovery; 4f extra recovery on whiff or when absorbed by armor (guaranteed DI punish if absorbed and not canceled into Super)",
       "raw": {
         "source": "supercombo",
         "moveName": "Forward Step Kick",
         "plnCmd": "KK~HK",
-        "startup": 21,
+        "startup": 9,
         "active": 4,
-        "recovery": 20,
+        "recovery": 24,
         "onBlock": -4,
-        "onHit": 3,
+        "onHit": 1,
         "dmg": 800,
-        "total": 44,
+        "total": 36,
         "moveType": "special",
         "section": "Specials",
         "blockstun": 20,
-        "hitstun": 27,
+        "hitstun": 25,
         "sourceName": "Forward Step Kick",
         "sourceInput": "KK~HK",
         "cancelText": "SA"
@@ -2384,7 +2382,7 @@
     {
       "name": "Shippu Jinrai-kyaku",
       "input": "236236K",
-      "damage": "2800",
+      "damage": "2800 (3360)",
       "startup": "6",
       "active": "2(10)3(10)3(12)3(11)2",
       "recovery": "28",
@@ -2395,7 +2393,7 @@
         "type": "soft",
         "advantage": 36
       },
-      "notes": "Fast startup and good range, making it good for punishes and juggle combos; completely safe on block due to pushback; great chip tool vs. opponents in Burnout (can continue dealing more chip after being safely blocked); Full Dmg distribution: 300x4,200x5,600",
+      "notes": "Fast startup and good range, making it good for punishes and juggle combos; completely safe on block due to pushback; great chip tool vs. opponents in Burnout (can continue dealing more chip after being safely blocked); benefits from 20% Counter-hit/Punish Counter damage increase unlike most Supers; Full Dmg distribution: 300x4,200x5,600",
       "raw": {
         "source": "supercombo",
         "moveName": "Shippu Jinrai-kyaku",
@@ -2430,7 +2428,7 @@
         "type": "hard",
         "advantage": 15
       },
-      "notes": "1st hit leads to full animation (non-cinematic damage varies based on juggle height, and allows a follow-up juggle); 2 hits whiff on crouch block (reduced chip, slightly worse advantage); available at 25% HP or below; cinematic time regenerates ~2.1 Drive bars for Ken",
+      "notes": "1st hit leads to full animation (non-cinematic damage varies based on juggle height, and allows a follow-up juggle); 2 hits whiff on crouch block (reduced chip, slightly worse advantage); cinematic time regenerates ~2 Drive bars for Ken",
       "raw": {
         "source": "supercombo",
         "moveName": "Shinryu Reppa",
@@ -2452,5 +2450,5 @@
       "nameZh": "神龙裂破"
     }
   ],
-  "lastUpdated": "2026-03-19"
+  "lastUpdated": "2026-12-18"
 }

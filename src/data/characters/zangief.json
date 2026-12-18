@@ -95,6 +95,7 @@
       "recovery": "22(24)",
       "onBlock": "-3",
       "onHit": "+3",
+      "onPunishCounter": "KD +32",
       "category": "normal",
       "notes": "Button can be held up to 22f for armored partial charge (armor loses to hitboxes that connect on Zangief's lower body); 10f startup after button release (total startup 16-32f); 2 extra recovery frames on whiff; counter-hit also gives KD +32; puts airborne opponents into limited juggle state",
       "raw": {
@@ -120,13 +121,14 @@
     },
     {
       "name": "Stand HP (hold)",
-      "input": "5",
+      "input": "5[HP]",
       "damage": "1400",
       "startup": "32",
       "active": "3",
       "recovery": "22(24)",
       "onBlock": "+3",
       "onHit": "KD +40",
+      "onPunishCounter": "HKD +54",
       "category": "normal",
       "knockdown": {
         "type": "soft",
@@ -136,7 +138,7 @@
       "raw": {
         "source": "supercombo",
         "moveName": "Stand HP (hold)",
-        "plnCmd": "5",
+        "plnCmd": "5[HP]",
         "startup": 32,
         "active": 3,
         "recovery": 24,
@@ -148,7 +150,7 @@
         "section": "Normals and Target Combos",
         "blockstun": 28,
         "sourceName": "Stand HP (hold)",
-        "sourceInput": "5",
+        "sourceInput": "5[HP]",
         "cancelText": "-"
       },
       "nameZh": "站立重拳 (蓄力)"
@@ -338,6 +340,7 @@
       "recovery": "35",
       "onBlock": "-20",
       "onHit": "KD +20",
+      "onPunishCounter": "KD +58",
       "category": "normal",
       "knockdown": {
         "type": "soft",
@@ -368,7 +371,7 @@
       "name": "Crouch LK",
       "input": "2LK",
       "damage": "250",
-      "startup": "4(3)",
+      "startup": "4",
       "active": "3",
       "recovery": "12",
       "onBlock": "-3",
@@ -441,6 +444,7 @@
       "recovery": "27",
       "onBlock": "-13",
       "onHit": "KD +36",
+      "onPunishCounter": "HKD +45",
       "category": "normal",
       "knockdown": {
         "type": "soft",
@@ -661,7 +665,7 @@
     },
     {
       "name": "Jump HK (hold)",
-      "input": "j.",
+      "input": "j.[HK]",
       "damage": "1500",
       "startup": "32",
       "active": "6",
@@ -673,7 +677,7 @@
       "raw": {
         "source": "supercombo",
         "moveName": "Jump HK (hold)",
-        "plnCmd": "j.",
+        "plnCmd": "j.[HK]",
         "startup": 32,
         "active": 6,
         "recovery": 12,
@@ -685,7 +689,7 @@
         "section": "Normals and Target Combos",
         "blockstun": 6,
         "sourceName": "Jump HK (hold)",
-        "sourceInput": "j.",
+        "sourceInput": "j.[HK]",
         "cancelText": "-"
       },
       "nameZh": "跳跃重脚 (蓄力)"
@@ -705,7 +709,7 @@
         "Super",
         "Drive Rush"
       ],
-      "notes": "Forces stand; puts airborne opponents into limited juggle state; lenient cancel window (final cancelable frame will not combo to meterless Lariat); the arm anti-air invincibility is not very useful due to Zangief's large head hurtbox (will only work against long range jumps with extended hurtbox); special/DR cancel is delayed until after active frames",
+      "notes": "Forces stand; puts airborne opponents into limited juggle state; lenient cancel window (final cancelable frame will not combo to meterless Lariat); the arm anti-air invincibility is not very useful due to Zangief's large head hurtbox (will only work against long range jumps with extended hurtbox); special/DR/DI cancel is delayed until after active frames",
       "raw": {
         "source": "supercombo",
         "moveName": "Hellstab",
@@ -774,7 +778,7 @@
         "Super",
         "Drive Rush"
       ],
-      "notes": "2 extra recovery frames on whiff; great oki tool due to frame advantage, cancelability, and high active frame count; puts airborne opponents into limited juggle state spike knockdown; special/DR cancel is delayed until after 3rd active frame",
+      "notes": "2 extra recovery frames on whiff; great oki tool due to frame advantage, cancelability, and high active frame count; puts airborne opponents into limited juggle state spike knockdown; special/DR/DI cancel is delayed until after 3rd active frame",
       "raw": {
         "source": "supercombo",
         "moveName": "Headbutt",
@@ -877,10 +881,12 @@
       "onHit": "+4",
       "category": "normal",
       "cancels": [
+        "Special",
+        "Super",
         "Target Combo",
         "Drive Rush"
       ],
-      "notes": "Can perform TC follow-ups on whiff; 2f blockstring gap between 22MK~MK TC hits",
+      "notes": "Low Crush 5-9f; 2f blockstring gap between 22MK~MK TC hits; cannot perform the second hit of the TC when the first hit whiffs; acts similar to a short-range 2MK; has synergy with 5 since it can counter lows at a range where they would interrupt Zangief's armor",
       "raw": {
         "source": "supercombo",
         "moveName": "Power Stomp 1",
@@ -898,7 +904,7 @@
         "hitstun": 24,
         "sourceName": "Power Stomp 1",
         "sourceInput": "22MK",
-        "cancelText": "TC"
+        "cancelText": "Sp SA TC"
       },
       "nameZh": "强力践踏1"
     },
@@ -1094,7 +1100,7 @@
         "Super",
         "Drive Rush"
       ],
-      "notes": "Special cancelable, allowing Drive Rush extensions and safety on block (meterless Lariat will not combo on final cancelable frame); requires counter-hit on 2nd hit of 22MK~MK to combo into this attack; 2f blockstring gap between 2nd and 3rd hits of 22MK~MK~MK TC (can catch opponents trying to take back their turn, or use Drive Rush after 3rd hit to bail out safely); special/DR cancel is delayed until after 2nd active frame",
+      "notes": "Special cancelable, allowing Drive Rush extensions and safety on block (meterless Lariat will not combo on final cancelable frame); requires counter-hit on 2nd hit of 22MK~MK to combo into this attack; 2f blockstring gap between 2nd and 3rd hits of 22MK~MK~MK TC (can catch opponents trying to take back their turn, or use Drive Rush after 3rd hit to bail out safely); special/DR/DI cancel is delayed until after 2nd active frame",
       "raw": {
         "source": "supercombo",
         "moveName": "Power Stomps 3",
@@ -1125,12 +1131,13 @@
       "recovery": "23",
       "onBlock": "-",
       "onHit": "KD +22(+0)",
+      "onPunishCounter": "HKD +22(+0)",
       "category": "throw",
       "knockdown": {
         "type": "soft",
         "advantage": 22
       },
-      "notes": "() refers to follow-up attack used by holding Throw buttons; by omitting the follow-up attack, Zangief can manually time a corner throw loop; a successful Throw Escape builds 1 Drive bar and 1000 Super gauge (10% bar); Throw Escape is awarded to a random player if input simultaneously",
+      "notes": "() refers to follow-up attack used by holding Throw buttons; by omitting the follow-up attack, Zangief can manually time a corner throw loop; a successful Throw Escape builds 0.5 Drive bars for the defender; Throw Escape is awarded to a random player if input simultaneously",
       "raw": {
         "source": "supercombo",
         "moveName": "Bodyslam",
@@ -1159,12 +1166,13 @@
       "recovery": "23",
       "onBlock": "-",
       "onHit": "KD +8",
+      "onPunishCounter": "HKD +8",
       "category": "throw",
       "knockdown": {
         "type": "soft",
         "advantage": 8
       },
-      "notes": "Switches sides; after back throwing opponent into the corner, can mix between SPD and ranged strike; a successful Throw Escape builds 1 Drive bar and 1000 Super gauge (10% bar); Throw Escape is awarded to a random player if input simultaneously",
+      "notes": "Switches sides; after back throwing opponent into the corner, can mix between SPD and ranged strike; a successful Throw Escape builds 0.5 Drive bars for the defender; Throw Escape is awarded to a random player if input simultaneously",
       "raw": {
         "source": "supercombo",
         "moveName": "Capture Suplex",
@@ -1188,28 +1196,29 @@
       "name": "German Suplex",
       "input": "6LPLK",
       "damage": "1500 (2550)",
-      "startup": "5",
+      "startup": "8",
       "active": "3",
       "recovery": "23",
       "onBlock": "-",
       "onHit": "KD +10",
+      "onPunishCounter": "HKD +10",
       "category": "throw",
       "knockdown": {
         "type": "soft",
         "advantage": 10
       },
-      "notes": "High damage, but poor oki; a successful Throw Escape builds 1 Drive bar and 1000 Super gauge (10% bar); Throw Escape is awarded to a random player if input simultaneously",
+      "notes": "High damage, but poor oki; a successful Throw Escape builds 0.5 Drive bars for the defender; Throw Escape is awarded to a random player if input simultaneously. Slower but more range than his other normal throws.",
       "raw": {
         "source": "supercombo",
         "moveName": "German Suplex",
         "plnCmd": "6LPLK",
-        "startup": 5,
+        "startup": 8,
         "active": 3,
         "recovery": 23,
         "onBlock": null,
         "onHit": null,
         "dmg": 1500,
-        "total": 30,
+        "total": 33,
         "moveType": "drive",
         "section": "Drive and Throw",
         "sourceName": "German Suplex",
@@ -1227,12 +1236,13 @@
       "recovery": "23",
       "onBlock": "-",
       "onHit": "KD +28",
+      "onPunishCounter": "HKD +28",
       "category": "throw",
       "knockdown": {
         "type": "soft",
         "advantage": 28
       },
-      "notes": "Gives access to corner throw loop, but less damaging throw overall; can still give decent oki even midscreen (but no throw loop without Drive Rush); a successful Throw Escape builds 1 Drive bar and 1000 Super gauge (10% bar); Throw Escape is awarded to a random player if input simultaneously",
+      "notes": "Gives access to corner throw loop, but less damaging throw overall; can still give decent oki even midscreen (but no throw loop without Drive Rush); a successful Throw Escape builds 0.5 Drive bars for the defender; Throw Escape is awarded to a random player if input simultaneously",
       "raw": {
         "source": "supercombo",
         "moveName": "Spinebuster",
@@ -1261,12 +1271,13 @@
       "recovery": "23",
       "onBlock": "-",
       "onHit": "KD +9",
+      "onPunishCounter": "HKD +9",
       "category": "throw",
       "knockdown": {
         "type": "soft",
         "advantage": 9
       },
-      "notes": "Switches sides; recovers too far away for any follow-up oki; a successful Throw Escape builds 1 Drive bar and 1000 Super gauge (10% bar); Throw Escape is awarded to a random player if input simultaneously",
+      "notes": "Switches sides; recovers too far away for any follow-up oki; a successful Throw Escape builds 0.5 Drive bars for the defender; Throw Escape is awarded to a random player if input simultaneously",
       "raw": {
         "source": "supercombo",
         "moveName": "Russian Drop",
@@ -1290,28 +1301,29 @@
       "name": "Brain Buster",
       "input": "2LPLK",
       "damage": "1500 (2550)",
-      "startup": "5",
+      "startup": "8",
       "active": "3",
       "recovery": "23",
       "onBlock": "-",
       "onHit": "KD +14",
+      "onPunishCounter": "HKD +14",
       "category": "throw",
       "knockdown": {
         "type": "soft",
         "advantage": 14
       },
-      "notes": "Switches sides; no follow-up throw oki after putting opponent into corner, but can connect with meaty strike; a successful Throw Escape builds 1 Drive bar and 1000 Super gauge (10% bar); Throw Escape is awarded to a random player if input simultaneously",
+      "notes": "Switches sides; no follow-up throw oki after putting opponent into corner, but can connect with meaty strike; a successful Throw Escape builds 0.5 Drive bars for the defender; Throw Escape is awarded to a random player if input simultaneously. Slower but more range than his other normal throws.",
       "raw": {
         "source": "supercombo",
         "moveName": "Brain Buster",
         "plnCmd": "2LPLK",
-        "startup": 5,
+        "startup": 8,
         "active": 3,
         "recovery": 23,
         "onBlock": null,
         "onHit": null,
         "dmg": 1500,
-        "total": 30,
+        "total": 33,
         "moveType": "drive",
         "section": "Drive and Throw",
         "sourceName": "Brain Buster",
@@ -1368,7 +1380,7 @@
         "type": "soft",
         "advantage": 23
       },
-      "notes": "Performed by holding 6HPHK on wakeup; 5f extra recovery on hit; does not have any screen freeze; see Drive Reversal.",
+      "notes": "Performed by inputting 6HPHK during blockstun; 5f extra recovery on hit; freezes the screen for 4f during startup; see Drive Reversal.",
       "raw": {
         "source": "supercombo",
         "moveName": "Reverse Russian Kick (Block)",
@@ -1494,7 +1506,7 @@
         "type": "soft",
         "advantage": 27
       },
-      "notes": "First hit can anti-air but cannot hit cross-ups; head hurtbox disappears on frames 1-5 of startup, then further shrinks hurtbox on frames 6-16; all hits (except 1st) whiff vs. crouch (only connects once on hit); can hold left/right to move during animation; cancel into SA3 is only useful vs. armor; final hit puts opponent into free juggle state (useful combo starter after stun)",
+      "notes": "First hit can anti-air but cannot hit cross-ups; head hurtbox disappears on frames 1-5 of startup, then further shrinks hurtbox on frames 6-16; all hits (except 1st) whiff vs. crouch (only connects once on hit); can hold left/right to move during animation; cancel into SA3 is only useful vs. armor; final hit puts opponent into free juggle state (useful combo starter after stun); canceling into Lariat causes Zangief to move forward more quickly and expands the 2nd hit's lower hitbox for combo consistency",
       "raw": {
         "source": "supercombo",
         "moveName": "Double Lariat",
@@ -1520,7 +1532,7 @@
       "input": "PPP",
       "damage": "700,1000 (1700)",
       "startup": "12",
-      "active": "2(2)2(3)2(6)2(4)2",
+      "active": "2(1)3(3)2(6)2(4)2",
       "recovery": "26",
       "onBlock": "-11(-30)",
       "onHit": "KD +38(+57)",
@@ -1534,7 +1546,7 @@
         "type": "soft",
         "advantage": 38
       },
-      "notes": "First hit can anti-air but cannot hit cross-ups; head hurtbox disappears on frames 1-5 of startup, then further shrinks hurtbox on frames 6-13; can hold left/right to move during animation; 2 hits vs. crouch block or on hit, 5 hits vs. stand block; 1st hit crumples grounded opponents (allows SA3 combo); faster startup makes it more consistent than meterless Lariat in combos; in juggles, can combo into j.360+KK or SA1 if the juggling hits are staggered",
+      "notes": "First hit can anti-air but cannot hit cross-ups; head hurtbox disappears on frames 1-5 of startup, then further shrinks hurtbox on frames 6-13; can hold left/right to move during animation; connects twice on hit, 5 times vs. stand block (true blockstring), or 3 times vs. crouch block (1f gap between final 2 hits if not in Burnout); fairly strong chip-out tool on burned out opponents (high pushback on block makes it very difficult for most characters to punish when the final hit is spaced out); 1st hit crumples grounded opponents (allows SA3 combo); faster startup makes it more consistent than meterless Lariat in combos; in juggles, can combo into j.360+KK or SA1 if the juggling hits are staggered; 1st active frame of 2nd hit only connects on grounded opponents",
       "raw": {
         "source": "supercombo",
         "moveName": "Double Lariat",
@@ -1558,7 +1570,7 @@
     {
       "name": "Screw Piledriver",
       "input": "360+LP",
-      "damage": "2500 (2875)",
+      "damage": "2500",
       "startup": "5",
       "active": "3",
       "recovery": "54",
@@ -1569,7 +1581,7 @@
         "type": "hard",
         "advantage": 30
       },
-      "notes": "Can be input up to 6th jump frame; () refers to Punish Counter damage; longest range SPD but least damage",
+      "notes": "Can be input up to 6th jump frame; 2875 damage on Punish Counter; longest range SPD but least damage",
       "raw": {
         "source": "supercombo",
         "moveName": "Screw Piledriver",
@@ -1592,7 +1604,7 @@
     {
       "name": "Screw Piledriver",
       "input": "360+MP",
-      "damage": "2900 (3335)",
+      "damage": "2900",
       "startup": "5",
       "active": "3",
       "recovery": "54",
@@ -1603,7 +1615,7 @@
         "type": "hard",
         "advantage": 28
       },
-      "notes": "Can be input up to 6th jump frame; () refers to Punish Counter damage; middle ground for range and damage",
+      "notes": "Can be input up to 6th jump frame; 3335 damage on Punish Counter; middle ground for range and damage",
       "raw": {
         "source": "supercombo",
         "moveName": "Screw Piledriver",
@@ -1626,7 +1638,7 @@
     {
       "name": "Screw Piledriver",
       "input": "360+HP",
-      "damage": "3300 (3795)",
+      "damage": "3300",
       "startup": "5",
       "active": "3",
       "recovery": "54",
@@ -1637,7 +1649,7 @@
         "type": "hard",
         "advantage": 28
       },
-      "notes": "Can be input up to 6th jump frame; () refers to Punish Counter damage; highest damage for meterless SPD but shortest range",
+      "notes": "Can be input up to 6th jump frame; 3795 damage on Punish Counter; highest damage for meterless SPD but shortest range",
       "raw": {
         "source": "supercombo",
         "moveName": "Screw Piledriver",
@@ -1660,7 +1672,7 @@
     {
       "name": "Screw Piledriver",
       "input": "360+PP",
-      "damage": "3400 (3910)",
+      "damage": "3400",
       "startup": "5",
       "active": "3",
       "recovery": "54",
@@ -1671,7 +1683,7 @@
         "type": "hard",
         "advantage": 28
       },
-      "notes": "Can be input up to 6th jump frame; () refers to Punish Counter damage; highest damage SPD, slightly less range than LP version",
+      "notes": "Can be input up to 6th jump frame; 3910 damage on Punish Counter; highest damage SPD, slightly less range than LP version",
       "raw": {
         "source": "supercombo",
         "moveName": "Screw Piledriver",
@@ -1694,7 +1706,7 @@
     {
       "name": "Borscht Dynamite",
       "input": "j.360+K",
-      "damage": "2900 (3260)",
+      "damage": "2900",
       "startup": "4",
       "active": "3",
       "recovery": "21(36)+16 land",
@@ -1705,7 +1717,7 @@
         "type": "hard",
         "advantage": 19
       },
-      "notes": "Can be performed on first airborne jump frame (very low to the ground); grabs airborne opponents only; () refers to Punish Counter damage; Zangief is in a crouching state during landing recovery; juggle-only hitbox expands to match the OD version in combos",
+      "notes": "Can be performed on first airborne jump frame (very low to the ground); grabs airborne opponents only; 3260 damage on Punish Counter; Zangief is in a crouching state during landing recovery; juggle-only hitbox expands to match the OD version in combos",
       "raw": {
         "source": "supercombo",
         "moveName": "Borscht Dynamite",
@@ -1728,7 +1740,7 @@
     {
       "name": "Borscht Dynamite",
       "input": "j.360+KK",
-      "damage": "3000 (3375)",
+      "damage": "3000",
       "startup": "4",
       "active": "3",
       "recovery": "21(36)+16 land",
@@ -1739,7 +1751,7 @@
         "type": "hard",
         "advantage": 19
       },
-      "notes": "Can be performed on first airborne jump frame (very low to the ground); grabs airborne opponents only; can be juggled into; () refers to Punish Counter damage; Zangief is in a crouching state during landing recovery",
+      "notes": "Can be performed on first airborne jump frame (very low to the ground); grabs airborne opponents only; can be juggled into; 3375 damage on Punish Counter; Zangief is in a crouching state during landing recovery",
       "raw": {
         "source": "supercombo",
         "moveName": "Borscht Dynamite",
@@ -1760,9 +1772,9 @@
       "nameZh": "罗宋汤炸药"
     },
     {
-      "name": "Russian Suplex",
-      "input": "63214K (Close)",
-      "damage": "2900 (3335)",
+      "name": "63214HK or 63214K (Close)",
+      "input": "63214HK or 63214K (Close)",
+      "damage": "2600 (2900)",
       "startup": "10",
       "active": "2",
       "recovery": "50",
@@ -1773,30 +1785,29 @@
         "type": "hard",
         "advantage": 26
       },
-      "notes": "Only activates from close proximity; switches sides on hit; () refers to Punish Counter damage",
+      "notes": "Can be activated from close proximity with LK/MK or from any range with HK; switches sides on hit; HK version deals 300 less damage but can connect from a range where Siberian Express would normally be triggered; 2990/3335 damage on Punish Counter",
       "raw": {
         "source": "supercombo",
-        "moveName": "Russian Suplex",
-        "plnCmd": "63214K (Close)",
+        "moveName": "63214HK or 63214K (Close)",
+        "plnCmd": "63214HK or 63214K (Close)",
         "startup": 10,
         "active": 2,
         "recovery": 50,
         "onBlock": null,
         "onHit": null,
-        "dmg": 2900,
+        "dmg": 2600,
         "total": 61,
         "moveType": "special",
         "section": "Specials",
-        "sourceName": "Russian Suplex",
-        "sourceInput": "63214K (Close)",
+        "sourceName": "63214HK or 63214K (Close)",
+        "sourceInput": "63214HK or 63214K (Close)",
         "cancelText": "-"
-      },
-      "nameZh": "俄罗斯背摔"
+      }
     },
     {
       "name": "Russian Suplex",
       "input": "63214KK (Close)",
-      "damage": "3200 (3680)",
+      "damage": "3200",
       "startup": "10",
       "active": "2",
       "recovery": "50",
@@ -1807,7 +1818,7 @@
         "type": "hard",
         "advantage": 27
       },
-      "notes": "Only activates from close proximity; switches sides on hit; () refers to Punish Counter damage",
+      "notes": "Only activates from close proximity; switches sides on hit; 3680 damage on Punish Counter",
       "raw": {
         "source": "supercombo",
         "moveName": "Russian Suplex",
@@ -1825,15 +1836,15 @@
         "sourceInput": "63214KK (Close)",
         "cancelText": "-"
       },
-      "nameZh": "俄罗斯背摔"
+      "nameZh": "西伯利亚特快"
     },
     {
-      "name": "Siberian Express",
+      "name": "Russian Suplex",
       "input": "63214K (Mid)",
-      "damage": "2700 (3105)",
+      "damage": "2700",
       "startup": "28",
       "active": "2",
-      "recovery": "41",
+      "recovery": "55",
       "onBlock": "-",
       "onHit": "HKD +29",
       "category": "special",
@@ -1841,21 +1852,21 @@
         "type": "hard",
         "advantage": 29
       },
-      "notes": "Activates when out of Russian Suplex range but within ~1/2 screen; less damage than Suplex but better KD Adv. and no side switch; () refers to Punish Counter damage; Run Speed: 0.086",
+      "notes": "Activates when out of Russian Suplex range but within ~1/2 screen; less damage than Suplex but better KD Adv. and no side switch; 3105 damage on Punish Counter; Run Speed: 0.086",
       "raw": {
         "source": "supercombo",
-        "moveName": "Siberian Express",
+        "moveName": "Russian Suplex",
         "plnCmd": "63214K (Mid)",
         "startup": 28,
         "active": 2,
-        "recovery": 41,
+        "recovery": 55,
         "onBlock": null,
         "onHit": null,
         "dmg": 2700,
-        "total": 70,
+        "total": 84,
         "moveType": "special",
         "section": "Specials",
-        "sourceName": "Siberian Express",
+        "sourceName": "Russian Suplex",
         "sourceInput": "63214K (Mid)",
         "cancelText": "-"
       },
@@ -1864,10 +1875,10 @@
     {
       "name": "Siberian Express",
       "input": "63214KK (Mid)",
-      "damage": "3000 (3450)",
+      "damage": "3000",
       "startup": "23",
       "active": "2",
-      "recovery": "44",
+      "recovery": "55",
       "onBlock": "-",
       "onHit": "HKD +29",
       "category": "special",
@@ -1875,18 +1886,18 @@
         "type": "hard",
         "advantage": 29
       },
-      "notes": "Activates when out of Russian Suplex range but within ~1/2 screen; less damage than Suplex but better KD Adv. and no side switch; () refers to Punish Counter damage; Run Speed: 0.086",
+      "notes": "Activates when out of Russian Suplex range but within ~1/2 screen; less damage than Suplex but better KD Adv. and no side switch; 3450 damage on Punish Counter; Run Speed: 0.086",
       "raw": {
         "source": "supercombo",
         "moveName": "Siberian Express",
         "plnCmd": "63214KK (Mid)",
         "startup": 23,
         "active": 2,
-        "recovery": 44,
+        "recovery": 55,
         "onBlock": null,
         "onHit": null,
         "dmg": 3000,
-        "total": 68,
+        "total": 79,
         "moveType": "special",
         "section": "Specials",
         "sourceName": "Siberian Express",
@@ -1898,7 +1909,7 @@
     {
       "name": "Siberian Express",
       "input": "63214K (Far)",
-      "damage": "2700 (3105)",
+      "damage": "2700",
       "startup": "55(81)",
       "active": "2",
       "recovery": "40",
@@ -1909,7 +1920,7 @@
         "type": "hard",
         "advantage": 29
       },
-      "notes": "Activates from beyond ~1/2 screen; armor lasts until throw becomes active; startup increases at farther range; Zangief throws his arms up at the beginning, creating a noticeable visual cue; () refers to Punish Counter damage; immediately transitions to grab animation after absorbing a strike; Run Speed: 0.094 (31-37f) / 0.090 (38f~) / 0.099 (close proximity)",
+      "notes": "Activates from beyond ~1/2 screen; armor lasts until throw becomes active; startup increases at farther range; Zangief throws his arms up at the beginning, creating a noticeable visual cue; 3105 damage on Punish Counter; immediately transitions to grab animation after absorbing a strike; Run Speed: 0.094 (31-37f) / 0.090 (38f~) / 0.099 (close proximity)",
       "raw": {
         "source": "supercombo",
         "moveName": "Siberian Express",
@@ -1932,7 +1943,7 @@
     {
       "name": "Siberian Express",
       "input": "63214KK (Far)",
-      "damage": "3000 (3450)",
+      "damage": "3000",
       "startup": "54(81)",
       "active": "2",
       "recovery": "40",
@@ -1943,7 +1954,7 @@
         "type": "hard",
         "advantage": 29
       },
-      "notes": "Activates from beyond ~1/2 screen; 2-hit armor lasts until throw becomes active; startup increases at farther range; Zangief throws his arms up at the beginning, creating a noticeable visual cue; () refers to Punish Counter damage; immediately transitions to grab animation after absorbing a strike; Run Speed: 0.045 (28-30f) / 0.094 (31-37f) / 0.090 (38f~) / 0.099 (close proximity or after absorbing strike)",
+      "notes": "Activates from beyond ~1/2 screen; 2-hit armor lasts until throw becomes active; startup increases at farther range; Zangief throws his arms up at the beginning, creating a noticeable visual cue; 3450 damage on Punish Counter; immediately transitions to grab animation after absorbing a strike; Run Speed: 0.045 (28-30f) / 0.094 (31-37f) / 0.090 (38f~) / 0.099 (close proximity or after absorbing strike)",
       "raw": {
         "source": "supercombo",
         "moveName": "Siberian Express",
@@ -2068,7 +2079,7 @@
     },
     {
       "name": "Cyclone Lariat (hold P)",
-      "input": "236236",
+      "input": "236236[P]",
       "damage": "0,60x9,560 (1100)",
       "startup": "18",
       "active": "105",
@@ -2084,7 +2095,7 @@
       "raw": {
         "source": "supercombo",
         "moveName": "Cyclone Lariat (hold P)",
-        "plnCmd": "236236",
+        "plnCmd": "236236[P]",
         "startup": 18,
         "active": 105,
         "recovery": 52,
@@ -2096,7 +2107,7 @@
         "section": "Supers",
         "blockstun": 95,
         "sourceName": "Cyclone Lariat (hold P)",
-        "sourceInput": "236236",
+        "sourceInput": "236236[P]",
         "cancelText": "-"
       },
       "nameZh": "旋风套索 (蓄力)"
@@ -2115,7 +2126,7 @@
         "type": "hard",
         "advantage": 26
       },
-      "notes": "Command grab Super; opponent cannot jump after the freeze; can only be comboed into with OD Lariat (1st hit), Punish Counter 3HK wall splat, or grounded crumple state; available at 25% HP or below; cinematic time regenerates ~2.7 Drive bars for Zangief; Range: 1.61 (2nd active frame, jumpable: 1.65)",
+      "notes": "Command grab Super; opponent cannot jump after the freeze; can only be comboed into with OD Lariat (1st hit), Punish Counter 3HK wall splat, or grounded crumple state; cinematic time regenerates ~2.2 Drive bars for Zangief; Range: 1.56 (2nd active frame, jumpable: 1.60)",
       "raw": {
         "source": "supercombo",
         "moveName": "Bolshoi Storm Buster",
@@ -2136,5 +2147,5 @@
       "nameZh": "莫斯科风暴破坏者"
     }
   ],
-  "lastUpdated": "2026-03-19"
+  "lastUpdated": "2026-12-18"
 }

@@ -1173,7 +1173,7 @@
         "sourceInput": "6HPHK",
         "cancelText": "-"
       },
-      "nameZh": "斗气反攻"
+      "nameZh": "斗气反攻 (起身)"
     },
     {
       "name": "Battering Ram (Recovery)",
@@ -1601,11 +1601,11 @@
       "active": "3,7",
       "recovery": "35+15 land",
       "onBlock": "-40(-43)",
-      "onHit": "KD +25",
+      "onHit": "KD +19",
       "category": "special",
       "knockdown": {
         "type": "soft",
-        "advantage": 25
+        "advantage": 19
       },
       "notes": "Reduced damage 3rd active frame of 1st hit (will only do 1 hit for 600 damage on later active frames); cannot hit cross-up; can cancel into PP follow-up on hit for 1 Drive bar; 2nd hit whiffs vs. crouch block (reduced chip damage, worse advantage)",
       "raw": {
@@ -1636,13 +1636,13 @@
       "active": "3",
       "recovery": "14+16 land",
       "onBlock": "-",
-      "onHit": "KD +14",
+      "onHit": "HKD +10",
       "category": "special",
       "knockdown": {
-        "type": "soft",
-        "advantage": 14
+        "type": "hard",
+        "advantage": 10
       },
-      "notes": "Follow-up on hit only for 1 additional Drive bar; can whiff against high juggled opponent; counts as a separate hit for damage scaling",
+      "notes": "Follow-up on hit only for 1 additional Drive bar; can whiff against high juggled opponent; counts as a separate hit for damage scaling; leaves the opponent a set distance away if used midscreen (cannot pressure with a meaty throw or Drive Rush normal)",
       "raw": {
         "source": "supercombo",
         "moveName": "Slam Dunk",
@@ -1736,7 +1736,7 @@
         "sourceInput": "214[LP]",
         "cancelText": "SA3"
       },
-      "nameZh": "轻闪光指节 (蓄力)"
+      "nameZh": "重闪光指节 (蓄力)"
     },
     {
       "name": "LP Flash Knuckle (perfect)",
@@ -1774,7 +1774,7 @@
         "sourceInput": "pf.214[LP]",
         "cancelText": "SA3"
       },
-      "nameZh": "轻闪光指节 (完美)"
+      "nameZh": "重闪光指节 (完美)"
     },
     {
       "name": "MP Flash Knuckle",
@@ -1847,7 +1847,7 @@
         "sourceInput": "214[MP]",
         "cancelText": "SA3"
       },
-      "nameZh": "中闪光指节 (蓄力)"
+      "nameZh": "重闪光指节 (蓄力)"
     },
     {
       "name": "MP Flash Knuckle (perfect)",
@@ -1885,7 +1885,7 @@
         "sourceInput": "pf.214[MP]",
         "cancelText": "SA3"
       },
-      "nameZh": "中闪光指节 (完美)"
+      "nameZh": "重闪光指节 (完美)"
     },
     {
       "name": "HP Flash Knuckle",
@@ -2487,7 +2487,7 @@
         "sourceInput": "236236K",
         "cancelText": "-"
       },
-      "nameZh": "苍白骑士"
+      "nameZh": "苍白骑士 (CA)"
     },
     {
       "name": "Pale Rider (CA)",
@@ -2525,5 +2525,5 @@
       "nameZh": "苍白骑士 (CA)"
     }
   ],
-  "lastUpdated": "2026-11-26"
+  "lastUpdated": "2026-12-18"
 }

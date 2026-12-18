@@ -16,8 +16,15 @@ describe('Jamie Freeflow follow-up frame data', () => {
     expect(move?.knockdown?.advantage).toBe(31);
   });
 
+  it('keeps 6MK~MK~P at +2F for the default knockdown', () => {
+    const move = movesByInput.get('6MK~MK~P');
+
+    expect(move).toBeDefined();
+    expect(move?.onHit).toMatch(/KD \+2/);
+    expect(move?.knockdown?.advantage).toBe(2);
+  });
+
   it.each([
-    '6MK~MK~P',
     '236LP~6K~6K',
     '236MP~6K~6K',
     '236HP~6K~6K',

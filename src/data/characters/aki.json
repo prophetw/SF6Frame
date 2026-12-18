@@ -23,12 +23,13 @@
       "onHit": "+4",
       "category": "normal",
       "cancels": [
+        "Chain",
         "Special",
         "Super",
         "Target Combo",
         "Drive Rush"
       ],
-      "notes": "Sinister Slide cancel: +1/-4; short range and not chainable, primarily used for the 5LP~LP Target Combo",
+      "notes": "Chains into 5LP/2LP/2LK (delay required for consecutive 5LPs) or the 5LP~LP TC if chained quickly; Sinister Slide cancel: +1/-4",
       "raw": {
         "source": "supercombo",
         "moveName": "Stand LP",
@@ -46,7 +47,7 @@
         "hitstun": 13,
         "sourceName": "Stand LP",
         "sourceInput": "5LP",
-        "cancelText": "Sp SA TC"
+        "cancelText": "Chn Sp SA TC"
       },
       "nameZh": "站立轻拳"
     },
@@ -65,7 +66,7 @@
         "Super",
         "Drive Rush"
       ],
-      "notes": "2 extra recovery frames on whiff/block; Sinister Slide cancel: +9/+5; moves A.K.I. forward; useful combo tool after 5MK or in counter-hit routes but does not combo into 236PP; high active frame count makes it useful as a meaty (up to +7/+1); special/DR cancel is delayed until after 2nd active frame",
+      "notes": "2 extra recovery frames on whiff/block; Sinister Slide cancel: +9/+5; moves A.K.I. forward; useful combo tool after 5MK or in counter-hit routes but does not combo into 236PP; high active frame count makes it useful as a meaty (up to +7/+1); special/DR/DI cancel is delayed until after 2nd active frame",
       "raw": {
         "source": "supercombo",
         "moveName": "Stand MP",
@@ -245,7 +246,7 @@
         "Super",
         "Drive Rush"
       ],
-      "notes": "Chains into 2LP/2LK (true blockstring into 2LP); Sinister Slide cancel: +3/-2; topmost hurtbox on frames 1-5 is vulnerable only to aerial strikes (preventing its use as an anti-air)",
+      "notes": "Chains into 5LP/2LP/2LK (true blockstring into 2LP); Sinister Slide cancel: +3/-2; topmost hurtbox on frames 1-5 is vulnerable only to aerial strikes (preventing its use as an anti-air)",
       "raw": {
         "source": "supercombo",
         "moveName": "Crouch LP",
@@ -313,12 +314,13 @@
       "recovery": "28",
       "onBlock": "-8",
       "onHit": "KD +27",
+      "onPunishCounter": "HKD +49",
       "category": "normal",
       "knockdown": {
         "type": "soft",
         "advantage": 27
       },
-      "notes": "Hitbox does not move during active frames (cannot space to make it safer in neutral); very disjointed hitbox, but easily punished in neutral; has some juggle potential",
+      "notes": "Hitbox does not move during active frames (cannot space to make it safer in neutral); very disjointed hitbox, but easily punished in neutral; has some juggle potential; poisons the opponent on Punish Counter",
       "raw": {
         "source": "supercombo",
         "moveName": "Xiu She",
@@ -353,7 +355,7 @@
         "Chain",
         "Drive Rush"
       ],
-      "notes": "Chains into 2LP/2LK; highest range light normal, can be used in 4-hit blockstrings and to stuff grounded approaches",
+      "notes": "Chains into 5LP/2LP/2LK; highest range light normal, can be used in 4-hit blockstrings and to stuff grounded approaches",
       "raw": {
         "source": "supercombo",
         "moveName": "Crouch LK",
@@ -646,7 +648,7 @@
       "startup": "24",
       "active": "3",
       "recovery": "18",
-      "onBlock": "-2",
+      "onBlock": "-3",
       "onHit": "+3",
       "category": "normal",
       "notes": "Relatively slow overhead that leads to combos with meaty timing or Drive Rush",
@@ -657,13 +659,13 @@
         "startup": 24,
         "active": 3,
         "recovery": 18,
-        "onBlock": -2,
+        "onBlock": -3,
         "onHit": 3,
         "dmg": 600,
         "total": 44,
         "moveType": "normal",
         "section": "Normals and Target Combos",
-        "blockstun": 19,
+        "blockstun": 18,
         "hitstun": 24,
         "sourceName": "Pu Lao",
         "sourceInput": "3MP",
@@ -676,30 +678,30 @@
       "input": "6HP",
       "damage": "900",
       "startup": "16",
-      "active": "3",
-      "recovery": "20(21)",
-      "onBlock": "-4",
+      "active": "4",
+      "recovery": "19(20)",
+      "onBlock": "-3",
       "onHit": "+3",
       "category": "normal",
       "cancels": [
         "Super",
         "Drive Rush"
       ],
-      "notes": "1f extra recovery on whiff; great poke that is safe on block due to pushback; hitconfirmable into Super",
+      "notes": "1f extra recovery on whiff; great poke that is safe on block; hitconfirmable into Super",
       "raw": {
         "source": "supercombo",
         "moveName": "Chi Wen",
         "plnCmd": "6HP",
         "startup": 16,
-        "active": 3,
-        "recovery": 21,
-        "onBlock": -4,
+        "active": 4,
+        "recovery": 20,
+        "onBlock": -3,
         "onHit": 3,
         "dmg": 900,
         "total": 39,
         "moveType": "normal",
         "section": "Normals and Target Combos",
-        "blockstun": 19,
+        "blockstun": 20,
         "hitstun": 26,
         "sourceName": "Chi Wen",
         "sourceInput": "6HP",
@@ -777,7 +779,7 @@
       "damage": "300(240)",
       "startup": "8",
       "active": "2",
-      "recovery": "14(16)",
+      "recovery": "15(17)",
       "onBlock": "-3",
       "onHit": "+1",
       "category": "normal",
@@ -786,22 +788,22 @@
         "Super",
         "Drive Rush"
       ],
-      "notes": "2f extra recovery on block; 2nd LP can be input with any non-crouching direction; () refers to scaled damage from 5LP combo starter; has a 3f blockstring gap between hits; combos into 236LP, 236HP, 214HP, or 214PP; Sinister Slide cancel: +5/+3; DR cancel is delayed until after 2nd active frame",
+      "notes": "2f extra recovery on block; 2nd LP can be input with any non-crouching direction; () refers to scaled damage from 5LP combo starter; has a 3f blockstring gap between hits; combos into 236LP/MP/HP, 214HP, 214PP, or close range 214LP; Sinister Slide cancel: +6/+4; DR cancel is delayed until after 1st recovery frame",
       "raw": {
         "source": "supercombo",
         "moveName": "Hun Dun",
         "plnCmd": "5LP~LP",
         "startup": 8,
         "active": 2,
-        "recovery": 16,
+        "recovery": 17,
         "onBlock": -3,
         "onHit": 1,
         "dmg": 300,
-        "total": 25,
+        "total": 26,
         "moveType": "normal",
         "section": "Normals and Target Combos",
-        "blockstun": 13,
-        "hitstun": 17,
+        "blockstun": 14,
+        "hitstun": 18,
         "sourceName": "Hun Dun",
         "sourceInput": "5LP~LP",
         "cancelText": "Sp SA"
@@ -816,13 +818,13 @@
       "active": "3",
       "recovery": "24(29)",
       "onBlock": "-15",
-      "onHit": "KD +34",
+      "onHit": "KD +44",
       "category": "normal",
       "knockdown": {
         "type": "soft",
-        "advantage": 34
+        "advantage": 44
       },
-      "notes": "5f extra recovery on block; poisons the opponent on hit; triggers Toxic Blossom, launching opponent into limited juggle state; always a true blockstring even at max delay; hitconfirmable from 5HP",
+      "notes": "5f extra recovery on block; poisons the opponent on hit; puts opponent into a limited juggle state; juggles into 2HP/SA1/SA3 midscreen (unless starting too far away) as well as 2HK/236HP in the corner; sets up a safe jump anywhere on screen (unless starting too far away midscreen); triggers Toxic Blossom, launching opponent even higher (gains juggles into 236MP/236PP/SA2/DR~5HK); always a true blockstring even at max delay; hitconfirmable from 5HP",
       "raw": {
         "source": "supercombo",
         "moveName": "Qiong Qi",
@@ -852,12 +854,13 @@
       "recovery": "23",
       "onBlock": "-",
       "onHit": "KD +19",
+      "onPunishCounter": "HKD +19",
       "category": "throw",
       "knockdown": {
         "type": "soft",
         "advantage": 19
       },
-      "notes": "Can walk 16-17f for a corner throw loop (strict timing to beat 4f normals); 1f more lenient vs. Marisa and 2f more lenient vs. Blanka/E.Honda/Zangief; a successful Throw Escape builds 1 Drive bar and 1000 Super gauge (10% bar); Throw Escape is awarded to a random player if input simultaneously",
+      "notes": "Can walk 16-17f for a corner throw loop (strict timing to beat 4f normals); 1f more lenient vs. Marisa and 2f more lenient vs. Blanka/E.Honda/Zangief; a successful Throw Escape builds 0.5 Drive bars for the defender; Throw Escape is awarded to a random player if input simultaneously",
       "raw": {
         "source": "supercombo",
         "moveName": "Whisper",
@@ -886,12 +889,13 @@
       "recovery": "23",
       "onBlock": "-",
       "onHit": "KD +20",
+      "onPunishCounter": "HKD +20",
       "category": "throw",
       "knockdown": {
         "type": "soft",
         "advantage": 20
       },
-      "notes": "Side switch; after corner side switch, can Drive Rush for a true strike/throw mixup (auto-timed 5MP becomes +11 oH / +5 oB); a successful Throw Escape builds 1 Drive bar and 1000 Super gauge (10% bar); Throw Escape is awarded to a random player if input simultaneously",
+      "notes": "Side switch; after corner side switch, can Drive Rush for a true strike/throw mixup (auto-timed 5MP becomes +11 oH / +5 oB); a successful Throw Escape builds 0.5 Drive bars for the defender; Throw Escape is awarded to a random player if input simultaneously",
       "raw": {
         "source": "supercombo",
         "moveName": "Gluttony",
@@ -959,7 +963,7 @@
         "type": "soft",
         "advantage": 23
       },
-      "notes": "Performed by holding 6HPHK on wakeup; 5f extra recovery on hit; does not have any screen freeze; see Drive Reversal.",
+      "notes": "Performed by inputting 6HPHK during blockstun; 5f extra recovery on hit; freezes the screen for 4f during startup; see Drive Reversal.",
       "raw": {
         "source": "supercombo",
         "moveName": "Feng Shi (Block)",
@@ -1150,7 +1154,7 @@
       "cancels": [
         "SA3"
       ],
-      "notes": "Poisons opponent on hit; striking the bubble projectile before it makes contact with the opponent causes it to burst, dealing more damage; the burst itself is a large stationary 1-hit projectile hitbox with 6 active frames",
+      "notes": "Poisons opponent on hit; refers to the non-burst version (projectile dissipates, causing the whip to strike the opponent rather than the bubble); [] refers to data when whip connects during Toxic Blossom, causing a limited juggle state; the whip is a 1-hit projectile that will detonate the 214LP bubble if still active on-screen (despite being a projectile, a perfect parry gives screen freeze like a strike); at close range, there is a 1f gap between the projectile and whip on block (can be delayed to create frame traps from farther ranges)",
       "raw": {
         "source": "supercombo",
         "moveName": "Nightshade Chaser",
@@ -1190,7 +1194,7 @@
         "type": "soft",
         "advantage": 25
       },
-      "notes": "Poisons opponent on hit; striking the bubble projectile before it makes contact with the opponent causes it to burst, dealing more damage; the burst itself is a large stationary 2-hit OD projectile hitbox; damage/chip/KD Advantage are changed if only 1 hit of the detonation connects on opponent (this can happen when detonating from max range, or immediately after the first hit of 214PP connects); opponent is launched higher on hit, allowing follow-up juggles (much more juggle potential if only the 1 hit of 214PP Burst connects)",
+      "notes": "Poisons opponent on hit or block (but not parry); refers to the non-burst version (projectile dissipates, causing the whip to strike the opponent rather than the bubble); [] refers to data when whip connects during Toxic Blossom; the whip is a projectile that will detonate the 214PP bubble if still active on-screen (despite being a projectile, a perfect parry gives screen freeze like a strike)",
       "raw": {
         "source": "supercombo",
         "moveName": "Nightshade Chaser",
@@ -1399,7 +1403,7 @@
       "onBlock": "-14(-11)",
       "onHit": "+4",
       "category": "special",
-      "notes": "Strike hitbox with 1-hit OD projectile durability; poisons opponent on hit; A.K.I. pulls herself toward opponent on hit (fully invincible during pull animation);  causes crumple on grounded hit (+5 before opponent becomes airborne, or +9 on Punish Counter) and resets the juggle counter vs. airborne opponents (free juggle state); only the  follow-up is Super cancelable; slightly better block advantage if spaced out (cannot hit on final active frame in neutral, as hitbox doesn't move after 4th active frame); extended arm is projectile invincible 20-25f (great anti-projectile tool due to speed and range); Counter-hit/Punish Counter bonus advantage carries through the follow-up hit; mid-combo damage scaling does not apply to Toxic Blossom version",
+      "notes": "Strike hitbox with 1-hit OD projectile durability; poisons opponent on hit; A.K.I. pulls herself toward opponent on hit (fully invincible during pull animation);  causes crumple on grounded hit (+5 before opponent becomes airborne, or +9 on Punish Counter) and resets the juggle counter vs. airborne opponents (free juggle state); only the  follow-up is Super cancelable; slightly better block advantage if spaced out (cannot hit on final active frame in neutral, as hitbox doesn't move after 4th active frame); extended arm is projectile invincible 20-25f (great anti-projectile tool due to speed and range); Counter-hit/Punish Counter bonus advantage carries through the follow-up hit; mid-combo damage scaling does not apply to Toxic Blossom version; refunds 2000 Drive gauge on Toxic Blossom hit (after spending the initial 20000, so it will not prevent Burnout if A.K.I. has just under 2 Drive bars)",
       "raw": {
         "source": "supercombo",
         "moveName": "Serpent Lash",
@@ -1429,16 +1433,16 @@
       "active": "2(5)2(4)2(5)2",
       "recovery": "18 land",
       "onBlock": "-3",
-      "onHit": "KD +1",
+      "onHit": "KD +2",
       "category": "special",
       "cancels": [
         "SA3"
       ],
       "knockdown": {
         "type": "soft",
-        "advantage": 1
+        "advantage": 2
       },
-      "notes": "Shortest trajectory; cannot hit cross-up; Counter-hit/Punish Counter bonus advantage applies to all hits; landing recovery has a crouch-sized hurtbox despite being in a standing state; first 2 hits will whiff on crouching opponents (less damage, chip, Drive Dmg)",
+      "notes": "Shortest trajectory; cannot hit cross-up; Counter-hit/Punish Counter bonus advantage applies to all hits; landing recovery has a crouch-sized hurtbox despite being in a standing state; first 2 hits will whiff on crouching opponents (less damage, chip, Drive Dmg); gives a strike/throw mixup on hit, a light combo extension on counter-hit, and a 5MP combo extension on Punish Counter (very effective as a throw bait); does not extend a large downward hurtbox during startup like other versions (harder for opponent to anti-air with grounded normals)",
       "raw": {
         "source": "supercombo",
         "moveName": "Cruel Fate",
@@ -1476,7 +1480,7 @@
         "type": "soft",
         "advantage": 3
       },
-      "notes": "Medium trajectory; cannot hit cross-up; Counter-hit/Punish Counter bonus advantage applies to all hits; landing recovery has a crouch-sized hurtbox despite being in a standing state; first 2 hits will whiff on crouching opponents (less damage, chip, Drive Dmg)",
+      "notes": "Medium trajectory; cannot hit cross-up; Counter-hit/Punish Counter bonus advantage applies to all hits; landing recovery has a crouch-sized hurtbox despite being in a standing state; first 2 hits will whiff on crouching opponents (less damage, chip, Drive Dmg); extends a large projectile invincible hurtbox downward on frames 21-27 (makes it easier for opponents to anti-air A.K.I.)",
       "raw": {
         "source": "supercombo",
         "moveName": "Cruel Fate",
@@ -1514,7 +1518,7 @@
         "type": "soft",
         "advantage": 4
       },
-      "notes": "Farthest trajectory; cannot hit cross-up; Counter-hit/Punish Counter bonus advantage applies to all hits; landing recovery has a crouch-sized hurtbox despite being in a standing state; first 2 hits will whiff on crouching opponents (less damage, chip, Drive Dmg); can link naturally into 2LP for a follow-up combo; pushback on block keeps A.K.I. out of throw range but also weakens her Burnout pressure",
+      "notes": "Farthest trajectory; cannot hit cross-up; Counter-hit/Punish Counter bonus advantage applies to all hits; landing recovery has a crouch-sized hurtbox despite being in a standing state; first 2 hits will whiff on crouching opponents (less damage, chip, Drive Dmg); can link naturally into 2LP for a follow-up combo; pushback on block keeps A.K.I. out of throw range but also weakens her Burnout pressure; extends a large projectile invincible hurtbox downward on frames 26-32 (makes it easier for opponents to anti-air A.K.I.)",
       "raw": {
         "source": "supercombo",
         "moveName": "Cruel Fate",
@@ -1553,7 +1557,7 @@
         "type": "hard",
         "advantage": 42
       },
-      "notes": "Hold left/right to steer trajectory; cannot hit cross-up; Counter-hit/Punish Counter bonus advantage applies to all hits on non-cinematic version; landing recovery has a crouch-sized hurtbox despite being in a standing state; goes into grab animation on a grounded hit for full damage and follow-up oki, but 3rd/4th hits can get a non-cinematic hit late in the active frames (400~640 damage); poisons opponent on hit (cinematic or non-cinematic); puts airborne opponents into a limited juggle OTG state (KD +51~58); Super cancel works only on non-cinematic version; SA2 cancel will not combo unless LP version lands as a counter-hit or Punish Counter",
+      "notes": "Hold left/right to steer trajectory; cannot hit cross-up; Counter-hit/Punish Counter bonus advantage applies to all hits on non-cinematic version; landing recovery has a crouch-sized hurtbox despite being in a standing state; goes into grab animation on a grounded hit for full damage and follow-up oki, but 3rd/4th hits can get a non-cinematic hit late in the active frames (400~640 damage); poisons opponent on hit (cinematic or non-cinematic); puts airborne opponents into a limited juggle OTG state (KD +51~58); Super cancel works only on non-cinematic version; SA2 cancel will not combo unless LP version lands as a counter-hit or Punish Counter; extends a large projectile invincible hurtbox downward on frames 23-27 (makes it easier for opponents to anti-air A.K.I.)",
       "raw": {
         "source": "supercombo",
         "moveName": "Cruel Fate",
@@ -1822,7 +1826,7 @@
     {
       "name": "Entrapment",
       "input": "2PP~LPLK",
-      "damage": "1852 (2222)",
+      "damage": "1852",
       "startup": "11+23",
       "active": "3",
       "recovery": "55",
@@ -1833,7 +1837,7 @@
         "type": "hard",
         "advantage": 16
       },
-      "notes": "During Sinister Slide; () refer to Punish Counter damage; good range but slow startup",
+      "notes": "During Sinister Slide; 2222 damage on Punish Counter; good range but slow startup",
       "raw": {
         "source": "supercombo",
         "moveName": "Entrapment",
@@ -1902,7 +1906,7 @@
         "type": "soft",
         "advantage": 30
       },
-      "notes": "No invincibility; Super-priority projectile hitboxes; button strength determines distance (LP close/mid range, MP mid range to full screen, HP full screen); poisons the opponent on hit; creates a pool that lasts 700f, poisoning opponent while in close proximity; reapplies poison as long as opponent is close to pool; pool placement depends on button strength used; poison pool moves forward after MP/HP versions; SA2 poison pool can exist simultaneously with 214MP pool (poison does not stack); MP version can be used to counter projectiles (if too far, may drop out; if too close, A.K.I. will be hit before projectile dissipates); heavier versions can whiff if used from close range, especially vs. crouching; opponent cannot Drive Reversal until the 2nd to last hit (right before poison detonation)",
+      "notes": "No invincibility; Super-priority projectile hitboxes; button strength determines distance (LP close/mid range, MP mid range to full screen, HP full screen); Modern Controls: hold back/neutral/forward to choose move strength; poisons the opponent on hit; creates a pool that lasts 700f, poisoning opponent while in close proximity; reapplies poison as long as opponent is close to pool; pool placement depends on button strength used; poison pool moves forward after MP/HP versions; SA2 poison pool can exist simultaneously with 214MP pool (poison does not stack); MP version can be used to counter projectiles (if too far, may drop out; if too close, A.K.I. will be hit before projectile dissipates); heavier versions can whiff if used from close range, especially vs. crouching; opponent cannot Drive Reversal until the 2nd to last hit (right before poison detonation)",
       "raw": {
         "source": "supercombo",
         "moveName": "Tainted Talons",
@@ -1937,7 +1941,7 @@
         "type": "hard",
         "advantage": 30
       },
-      "notes": "Cannot hit cross-up; available at 25% HP or below; cinematic time regenerates ~2.2 Drive bars for A.K.I.",
+      "notes": "Cannot hit cross-up; cinematic time regenerates ~2.2 Drive bars for A.K.I.",
       "raw": {
         "source": "supercombo",
         "moveName": "Claws of Ya Zi",
@@ -1959,5 +1963,5 @@
       "nameZh": "睚眦之爪"
     }
   ],
-  "lastUpdated": "2026-03-19"
+  "lastUpdated": "2026-12-18"
 }

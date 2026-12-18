@@ -122,12 +122,12 @@
     },
     {
       "name": "Marisa Style (HP)",
-      "input": "5",
+      "input": "5[HP]",
       "damage": "1200",
       "startup": "23(5)",
       "active": "2",
       "recovery": "21(22)",
-      "onBlock": "+4",
+      "onBlock": "+5",
       "onHit": "+7",
       "category": "normal",
       "cancels": [
@@ -138,20 +138,20 @@
       "raw": {
         "source": "supercombo",
         "moveName": "Marisa Style (HP)",
-        "plnCmd": "5",
+        "plnCmd": "5[HP]",
         "startup": 23,
         "active": 2,
         "recovery": 22,
-        "onBlock": 4,
+        "onBlock": 5,
         "onHit": 7,
         "dmg": 1200,
         "total": 46,
         "moveType": "normal",
         "section": "Normals and Target Combos",
-        "blockstun": 27,
+        "blockstun": 28,
         "hitstun": 30,
         "sourceName": "Marisa Style (HP)",
-        "sourceInput": "5",
+        "sourceInput": "5[HP]",
         "cancelText": "TC"
       },
       "nameZh": "玛丽莎流(重拳)"
@@ -171,7 +171,7 @@
         "Super",
         "Drive Rush"
       ],
-      "notes": "At farther ranges, can only combo into SA2; special cancel is delayed until after 2nd recovery frame; DR cancel is delayed until after 3rd recovery frame",
+      "notes": "At farther ranges, can only combo into SA2; special/DI cancel is delayed until after 2nd recovery frame; DR cancel is delayed until after 3rd recovery frame",
       "raw": {
         "source": "supercombo",
         "moveName": "Stand LK",
@@ -258,6 +258,41 @@
       "nameZh": "站立重脚"
     },
     {
+      "name": "Marisa Style (HP)",
+      "input": "5[HK]",
+      "damage": "1200",
+      "startup": "24(10)",
+      "active": "2",
+      "recovery": "25",
+      "onBlock": "+1",
+      "onHit": "KD +36",
+      "category": "normal",
+      "knockdown": {
+        "type": "soft",
+        "advantage": 36
+      },
+      "notes": "Releasing the button on frames 5-13 results in uncharged version with 10f startup; puts airborne opponents into limited juggle state; Punish Counter causes free juggle state",
+      "raw": {
+        "source": "supercombo",
+        "moveName": "Marisa Style (HP)",
+        "plnCmd": "5[HK]",
+        "startup": 24,
+        "active": 2,
+        "recovery": 25,
+        "onBlock": 1,
+        "onHit": null,
+        "dmg": 1200,
+        "total": 50,
+        "moveType": "normal",
+        "section": "Normals and Target Combos",
+        "blockstun": 28,
+        "sourceName": "Marisa Style (HP)",
+        "sourceInput": "5[HK]",
+        "cancelText": "-"
+      },
+      "nameZh": "玛丽莎流(重拳)"
+    },
+    {
       "name": "Crouch LP",
       "input": "2LP",
       "damage": "300",
@@ -273,7 +308,7 @@
         "Super",
         "Drive Rush"
       ],
-      "notes": "Chains into 2LP/2LK; Marisa's only 4f normal; special cancel is delayed until after active frames; DR cancel is delayed until after 2nd recovery frame",
+      "notes": "Chains into 2LP/2LK; Marisa's only 4f normal; special/DI cancel is delayed until after active frames; DR cancel is delayed until after 2nd recovery frame",
       "raw": {
         "source": "supercombo",
         "moveName": "Crouch LP",
@@ -341,12 +376,13 @@
       "recovery": "23",
       "onBlock": "-6",
       "onHit": "KD +35",
+      "onPunishCounter": "KD +54",
       "category": "normal",
       "knockdown": {
         "type": "soft",
         "advantage": 35
       },
-      "notes": "Can hold button 17f for improved properties; slow but solid anti-air; cannot hit cross-up; only first 2 active frames hit grounded opponents; active frames 3-5 only hit airborne opponents; puts opponent into limited juggle state on hit (higher launch vs. airborne, and much higher on Punish Counter)",
+      "notes": "Can hold button 17f for improved properties; slow but solid anti-air; cannot hit cross-up; only first 2 active frames hit grounded opponents; active frames 3-5 only hit airborne opponents (active frame 3 extends a much wider anti-air hitbox); puts opponent into limited juggle state on hit (higher launch vs. airborne, and much higher on Punish Counter)",
       "raw": {
         "source": "supercombo",
         "moveName": "Crouch HP",
@@ -369,13 +405,14 @@
     },
     {
       "name": "Crouch HP (Hold)",
-      "input": "2",
+      "input": "2[HP]",
       "damage": "1000",
       "startup": "21(4)",
       "active": "6",
       "recovery": "21",
       "onBlock": "-3",
       "onHit": "KD +52",
+      "onPunishCounter": "KD +61",
       "category": "normal",
       "cancels": [
         "Super",
@@ -385,11 +422,11 @@
         "type": "soft",
         "advantage": 52
       },
-      "notes": "Launches opponent into limited juggle state on hit, and much higher launch on Punish Counter; useful for continuing juggles; cannot hit cross-up and too slow to realistically anti-air; only first 2 active frames hit grounded opponents; active frames 3-6 only hit airborne opponents; releasing the button on frames 5-16 results in uncharged version with 4f startup; only Super cancelable on the first 2 active frames; can always combo into a fully charged SA1 for incredible 1-bar damage; hitstop is 2 frames longer on hit than on block for easier cancel hitconfirms",
+      "notes": "Launches opponent into limited juggle state on hit, and much higher launch on Punish Counter; useful for continuing juggles; cannot hit cross-up and too slow to realistically anti-air; only first 2 active frames hit grounded opponents; active frames 3-6 only hit airborne opponents and extend a much wider anti-air hitbox; releasing the button on frames 5-16 results in uncharged version with 4f startup; only Super cancelable on the first 2 active frames; can always combo into a fully charged SA1 for incredible 1-bar damage; hitstop is 2 frames longer on hit than on block for easier cancel hitconfirms",
       "raw": {
         "source": "supercombo",
         "moveName": "Crouch HP (Hold)",
-        "plnCmd": "2",
+        "plnCmd": "2[HP]",
         "startup": 21,
         "active": 6,
         "recovery": 21,
@@ -401,7 +438,7 @@
         "section": "Normals and Target Combos",
         "blockstun": 24,
         "sourceName": "Crouch HP (Hold)",
-        "sourceInput": "2",
+        "sourceInput": "2[HP]",
         "cancelText": "SA"
       },
       "nameZh": "蹲重拳(蓄力)"
@@ -448,11 +485,11 @@
       "damage": "600",
       "startup": "9",
       "active": "3",
-      "recovery": "18",
+      "recovery": "17(18)",
       "onBlock": "-2",
-      "onHit": "+3",
+      "onHit": "+5",
       "category": "normal",
-      "notes": "Solid low poke with good range and hitbox priority; can lead to 5MP~MP combos out of Drive Rush at closer ranges; topmost hurtboxes on frames 9-16 are projectile invincible (avoids Sagat's MP/HP Tiger Shot but becomes vulnerable on frame 17~)",
+      "notes": "1f extra recovery on whiff/block; solid low poke with good range and hitbox priority; strong Drive Rush starter that links into 4HP or 5MP~MP at close range, 2MP at mid range, or 6MP from farther out; topmost hurtboxes on frames 9-16 are projectile invincible (avoids Sagat's MP/HP Tiger Shot but becomes vulnerable on frame 17~)",
       "raw": {
         "source": "supercombo",
         "moveName": "Crouch MK",
@@ -461,13 +498,13 @@
         "active": 3,
         "recovery": 18,
         "onBlock": -2,
-        "onHit": 3,
+        "onHit": 5,
         "dmg": 600,
         "total": 29,
         "moveType": "normal",
         "section": "Normals and Target Combos",
-        "blockstun": 19,
-        "hitstun": 24,
+        "blockstun": 18,
+        "hitstun": 25,
         "sourceName": "Crouch MK",
         "sourceInput": "2MK",
         "cancelText": "-"
@@ -483,6 +520,7 @@
       "recovery": "26",
       "onBlock": "-11",
       "onHit": "KD +29",
+      "onPunishCounter": "HKD +44",
       "category": "normal",
       "knockdown": {
         "type": "soft",
@@ -508,6 +546,42 @@
         "cancelText": "-"
       },
       "nameZh": "盖亚猛击"
+    },
+    {
+      "name": "Crouch HP (Hold)",
+      "input": "2[HK]",
+      "damage": "1200",
+      "startup": "20(4)",
+      "active": "3",
+      "recovery": "20(23)",
+      "onBlock": "-3",
+      "onHit": "HKD +35",
+      "onPunishCounter": "HKD +50",
+      "category": "normal",
+      "knockdown": {
+        "type": "hard",
+        "advantage": 35
+      },
+      "notes": "3f extra recovery on whiff; Hard Knockdown on grounded opponents (regular knockdown with increased advantage on airborne opponents); has juggle potential and keeps the opponent in a limited juggle state (e.g. corner OTG bounce > 2 > SA2); releasing the button on frames 7-15 results in uncharged version with 4f startup; topmost hurtboxes on frames 1-7 are projectile invincible (avoids Sagat's MP/HP Tiger Shot but becomes vulnerable on frame 8~)",
+      "raw": {
+        "source": "supercombo",
+        "moveName": "Crouch HP (Hold)",
+        "plnCmd": "2[HK]",
+        "startup": 20,
+        "active": 3,
+        "recovery": 23,
+        "onBlock": -3,
+        "onHit": null,
+        "dmg": 1200,
+        "total": 45,
+        "moveType": "normal",
+        "section": "Normals and Target Combos",
+        "blockstun": 20,
+        "sourceName": "Crouch HP (Hold)",
+        "sourceInput": "2[HK]",
+        "cancelText": "-"
+      },
+      "nameZh": "蹲重拳(蓄力)"
     },
     {
       "name": "Jump LP",
@@ -611,7 +685,7 @@
     },
     {
       "name": "Marisa Style (j.HP)",
-      "input": "j.",
+      "input": "j.[HP]",
       "damage": "1500",
       "startup": "28(5)",
       "active": "6",
@@ -623,11 +697,11 @@
         "type": "hard",
         "advantage": 69
       },
-      "notes": "Releasing the button on frames 5-22 results in uncharged version with 5f startup; causes spike knockdown; lower body projectile invuln 28-37f except around attack hitbox (cannot be used to avoid the 2nd hit of JP's OD Amnesia bombs)",
+      "notes": "Releasing the button on frames 5-19 results in uncharged version with 5f startup; causes spike knockdown; lower body projectile invuln 28-37f except around attack hitbox (cannot be used to avoid the 2nd hit of JP's OD Amnesia bombs)",
       "raw": {
         "source": "supercombo",
         "moveName": "Marisa Style (j.HP)",
-        "plnCmd": "j.",
+        "plnCmd": "j.[HP]",
         "startup": 28,
         "active": 6,
         "recovery": 3,
@@ -639,7 +713,7 @@
         "section": "Normals and Target Combos",
         "blockstun": 21,
         "sourceName": "Marisa Style (j.HP)",
-        "sourceInput": "j.",
+        "sourceInput": "j.[HP]",
         "cancelText": "-"
       },
       "nameZh": "玛丽莎流(跳重拳)"
@@ -741,10 +815,45 @@
       "nameZh": "跳跃重脚"
     },
     {
+      "name": "Marisa Style (j.HP)",
+      "input": "j.[HK]",
+      "damage": "1500",
+      "startup": "29(3)",
+      "active": "6",
+      "recovery": "3 land",
+      "onBlock": "+13(+18)",
+      "onHit": "HKD +70(+75)",
+      "category": "normal",
+      "knockdown": {
+        "type": "hard",
+        "advantage": 70
+      },
+      "notes": "Releasing the button on frames 7-19 results in uncharged version with 3f startup; causes spike knockdown; lower body projectile invuln 29-37f except around attack hitbox (cannot be used to avoid the 2nd hit of JP's OD Amnesia bombs)",
+      "raw": {
+        "source": "supercombo",
+        "moveName": "Marisa Style (j.HP)",
+        "plnCmd": "j.[HK]",
+        "startup": 29,
+        "active": 6,
+        "recovery": 3,
+        "onBlock": 13,
+        "onHit": null,
+        "dmg": 1500,
+        "total": 37,
+        "moveType": "normal",
+        "section": "Normals and Target Combos",
+        "blockstun": 22,
+        "sourceName": "Marisa Style (j.HP)",
+        "sourceInput": "j.[HK]",
+        "cancelText": "-"
+      },
+      "nameZh": "玛丽莎流(跳重拳)"
+    },
+    {
       "name": "Novacule 1",
       "input": "6MP",
       "damage": "800",
-      "startup": "10",
+      "startup": "9",
       "active": "2",
       "recovery": "20",
       "onBlock": "-3",
@@ -754,18 +863,18 @@
         "Target Combo",
         "Drive Rush"
       ],
-      "notes": "Strong forward movement with useful links out after Counter-hit, Punish Counter, or Drive Rush; has 2 hitconfirmable Target Combo follow-ups",
+      "notes": "Strong forward movement and can link into light normals after Counter-hit, Punish Counter, or Drive Rush; has 2 hitconfirmable Target Combo follow-ups; useful link option out of DR~2MK due to its range, forces stand on Punish Counter to ensure that 6MP~HK can always connect",
       "raw": {
         "source": "supercombo",
         "moveName": "Novacule 1",
         "plnCmd": "6MP",
-        "startup": 10,
+        "startup": 9,
         "active": 2,
         "recovery": 20,
         "onBlock": -3,
         "onHit": 2,
         "dmg": 800,
-        "total": 31,
+        "total": 30,
         "moveType": "normal",
         "section": "Normals and Target Combos",
         "blockstun": 19,
@@ -791,7 +900,7 @@
         "Super",
         "Drive Rush"
       ],
-      "notes": "3f extra recovery on whiff; can hold button 17f for improved properties; causes air reset when juggled into without Drive Rush; short range but important in combos and pressure; special/DR cancel is delayed until after 2nd recovery frame",
+      "notes": "3f extra recovery on whiff; can hold button 17f for improved properties; causes air reset when juggled into without Drive Rush; short range but important in combos and pressure; special/DR/DI cancel is delayed until after 2nd recovery frame",
       "raw": {
         "source": "supercombo",
         "moveName": "Magna Bunker",
@@ -815,7 +924,7 @@
     },
     {
       "name": "Magna Bunker (Hold)",
-      "input": "4",
+      "input": "4[HP]",
       "damage": "1000",
       "startup": "20(3)",
       "active": "2",
@@ -832,7 +941,7 @@
       "raw": {
         "source": "supercombo",
         "moveName": "Magna Bunker (Hold)",
-        "plnCmd": "4",
+        "plnCmd": "4[HP]",
         "startup": 20,
         "active": 2,
         "recovery": 24,
@@ -845,7 +954,7 @@
         "blockstun": 25,
         "hitstun": 34,
         "sourceName": "Magna Bunker (Hold)",
-        "sourceInput": "4",
+        "sourceInput": "4[HP]",
         "cancelText": "Sp SA"
       },
       "nameZh": "马格纳掩体(蓄力)"
@@ -888,7 +997,7 @@
     },
     {
       "name": "Malleus Breaker 1 (Hold)",
-      "input": "3",
+      "input": "3[HP]",
       "damage": "1000",
       "startup": "28(14)",
       "active": "2",
@@ -904,7 +1013,7 @@
       "raw": {
         "source": "supercombo",
         "moveName": "Malleus Breaker 1 (Hold)",
-        "plnCmd": "3",
+        "plnCmd": "3[HP]",
         "startup": 28,
         "active": 2,
         "recovery": 19,
@@ -917,7 +1026,7 @@
         "blockstun": 23,
         "hitstun": 26,
         "sourceName": "Malleus Breaker 1 (Hold)",
-        "sourceInput": "3",
+        "sourceInput": "3[HP]",
         "cancelText": "TC"
       },
       "nameZh": "重锤粉碎1(蓄力)"
@@ -928,9 +1037,9 @@
       "damage": "900",
       "startup": "14",
       "active": "4",
-      "recovery": "21",
-      "onBlock": "-3",
-      "onHit": "0",
+      "recovery": "20",
+      "onBlock": "-2",
+      "onHit": "+4",
       "category": "normal",
       "cancels": [
         "Special",
@@ -938,22 +1047,22 @@
         "Target Combo",
         "Drive Rush"
       ],
-      "notes": "Can hold button 21f for improved properties; has a hitconfirmable Target Combo follow-up; forces stand on hit",
+      "notes": "Can hold button 21f for improved properties; has a hitconfirmable Target Combo follow-up; forces stand on hit; forward movement ensures a link into 2LP on hit or into 4HP on counter-hit",
       "raw": {
         "source": "supercombo",
         "moveName": "Falx Crusher 1",
         "plnCmd": "6HK",
         "startup": 14,
         "active": 4,
-        "recovery": 21,
-        "onBlock": -3,
-        "onHit": 0,
+        "recovery": 20,
+        "onBlock": -2,
+        "onHit": 4,
         "dmg": 900,
-        "total": 38,
+        "total": 37,
         "moveType": "normal",
         "section": "Normals and Target Combos",
         "blockstun": 22,
-        "hitstun": 25,
+        "hitstun": 28,
         "sourceName": "Falx Crusher 1",
         "sourceInput": "6HK",
         "cancelText": "Sp SA TC"
@@ -962,7 +1071,7 @@
     },
     {
       "name": "Falx Crusher 1 (Hold)",
-      "input": "6",
+      "input": "6[HK]",
       "damage": "1000",
       "startup": "27(4~7)",
       "active": "4",
@@ -976,11 +1085,11 @@
         "Target Combo",
         "Drive Rush"
       ],
-      "notes": "Releasing the button on frames 7-14 results in uncharged version with 7f startup (frames 15-20: 4f startup); has a hitconfirmable Target Combo follow-up; forces stand on hit; puts airborne opponents into limited juggle state; more range than uncharged version with excellent follow-up combos or block pressure; special/DR cancel is delayed until after 3rd active frame",
+      "notes": "Releasing the button on frames 7-14 results in uncharged version with 7f startup (frames 15-20: 4f startup); has a hitconfirmable Target Combo follow-up; forces stand on hit; puts airborne opponents into limited juggle state; more range than uncharged version with excellent follow-up combos or block pressure; special/DR/DI cancel is delayed until after 3rd active frame",
       "raw": {
         "source": "supercombo",
         "moveName": "Falx Crusher 1 (Hold)",
-        "plnCmd": "6",
+        "plnCmd": "6[HK]",
         "startup": 27,
         "active": 4,
         "recovery": 19,
@@ -993,7 +1102,7 @@
         "blockstun": 26,
         "hitstun": 33,
         "sourceName": "Falx Crusher 1 (Hold)",
-        "sourceInput": "6",
+        "sourceInput": "6[HK]",
         "cancelText": "Sp SA TC"
       },
       "nameZh": "镰刀粉碎1(蓄力)"
@@ -1032,7 +1141,7 @@
     },
     {
       "name": "Caelum Arc (Hold)",
-      "input": "nj.2",
+      "input": "nj.2[HP]",
       "damage": "1500",
       "startup": "28(4)",
       "active": "9",
@@ -1044,11 +1153,11 @@
         "type": "hard",
         "advantage": 71
       },
-      "notes": "Can hit Cross-up; releasing the button on frames 5-24 results in uncharged version with 4f startup; causes spike knockdown; lower body projectile invuln 28f until land except around attack hitbox (cannot be used to avoid the 2nd hit of JP's OD Amnesia bombs)",
+      "notes": "Can hit Cross-up; releasing the button on frames 5-19 results in uncharged version with 4f startup; causes spike knockdown; lower body projectile invuln 28f until land except around attack hitbox (cannot be used to avoid the 2nd hit of JP's OD Amnesia bombs)",
       "raw": {
         "source": "supercombo",
         "moveName": "Caelum Arc (Hold)",
-        "plnCmd": "nj.2",
+        "plnCmd": "nj.2[HP]",
         "startup": 28,
         "active": 9,
         "recovery": 3,
@@ -1060,7 +1169,7 @@
         "section": "Normals and Target Combos",
         "blockstun": 26,
         "sourceName": "Caelum Arc (Hold)",
-        "sourceInput": "nj.2",
+        "sourceInput": "nj.2[HP]",
         "cancelText": "-"
       },
       "nameZh": "苍穹之弧(蓄力)"
@@ -1117,7 +1226,7 @@
         "Super",
         "Drive Rush"
       ],
-      "notes": "Great pressure and bully tool from 5MP; true blockstring between hits; special/DR cancel is delayed until after 1st recovery frame",
+      "notes": "Great pressure and bully tool from 5MP; true blockstring between hits; special/DR/DI cancel is delayed until after 1st recovery frame",
       "raw": {
         "source": "supercombo",
         "moveName": "Medium Two Hitter",
@@ -1146,7 +1255,7 @@
       "startup": "24",
       "active": "3",
       "recovery": "19",
-      "onBlock": "+2",
+      "onBlock": "+2 (+4)",
       "onHit": "KD +42",
       "category": "normal",
       "knockdown": {
@@ -1188,7 +1297,7 @@
         "type": "soft",
         "advantage": 31
       },
-      "notes": "Low follow-up; true blockstring from 6MP, so an opponent mashing a crouching button after blocked 6MP will not be frame trapped; useful confirm if 6MP hits crouching opponent",
+      "notes": "Low follow-up; true blockstring from 6MP, so an opponent mashing a crouching button after blocked 6MP will not be frame trapped; useful confirm if 6MP hits crouching opponent; Marisa is in a crouching state during recovery but has standing-sized hurtboxes (can be punished by some moves that usually whiff on crouching as long as they aren't flagged as \"can't hit crouch\", but afterwards Marisa will still be crouching unless a Force Stand move is used)",
       "raw": {
         "source": "supercombo",
         "moveName": "Novacule Swipe",
@@ -1218,6 +1327,7 @@
       "recovery": "23",
       "onBlock": "-10(-26)",
       "onHit": "KD +39 / (-21)",
+      "onPunishCounter": "KD +49",
       "category": "normal",
       "cancels": [
         "Super",
@@ -1255,14 +1365,14 @@
       "startup": "18",
       "active": "2",
       "recovery": "24",
-      "onBlock": "-12",
+      "onBlock": "-12 (-24 whiff)",
       "onHit": "KD +29",
       "category": "normal",
       "knockdown": {
         "type": "soft",
         "advantage": 29
       },
-      "notes": "Gives a risky 2nd overhead after 3MP; true blockstring, so opponent can safely mash a standing normal after blocking 3MP without being frame trapped or hit by the overhead; can be juggled into (KD +31)",
+      "notes": "Gives a risky 2nd overhead after 3HP; true blockstring, so opponent can safely mash a standing normal after blocking 3HP without being frame trapped or hit by the overhead; can be juggled into (KD +31); can whiff at longer ranges of 3HP (much more unsafe)",
       "raw": {
         "source": "supercombo",
         "moveName": "Malleus Breaker 2",
@@ -1270,13 +1380,12 @@
         "startup": 18,
         "active": 2,
         "recovery": 24,
-        "onBlock": -12,
+        "onBlock": null,
         "onHit": null,
         "dmg": 900,
         "total": 43,
         "moveType": "normal",
         "section": "Normals and Target Combos",
-        "blockstun": 14,
         "sourceName": "Malleus Breaker 2",
         "sourceInput": "3HP~3HP",
         "cancelText": "-"
@@ -1319,8 +1428,8 @@
       "nameZh": "镰刀粉碎2"
     },
     {
-      "name": "Volare Combo",
-      "input": "j.MP~MP",
+      "name": "j.MP~j.MP",
+      "input": "j.MP~j.MP",
       "damage": "800",
       "startup": "10",
       "active": "3",
@@ -1331,8 +1440,8 @@
       "notes": "Spike KD vs. airborne opponents",
       "raw": {
         "source": "supercombo",
-        "moveName": "Volare Combo",
-        "plnCmd": "j.MP~MP",
+        "moveName": "j.MP~j.MP",
+        "plnCmd": "j.MP~j.MP",
         "startup": 10,
         "active": 3,
         "recovery": 3,
@@ -1342,11 +1451,10 @@
         "total": 15,
         "moveType": "normal",
         "section": "Normals and Target Combos",
-        "sourceName": "Volare Combo",
-        "sourceInput": "j.MP~MP",
+        "sourceName": "j.MP~j.MP",
+        "sourceInput": "j.MP~j.MP",
         "cancelText": "-"
-      },
-      "nameZh": "飞翔连击"
+      }
     },
     {
       "name": "Mounted Grace",
@@ -1357,12 +1465,13 @@
       "recovery": "23",
       "onBlock": "-",
       "onHit": "KD +23",
+      "onPunishCounter": "HKD +23",
       "category": "throw",
       "knockdown": {
         "type": "soft",
         "advantage": 23
       },
-      "notes": "Can use Drive Rush for a corner throw loop with 2f timing on standard characters; a successful Throw Escape builds 1 Drive bar and 1000 Super gauge (10% bar); Throw Escape is awarded to a random player if input simultaneously",
+      "notes": "Can use Drive Rush for a corner throw loop with 2f timing on standard characters; a successful Throw Escape builds 0.5 Drive bars for the defender; Throw Escape is awarded to a random player if input simultaneously",
       "raw": {
         "source": "supercombo",
         "moveName": "Mounted Grace",
@@ -1391,12 +1500,13 @@
       "recovery": "23",
       "onBlock": "-",
       "onHit": "KD +33",
+      "onPunishCounter": "HKD +33",
       "category": "throw",
       "knockdown": {
         "type": "soft",
         "advantage": 33
       },
-      "notes": "Side switch; after throwing opponent into corner, can Drive Rush for strong strike/throw mixup; DR~5 trades with reversal 4f normals for a high-damage trade combo; meaty options are much weaker after normal dash (no throw, limited conversions on hit); a successful Throw Escape builds 1 Drive bar and 1000 Super gauge (10% bar); Throw Escape is awarded to a random player if input simultaneously",
+      "notes": "Side switch; after throwing opponent into corner, can Drive Rush for strong strike/throw mixup; DR~5 trades with reversal 4f normals for a high-damage trade combo; meaty options are much weaker after normal dash (no throw, limited conversions on hit); a successful Throw Escape builds 0.5 Drive bars for the defender; Throw Escape is awarded to a random player if input simultaneously",
       "raw": {
         "source": "supercombo",
         "moveName": "Ponte Milvio",
@@ -1464,7 +1574,7 @@
         "type": "soft",
         "advantage": 23
       },
-      "notes": "Performed by holding 6HPHK on wakeup; 5f extra recovery on hit; does not have any screen freeze; 4f less hitstop on block compared to most Drive Reversals (changes the punish timing); see Drive Reversal.",
+      "notes": "Performed by inputting 6HPHK during blockstun; 5f extra recovery on hit; freezes the screen for 4f during startup; 4f less hitstop on block compared to most Drive Reversals (changes the punish timing); see Drive Reversal.",
       "raw": {
         "source": "supercombo",
         "moveName": "Love Tap (Block)",
@@ -1613,7 +1723,7 @@
     },
     {
       "name": "Gladius (Hold)",
-      "input": "236",
+      "input": "236[LP]",
       "damage": "1200,1000,200 (2400)",
       "startup": "30",
       "active": "4",
@@ -1633,7 +1743,7 @@
       "raw": {
         "source": "supercombo",
         "moveName": "Gladius (Hold)",
-        "plnCmd": "236",
+        "plnCmd": "236[LP]",
         "startup": 30,
         "active": 4,
         "recovery": 20,
@@ -1645,7 +1755,7 @@
         "section": "Specials",
         "blockstun": 28,
         "sourceName": "Gladius (Hold)",
-        "sourceInput": "236",
+        "sourceInput": "236[LP]",
         "cancelText": "SA3 (1st)"
       },
       "nameZh": "短剑(蓄力)"
@@ -1689,6 +1799,45 @@
       "nameZh": "短剑"
     },
     {
+      "name": "Gladius (Hold)",
+      "input": "236[MP]",
+      "damage": "1400,1000,200 (2600)",
+      "startup": "35",
+      "active": "4",
+      "recovery": "20",
+      "onBlock": "+4",
+      "onHit": "HKD +40",
+      "category": "special",
+      "cancels": [
+        "SA3",
+        "(1st)"
+      ],
+      "knockdown": {
+        "type": "hard",
+        "advantage": 40
+      },
+      "notes": "Armor loses to low attacks; transitions to a cinematic follow-up on hit; vs. airborne opponents, 2nd follow-up hit whiffs (no Hard Knockdown and reduced Super Meter gain); cannot hit cross-up",
+      "raw": {
+        "source": "supercombo",
+        "moveName": "Gladius (Hold)",
+        "plnCmd": "236[MP]",
+        "startup": 35,
+        "active": 4,
+        "recovery": 20,
+        "onBlock": 4,
+        "onHit": null,
+        "dmg": 1400,
+        "total": 58,
+        "moveType": "special",
+        "section": "Specials",
+        "blockstun": 28,
+        "sourceName": "Gladius (Hold)",
+        "sourceInput": "236[MP]",
+        "cancelText": "SA3 (1st)"
+      },
+      "nameZh": "短剑(蓄力)"
+    },
+    {
       "name": "Gladius",
       "input": "236HP",
       "damage": "1600",
@@ -1727,6 +1876,45 @@
       "nameZh": "短剑"
     },
     {
+      "name": "Gladius (Hold)",
+      "input": "236[HP]",
+      "damage": "1600,1000,200 (2800)",
+      "startup": "41",
+      "active": "4",
+      "recovery": "20",
+      "onBlock": "+4",
+      "onHit": "HKD +40",
+      "category": "special",
+      "cancels": [
+        "SA3",
+        "(1st)"
+      ],
+      "knockdown": {
+        "type": "hard",
+        "advantage": 40
+      },
+      "notes": "Armor loses to low attacks; transitions to a cinematic follow-up on hit; vs. airborne opponents, 2nd follow-up hit whiffs (no Hard Knockdown and reduced Super Meter gain); cannot hit cross-up",
+      "raw": {
+        "source": "supercombo",
+        "moveName": "Gladius (Hold)",
+        "plnCmd": "236[HP]",
+        "startup": 41,
+        "active": 4,
+        "recovery": 20,
+        "onBlock": 4,
+        "onHit": null,
+        "dmg": 1600,
+        "total": 64,
+        "moveType": "special",
+        "section": "Specials",
+        "blockstun": 28,
+        "sourceName": "Gladius (Hold)",
+        "sourceInput": "236[HP]",
+        "cancelText": "SA3 (1st)"
+      },
+      "nameZh": "短剑(蓄力)"
+    },
+    {
       "name": "Gladius",
       "input": "236PP",
       "damage": "1700",
@@ -1744,7 +1932,7 @@
         "type": "soft",
         "advantage": 36
       },
-      "notes": "Armor loses to low attacks; cannot hit cross-up; can hold the button 29f to charge a more powerful version (2nd hit of armor is lost immediately upon releasing both Punch buttons); after releasing partial charge, startup is 8f (frames 11-12), 7f (frames 13-19), or 6f (frames 20-28)",
+      "notes": "Armor loses to low attacks; cannot hit cross-up; can hold the button 29f to charge a more powerful version; after releasing partial charge, startup is 8f (frames 11-12), 7f (frames 13-19), or 6f (frames 20-28)",
       "raw": {
         "source": "supercombo",
         "moveName": "Gladius",
@@ -1764,6 +1952,46 @@
         "cancelText": "SA2 SA3"
       },
       "nameZh": "短剑"
+    },
+    {
+      "name": "Gladius (Hold)",
+      "input": "236[PP]",
+      "damage": "1700,1000,200 (2900)",
+      "startup": "35",
+      "active": "4",
+      "recovery": "20",
+      "onBlock": "+4",
+      "onHit": "HKD +40",
+      "category": "special",
+      "cancels": [
+        "SA2",
+        "SA3",
+        "(1st)"
+      ],
+      "knockdown": {
+        "type": "hard",
+        "advantage": 40
+      },
+      "notes": "Armor loses to low attacks; transitions to a cinematic follow-up on hit; vs. airborne opponents, 2nd follow-up hit whiffs (no Hard Knockdown and reduced Super Meter gain); cannot hit cross-up",
+      "raw": {
+        "source": "supercombo",
+        "moveName": "Gladius (Hold)",
+        "plnCmd": "236[PP]",
+        "startup": 35,
+        "active": 4,
+        "recovery": 20,
+        "onBlock": 4,
+        "onHit": null,
+        "dmg": 1700,
+        "total": 58,
+        "moveType": "special",
+        "section": "Specials",
+        "blockstun": 28,
+        "sourceName": "Gladius (Hold)",
+        "sourceInput": "236[PP]",
+        "cancelText": "SA2 SA3 (1st)"
+      },
+      "nameZh": "短剑(蓄力)"
     },
     {
       "name": "Dimachaerus",
@@ -2055,7 +2283,7 @@
       "startup": "25",
       "active": "6",
       "recovery": "15 land",
-      "onBlock": "+2(3)",
+      "onBlock": "+3(+4)",
       "onHit": "KD +42(43)",
       "category": "special",
       "knockdown": {
@@ -2070,13 +2298,13 @@
         "startup": 25,
         "active": 6,
         "recovery": 15,
-        "onBlock": 2,
+        "onBlock": 3,
         "onHit": null,
         "dmg": 1500,
         "total": 45,
         "moveType": "special",
         "section": "Specials",
-        "blockstun": 23,
+        "blockstun": 24,
         "sourceName": "Phalanx",
         "sourceInput": "623LP",
         "cancelText": "-"
@@ -2090,14 +2318,14 @@
       "startup": "28",
       "active": "6",
       "recovery": "15 land",
-      "onBlock": "+2(3)",
+      "onBlock": "+3(+4)",
       "onHit": "KD +42(43)",
       "category": "special",
       "knockdown": {
         "type": "soft",
         "advantage": 42
       },
-      "notes": "Cannot hit cross-up; hits 1f later vs. crouching opponents",
+      "notes": "Cannot hit cross-up; hits 1f later vs. crouching opponents; leaves Marisa close enough to frame trap with 5LP~LP on block or use 5MP~MP without causing an air reset; can set up trade combos with 4f reversals using 5MP vs. stand block or 4HP vs. crouch block",
       "raw": {
         "source": "supercombo",
         "moveName": "Phalanx",
@@ -2105,13 +2333,13 @@
         "startup": 28,
         "active": 6,
         "recovery": 15,
-        "onBlock": 2,
+        "onBlock": 3,
         "onHit": null,
         "dmg": 1600,
         "total": 48,
         "moveType": "special",
         "section": "Specials",
-        "blockstun": 23,
+        "blockstun": 24,
         "sourceName": "Phalanx",
         "sourceInput": "623MP",
         "cancelText": "-"
@@ -2125,14 +2353,14 @@
       "startup": "32",
       "active": "6",
       "recovery": "15 land",
-      "onBlock": "+2(3)",
+      "onBlock": "+3(+4)",
       "onHit": "KD +42(43)",
       "category": "special",
       "knockdown": {
         "type": "soft",
         "advantage": 42
       },
-      "notes": "Cannot hit cross-up; hits 1f later vs. crouching opponents",
+      "notes": "Cannot hit cross-up; hits 1f later vs. crouching opponents; leaves Marisa close enough to frame trap with 5LP~LP on block or use 5MP~MP without causing an air reset; can set up trade combos with 4f reversals using 5MP vs. stand block or 4HP vs. crouch block",
       "raw": {
         "source": "supercombo",
         "moveName": "Phalanx",
@@ -2140,13 +2368,13 @@
         "startup": 32,
         "active": 6,
         "recovery": 15,
-        "onBlock": 2,
+        "onBlock": 3,
         "onHit": null,
         "dmg": 1700,
         "total": 52,
         "moveType": "special",
         "section": "Specials",
-        "blockstun": 23,
+        "blockstun": 24,
         "sourceName": "Phalanx",
         "sourceInput": "623HP",
         "cancelText": "-"
@@ -2167,7 +2395,7 @@
         "type": "hard",
         "advantage": 70
       },
-      "notes": "Sends opponent tumbling backward into OTG state; if opponent hits the corner, a low-height Wall Splat occurs (opponent is grounded and throwable, but strikes put them into juggle state); cannot hit cross-up; hits 1f later vs. crouching opponents",
+      "notes": "Sends opponent tumbling backward into OTG state; if opponent hits the corner, a low-height Wall Splat occurs (opponent is grounded and throwable, but strikes put them into juggle state); cannot hit cross-up; hits 1f later vs. crouching opponents; can set up trade combos with 4f reversals using 4HP vs. stand block or 6MP vs. crouch block",
       "raw": {
         "source": "supercombo",
         "moveName": "Phalanx",
@@ -2233,7 +2461,7 @@
       "startup": "24",
       "active": "4",
       "recovery": "22",
-      "onBlock": "-4",
+      "onBlock": "-3",
       "onHit": "KD +37",
       "category": "special",
       "cancels": [
@@ -2243,7 +2471,7 @@
         "type": "soft",
         "advantage": 37
       },
-      "notes": "Cannot hit cross-up; ~60% screen length",
+      "notes": "Cannot hit cross-up; ~60% screen length; safe advancing poke that leaves Marisa out of throw range on block (can space farther for even better spacing traps); increased pushback vs. opponents in Burnout (out of throw range and cannot combo from chained lights)",
       "raw": {
         "source": "supercombo",
         "moveName": "Quadriga",
@@ -2251,13 +2479,13 @@
         "startup": 24,
         "active": 4,
         "recovery": 22,
-        "onBlock": -4,
+        "onBlock": -3,
         "onHit": null,
         "dmg": 1500,
         "total": 49,
         "moveType": "special",
         "section": "Specials",
-        "blockstun": 22,
+        "blockstun": 23,
         "sourceName": "Quadriga",
         "sourceInput": "236MK",
         "cancelText": "SA3"
@@ -2271,7 +2499,7 @@
       "startup": "29",
       "active": "4",
       "recovery": "21",
-      "onBlock": "-3",
+      "onBlock": "+1",
       "onHit": "KD +37",
       "category": "special",
       "cancels": [
@@ -2281,7 +2509,7 @@
         "type": "soft",
         "advantage": 37
       },
-      "notes": "Cannot hit cross-up; ~70% screen length",
+      "notes": "Cannot hit cross-up; ~70% screen length; advancing poke with advantage on block; has a screen shake effect to make it easier to distinguish from 236MK",
       "raw": {
         "source": "supercombo",
         "moveName": "Quadriga",
@@ -2289,13 +2517,13 @@
         "startup": 29,
         "active": 4,
         "recovery": 21,
-        "onBlock": -3,
+        "onBlock": 1,
         "onHit": null,
         "dmg": 1600,
         "total": 53,
         "moveType": "special",
         "section": "Specials",
-        "blockstun": 22,
+        "blockstun": 26,
         "sourceName": "Quadriga",
         "sourceInput": "236HK",
         "cancelText": "SA3"
@@ -2351,7 +2579,7 @@
       "onBlock": "-",
       "onHit": "-",
       "category": "special",
-      "notes": "Automatically triggers counterattack after 214K absorbs attack; Marisa is in a Punish Counter state for entire duration; can hold button to remain in Scutum stance after counterattack; hit advantage depends on attack that is absorbed; Marisa's short 6f hitstop causes attack to land as a +1 Counter-hit against most Medium/Heavy normals, while landing as a +3 Punish Counter against Lights",
+      "notes": "Stance with 1-hit armor can be extended an extra 90f by holding the button, followed by 26 unarmored recovery frames; no armor on lower half of body; cancelable into follow-ups after 8f; stance cannot be canceled into from other attacks; absorbing an attack automatically triggers counterattack follow-up; Marisa takes a fixed 6f hitstop when absorbing attacks (causing the counterattack to often land as a Counter-hit rather than a Punish Counter against medium/heavy attacks)",
       "raw": {
         "source": "supercombo",
         "moveName": "Scutum",
@@ -2381,7 +2609,7 @@
       "onBlock": "-",
       "onHit": "-",
       "category": "special",
-      "notes": "Automatically triggers counterattack after 214KK absorbs attack; Marisa is in a Punish Counter state for entire duration; can hold button to remain in Scutum stance after counterattack; hit advantage depends on attack that is absorbed; Marisa's short 6f hitstop causes attack to land as a +1 Counter-hit against most Medium/Heavy normals, while landing as a +3 Punish Counter against Lights",
+      "notes": "Stance with 2-hit full-body armor can be extended an extra 30f by holding a kick button, followed by 29 unarmored recovery frames; cancelable into follow-ups after 8f; stance cannot be canceled into from other attacks; absorbing an attack automatically triggers counterattack follow-up; Marisa takes a fixed 6f hitstop when absorbing attacks (causing the counterattack to often land as a Counter-hit rather than a Punish Counter against medium/heavy attacks)",
       "raw": {
         "source": "supercombo",
         "moveName": "Scutum",
@@ -2440,9 +2668,9 @@
       "name": "Tonitrus 2",
       "input": "214K~P~P",
       "damage": "1000",
-      "startup": "20",
-      "active": "3",
-      "recovery": "36",
+      "startup": "19",
+      "active": "4",
+      "recovery": "35",
       "onBlock": "-21",
       "onHit": "KD +31",
       "category": "special",
@@ -2455,13 +2683,13 @@
         "source": "supercombo",
         "moveName": "Tonitrus 2",
         "plnCmd": "214K~P~P",
-        "startup": 20,
-        "active": 3,
-        "recovery": 36,
+        "startup": 19,
+        "active": 4,
+        "recovery": 35,
         "onBlock": -21,
         "onHit": null,
         "dmg": 1000,
-        "total": 58,
+        "total": 57,
         "moveType": "special",
         "section": "Specials",
         "blockstun": 18,
@@ -2509,7 +2737,7 @@
     {
       "name": "Enfold",
       "input": "214K~LPLK",
-      "damage": "2500 (2875)",
+      "damage": "2500",
       "startup": "8+5",
       "active": "3",
       "recovery": "54",
@@ -2520,7 +2748,7 @@
         "type": "hard",
         "advantage": 18
       },
-      "notes": "Marisa is in a Punish Counter state for entire duration; Range: 1.109 (final active frame: 1.164); range includes 0.218 forward movement from 214K startup",
+      "notes": "Marisa is in a Punish Counter state for entire duration; Range: 1.109 (final active frame: 1.164); range includes 0.218 forward movement from 214K startup; 2875 damage on Punish Counter",
       "raw": {
         "source": "supercombo",
         "moveName": "Enfold",
@@ -2577,7 +2805,7 @@
     },
     {
       "name": "Javelin of Marisa",
-      "input": "236236",
+      "input": "236236[P]",
       "damage": "2900(2600)",
       "startup": "42",
       "active": "6",
@@ -2593,7 +2821,7 @@
       "raw": {
         "source": "supercombo",
         "moveName": "Javelin of Marisa",
-        "plnCmd": "236236",
+        "plnCmd": "236236[P]",
         "startup": 42,
         "active": 6,
         "recovery": 60,
@@ -2605,49 +2833,14 @@
         "section": "Supers",
         "blockstun": 24,
         "sourceName": "Javelin of Marisa",
-        "sourceInput": "236236",
+        "sourceInput": "236236[P]",
         "cancelText": "-"
       },
       "nameZh": "玛丽莎之标枪"
     },
     {
-      "name": "Javelin of Marisa",
-      "input": "236236 Counter",
-      "damage": "2400",
-      "startup": "7",
-      "active": "3",
-      "recovery": "54",
-      "onBlock": "-37",
-      "onHit": "KD +46",
-      "category": "super",
-      "knockdown": {
-        "type": "soft",
-        "advantage": 46
-      },
-      "notes": "Automatically triggers counterattack after Held SA1 armor absorbs a strike or throw on frames 1-27; can be baited with safe jump timing",
-      "raw": {
-        "source": "supercombo",
-        "moveName": "Javelin of Marisa",
-        "plnCmd": "236236 Counter",
-        "startup": 7,
-        "active": 3,
-        "recovery": 54,
-        "onBlock": -37,
-        "onHit": null,
-        "dmg": 2400,
-        "total": 63,
-        "moveType": "super",
-        "section": "Supers",
-        "blockstun": 20,
-        "sourceName": "Javelin of Marisa",
-        "sourceInput": "236236 Counter",
-        "cancelText": "-"
-      },
-      "nameZh": "玛丽莎之标枪"
-    },
-    {
-      "name": "Meteorite",
-      "input": "214214P",
+      "name": "214214P~4/5/6",
+      "input": "214214P~4/5/6",
       "damage": "3000(2500)",
       "startup": "9",
       "active": "8(32)3",
@@ -2662,8 +2855,8 @@
       "notes": "Useful anti-air, reversal, and juggle ender; can be steered by holding forward/back; this affects the range, allowing you to hold back for close anti-airs or hold forward in ranged juggles or fireball punishes; upward hit triggers a cinematic; on block/whiff, ends with a downward slam that does 500 less damage than the cinematic version (still does full Drive Damage on hit); Marisa's collision box extends far downward, preventing opponent from walking or dashing underneath (opponent can still jump to avoid 2nd hit)",
       "raw": {
         "source": "supercombo",
-        "moveName": "Meteorite",
-        "plnCmd": "214214P",
+        "moveName": "214214P~4/5/6",
+        "plnCmd": "214214P~4/5/6",
         "startup": 9,
         "active": 43,
         "recovery": 59,
@@ -2674,11 +2867,10 @@
         "moveType": "super",
         "section": "Supers",
         "blockstun": 58,
-        "sourceName": "Meteorite",
-        "sourceInput": "214214P",
+        "sourceName": "214214P~4/5/6",
+        "sourceInput": "214214P~4/5/6",
         "cancelText": "-"
-      },
-      "nameZh": "陨石"
+      }
     },
     {
       "name": "Goddess of the Hunt",
@@ -2694,7 +2886,7 @@
         "type": "hard",
         "advantage": 14
       },
-      "notes": "Takes opponent to corner; available at 25% HP or below; cinematic time regenerates ~2.1 Drive bars for Marisa; excellent whiff punish and projectile counter tool (especially with Modern controls)",
+      "notes": "Takes opponent to corner; cinematic time regenerates ~2.1 Drive bars for Marisa; excellent whiff punish and projectile counter tool (especially with Modern controls)",
       "raw": {
         "source": "supercombo",
         "moveName": "Goddess of the Hunt",
@@ -2716,5 +2908,5 @@
       "nameZh": "狩猎女神"
     }
   ],
-  "lastUpdated": "2026-03-19"
+  "lastUpdated": "2026-12-18"
 }

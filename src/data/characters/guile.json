@@ -198,7 +198,7 @@
       "name": "Stand HK",
       "input": "5HK",
       "damage": "800",
-      "startup": "13",
+      "startup": "12",
       "active": "3",
       "recovery": "21",
       "onBlock": "-4",
@@ -213,13 +213,13 @@
         "source": "supercombo",
         "moveName": "Stand HK",
         "plnCmd": "5HK",
-        "startup": 13,
+        "startup": 12,
         "active": 3,
         "recovery": 21,
         "onBlock": -4,
         "onHit": 4,
         "dmg": 800,
-        "total": 36,
+        "total": 35,
         "moveType": "normal",
         "section": "Normals and Target Combos",
         "blockstun": 20,
@@ -316,7 +316,12 @@
       "onBlock": "-9",
       "onHit": "0",
       "category": "normal",
-      "notes": "Good vertical anti-air (cannot hit cross-up); forces stand on hit",
+      "cancels": [
+        "Special",
+        "Super",
+        "Drive Rush"
+      ],
+      "notes": "Good vertical anti-air (cannot hit cross-up); forces stand on hit (useful to create consistent spacing in Sonic Boom loops); SA2 cancel: +18/+9",
       "raw": {
         "source": "supercombo",
         "moveName": "Crouch HP",
@@ -334,7 +339,7 @@
         "hitstun": 25,
         "sourceName": "Crouch HP",
         "sourceInput": "2HP",
-        "cancelText": "-"
+        "cancelText": "Sp SA"
       },
       "nameZh": "蹲下重拳"
     },
@@ -419,6 +424,7 @@
       "recovery": "21",
       "onBlock": "-12",
       "onHit": "KD +34",
+      "onPunishCounter": "HKD +44",
       "category": "normal",
       "cancels": [
         "Target Combo",
@@ -853,7 +859,7 @@
         "Super",
         "Drive Rush"
       ],
-      "notes": "Whiffs on crouching opponents unless they extend a vertical hurtbox; puts airborne opponents into limited juggle state on CH; puts grounded/airborne opponents into free juggle state on PC; not a reliable anti-air; SA2 cancel: +12/+3; special/DR cancel is delayed until after 5th recovery frame; extends a hurtbox 1f before active that is vulnerable to projectiles",
+      "notes": "Whiffs on crouching opponents unless they extend a vertical hurtbox; puts airborne opponents into limited juggle state on CH; puts grounded/airborne opponents into free juggle state on PC; not a reliable anti-air; SA2 cancel: +12/+3; special/DR/DI cancel is delayed until after 5th recovery frame; extends a hurtbox 1f before active that is vulnerable to projectiles",
       "raw": {
         "source": "supercombo",
         "moveName": "Guile High Kick",
@@ -965,8 +971,9 @@
       "recovery": "21",
       "onBlock": "-5",
       "onHit": "+1",
+      "onPunishCounter": "KD +46",
       "category": "normal",
-      "notes": "(refers to 20% scaled damage from 2MK); low into overhead string; has a 5f gap between hits on block that can lead to trade combos; causes spike knockdown vs. airborne opponents",
+      "notes": "() refers to 20% scaled damage from 2MK combo starter; low into overhead string; has a 5f gap between hits on block that can lead to trade combos; causes spike knockdown vs. airborne opponents; Counter-hit/Punish Counter puts the opponent into a limited juggle OTG bounce state (juggle into 8LK is most consistent); 2nd hit maintains the CH/PC state from the initial 2MK",
       "raw": {
         "source": "supercombo",
         "moveName": "Drake Fang",
@@ -997,6 +1004,7 @@
       "recovery": "25",
       "onBlock": "-10(-30)",
       "onHit": "KD +33",
+      "onPunishCounter": "KD +35",
       "category": "normal",
       "cancels": [
         "Special",
@@ -1007,7 +1015,7 @@
         "type": "soft",
         "advantage": 33
       },
-      "notes": "(refers to 20% scaled damage from 2HK); only combos from 1st hit of 2HK on Punish Counter, after Drive Rush, or in juggles; very lenient confirm window; puts opponent into limited juggle state; whiffs on crouching opponents (works after Punish Counter 2HK due to juggle state); SA2 cancel: KD +47/+4; special/DR cancel is delayed until after 5th recovery frame",
+      "notes": "(refers to 20% scaled damage from 2HK); only combos from 1st hit of 2HK on Punish Counter, after Drive Rush, or in juggles; very lenient confirm window; puts opponent into limited juggle state; whiffs on crouching opponents (works after Punish Counter 2HK due to juggle state); SA2 cancel: KD +47/+4; special/DR cancel/DI is delayed until after 5th recovery frame",
       "raw": {
         "source": "supercombo",
         "moveName": "Phantom Cutter",
@@ -1037,12 +1045,13 @@
       "recovery": "23",
       "onBlock": "-",
       "onHit": "KD +15",
+      "onPunishCounter": "HKD +15",
       "category": "throw",
       "knockdown": {
         "type": "soft",
         "advantage": 15
       },
-      "notes": "No corner throw loop without Drive Rush (with frame-perfect timing, can throw loop vs. Blanka, E. Honda, and Zangief); a successful Throw Escape builds 1 Drive bar and 1000 Super gauge (10% bar); Throw Escape is awarded to a random player if input simultaneously",
+      "notes": "No corner throw loop without Drive Rush (with frame-perfect timing, can throw loop vs. Blanka, E. Honda, and Zangief); a successful Throw Escape builds 0.5 Drive bars for the defender; Throw Escape is awarded to a random player if input simultaneously",
       "raw": {
         "source": "supercombo",
         "moveName": "Dragon Suplex",
@@ -1071,12 +1080,13 @@
       "recovery": "23",
       "onBlock": "-",
       "onHit": "KD +18",
+      "onPunishCounter": "HKD +18",
       "category": "throw",
       "knockdown": {
         "type": "soft",
         "advantage": 18
       },
-      "notes": "Side switch; Drive Rush is required for throw/strike oki after back throwing opponent into corner; a successful Throw Escape builds 1 Drive bar and 1000 Super gauge (10% bar); Throw Escape is awarded to a random player if input simultaneously",
+      "notes": "Side switch; Drive Rush is required for throw/strike oki after back throwing opponent into corner; a successful Throw Escape builds 0.5 Drive bars for the defender; Throw Escape is awarded to a random player if input simultaneously",
       "raw": {
         "source": "supercombo",
         "moveName": "Judo Throw",
@@ -1139,6 +1149,7 @@
       "recovery": "3 land",
       "onBlock": "-",
       "onHit": "KD +15",
+      "onPunishCounter": "HKD +15",
       "category": "throw",
       "knockdown": {
         "type": "soft",
@@ -1212,7 +1223,7 @@
         "type": "soft",
         "advantage": 23
       },
-      "notes": "Performed by holding 6HPHK on wakeup; 5f extra recovery on hit; does not have any screen freeze; see Drive Reversal.",
+      "notes": "Performed by inputting 6HPHK during blockstun; 5f extra recovery on hit; freezes the screen for 4f during startup; see Drive Reversal.",
       "raw": {
         "source": "supercombo",
         "moveName": "Strike Eagle (Block)",
@@ -1323,7 +1334,7 @@
     },
     {
       "name": "Sonic Boom",
-      "input": "6LP",
+      "input": "[4]6LP",
       "damage": "550 (600)",
       "startup": "10",
       "active": "-",
@@ -1338,7 +1349,7 @@
       "raw": {
         "source": "supercombo",
         "moveName": "Sonic Boom",
-        "plnCmd": "6LP",
+        "plnCmd": "[4]6LP",
         "startup": 10,
         "active": null,
         "recovery": 30,
@@ -1348,14 +1359,78 @@
         "moveType": "special",
         "section": "Specials",
         "sourceName": "Sonic Boom",
-        "sourceInput": "6LP",
+        "sourceInput": "[4]6LP",
         "cancelText": "SA3"
       },
       "nameZh": "音速波"
     },
     {
+      "name": "Full Bullet Magnum",
+      "input": "[4]6MP",
+      "damage": "550 (600)",
+      "startup": "10",
+      "active": "-",
+      "recovery": "30",
+      "onBlock": "-3",
+      "onHit": "+3(+4)",
+      "category": "special",
+      "cancels": [
+        "SA3"
+      ],
+      "notes": "1-hit projectile; 45f charge (charge lasts 10f after releasing back direction); input 6+MP within 3f of each other for Perfect timing (better damage and Hit advantage); can follow up with Sonic Break (6P) during SA2; arm hurtbox appears 2f before active; has the most Drive Damage and Super Gain of all meterless versions, giving it a unique purpose",
+      "raw": {
+        "source": "supercombo",
+        "moveName": "Full Bullet Magnum",
+        "plnCmd": "[4]6MP",
+        "startup": 10,
+        "active": null,
+        "recovery": 30,
+        "onBlock": -3,
+        "onHit": 3,
+        "dmg": 550,
+        "moveType": "special",
+        "section": "Specials",
+        "sourceName": "Full Bullet Magnum",
+        "sourceInput": "[4]6MP",
+        "cancelText": "SA3"
+      },
+      "nameZh": "全弹连击"
+    },
+    {
+      "name": "Spinning Back Knuckle",
+      "input": "[4]6HP",
+      "damage": "550 (600)",
+      "startup": "10",
+      "active": "-",
+      "recovery": "30",
+      "onBlock": "-3",
+      "onHit": "+3(+4)",
+      "category": "special",
+      "cancels": [
+        "SA3"
+      ],
+      "notes": "1-hit projectile; 45f charge (charge lasts 10f after releasing back direction); input 6+HP within 3f of each other for Perfect timing (better damage and Hit advantage); can follow up with Sonic Break (6P) during SA2; arm hurtbox appears 2f before active",
+      "raw": {
+        "source": "supercombo",
+        "moveName": "Spinning Back Knuckle",
+        "plnCmd": "[4]6HP",
+        "startup": 10,
+        "active": null,
+        "recovery": 30,
+        "onBlock": -3,
+        "onHit": 3,
+        "dmg": 550,
+        "moveType": "special",
+        "section": "Specials",
+        "sourceName": "Spinning Back Knuckle",
+        "sourceInput": "[4]6HP",
+        "cancelText": "SA3"
+      },
+      "nameZh": "回旋里拳"
+    },
+    {
       "name": "Sonic Boom",
-      "input": "6PP",
+      "input": "[4]6PP",
       "damage": "500x2 (1000)",
       "startup": "10",
       "active": "-",
@@ -1375,7 +1450,7 @@
       "raw": {
         "source": "supercombo",
         "moveName": "Sonic Boom",
-        "plnCmd": "6PP",
+        "plnCmd": "[4]6PP",
         "startup": 10,
         "active": null,
         "recovery": 28,
@@ -1385,14 +1460,14 @@
         "moveType": "special",
         "section": "Specials",
         "sourceName": "Sonic Boom",
-        "sourceInput": "6PP",
+        "sourceInput": "[4]6PP",
         "cancelText": "SA2 SA3"
       },
       "nameZh": "音速波"
     },
     {
       "name": "Somersault Kick",
-      "input": "8LK",
+      "input": "[2]8LK",
       "damage": "1000 (1200)",
       "startup": "5",
       "active": "6",
@@ -1407,11 +1482,11 @@
         "type": "soft",
         "advantage": 36
       },
-      "notes": "45f charge (charge lasts 12f after releasing down direction); cannot hit cross-ups; input 8+LK within 3f of each other for Perfect timing (better damage); does 200 less damage on active frames 3-6 (800 regular, 1000 perfect)",
+      "notes": "45f charge (charge lasts 12f after releasing down direction); cannot hit cross-ups; input 8+LK within 3f of each other for Perfect timing (better damage); does 200 less damage on active frames 3-6 (800 regular, 1000 perfect); 2nd active frame extends a wide combo-only hitbox (important for specific combo routes like CH/PC 2MK~6MP bounce or max range CH 2MP link)",
       "raw": {
         "source": "supercombo",
         "moveName": "Somersault Kick",
-        "plnCmd": "8LK",
+        "plnCmd": "[2]8LK",
         "startup": 5,
         "active": 6,
         "recovery": 41,
@@ -1423,14 +1498,14 @@
         "section": "Specials",
         "blockstun": 17,
         "sourceName": "Somersault Kick",
-        "sourceInput": "8LK",
+        "sourceInput": "[2]8LK",
         "cancelText": "SA3"
       },
       "nameZh": "空翻脚刀"
     },
     {
       "name": "Somersault Kick",
-      "input": "8MK",
+      "input": "[2]8MK",
       "damage": "1100 (1300)",
       "startup": "6",
       "active": "6",
@@ -1449,7 +1524,7 @@
       "raw": {
         "source": "supercombo",
         "moveName": "Somersault Kick",
-        "plnCmd": "8MK",
+        "plnCmd": "[2]8MK",
         "startup": 6,
         "active": 6,
         "recovery": 42,
@@ -1461,14 +1536,14 @@
         "section": "Specials",
         "blockstun": 17,
         "sourceName": "Somersault Kick",
-        "sourceInput": "8MK",
+        "sourceInput": "[2]8MK",
         "cancelText": "SA3"
       },
       "nameZh": "空翻脚刀"
     },
     {
       "name": "Somersault Kick",
-      "input": "8HK",
+      "input": "[2]8HK",
       "damage": "1200 (1400)",
       "startup": "7",
       "active": "6",
@@ -1487,7 +1562,7 @@
       "raw": {
         "source": "supercombo",
         "moveName": "Somersault Kick",
-        "plnCmd": "8HK",
+        "plnCmd": "[2]8HK",
         "startup": 7,
         "active": 6,
         "recovery": 43,
@@ -1499,14 +1574,14 @@
         "section": "Specials",
         "blockstun": 17,
         "sourceName": "Somersault Kick",
-        "sourceInput": "8HK",
+        "sourceInput": "[2]8HK",
         "cancelText": "SA3"
       },
       "nameZh": "空翻脚刀"
     },
     {
       "name": "Somersault Kick",
-      "input": "8KK",
+      "input": "[2]8KK",
       "damage": "1000(700),600",
       "startup": "6",
       "active": "4,2",
@@ -1522,7 +1597,7 @@
       "raw": {
         "source": "supercombo",
         "moveName": "Somersault Kick",
-        "plnCmd": "8KK",
+        "plnCmd": "[2]8KK",
         "startup": 6,
         "active": 6,
         "recovery": 46,
@@ -1534,7 +1609,7 @@
         "section": "Specials",
         "blockstun": 19,
         "sourceName": "Somersault Kick",
-        "sourceInput": "8KK",
+        "sourceInput": "[2]8KK",
         "cancelText": "-"
       },
       "nameZh": "空翻脚刀"
@@ -1545,6 +1620,7 @@
       "damage": "400",
       "startup": "16",
       "active": "-",
+      "projectileActive": 45,
       "recovery": "26",
       "onBlock": "-4",
       "onHit": "-3",
@@ -1563,8 +1639,10 @@
         "onBlock": -4,
         "onHit": -3,
         "dmg": 400,
+        "total": 42,
         "moveType": "special",
         "section": "Specials",
+        "blockstun": 23,
         "sourceName": "Sonic Blade",
         "sourceInput": "214LP",
         "cancelText": "SA3"
@@ -1577,6 +1655,7 @@
       "damage": "400",
       "startup": "21",
       "active": "-",
+      "projectileActive": 85,
       "recovery": "29",
       "onBlock": "-7",
       "onHit": "-6",
@@ -1584,7 +1663,7 @@
       "cancels": [
         "SA3"
       ],
-      "notes": "1 hit; [] refers to stationary projectile active time; can enhance a Sonic Boom by inputting 6P during recovery (no charge required), or by using 6P through the Sonic Blade after 214P recovery; Guile has a wide lower body hurtbox, making him vulnerable to ranged low pokes and sweeps; cannot activate SA1 while Sonic Blade is active on-screen",
+      "notes": "1 hit; [] refers to projectile active time (very slow forward movement); can enhance a Sonic Boom by inputting 6P during recovery (no charge required), or by using 6P through the Sonic Blade after 214P recovery; Guile has a wide lower body hurtbox, making him vulnerable to ranged low pokes and sweeps; cannot activate SA1 while Sonic Blade is active on-screen",
       "raw": {
         "source": "supercombo",
         "moveName": "Sonic Blade",
@@ -1595,8 +1674,10 @@
         "onBlock": -7,
         "onHit": -6,
         "dmg": 400,
+        "total": 50,
         "moveType": "special",
         "section": "Specials",
+        "blockstun": 23,
         "sourceName": "Sonic Blade",
         "sourceInput": "214MP",
         "cancelText": "SA3"
@@ -1609,6 +1690,7 @@
       "damage": "250x2 (500)",
       "startup": "31",
       "active": "-",
+      "projectileActive": 100,
       "recovery": "23",
       "onBlock": "-1",
       "onHit": "+1",
@@ -1616,7 +1698,7 @@
       "cancels": [
         "SA3"
       ],
-      "notes": "2 hits; [] refers to stationary projectile active time; can enhance a Sonic Boom by inputting 6P during recovery (no charge required), or by using 6P through the Sonic Blade after 214P recovery; Guile has a wide lower body hurtbox, making him vulnerable to ranged low pokes and sweeps; cannot activate SA1 while Sonic Blade is active on-screen",
+      "notes": "2 hits; [] refers to projectile active time (very slow forward movement); can enhance a Sonic Boom by inputting 6P during recovery (no charge required), or by using 6P through the Sonic Blade after 214P recovery; Guile has a wide lower body hurtbox, making him vulnerable to ranged low pokes and sweeps; cannot activate SA1 while Sonic Blade is active on-screen",
       "raw": {
         "source": "supercombo",
         "moveName": "Sonic Blade",
@@ -1627,6 +1709,7 @@
         "onBlock": -1,
         "onHit": 1,
         "dmg": null,
+        "total": 54,
         "moveType": "special",
         "section": "Specials",
         "sourceName": "Sonic Blade",
@@ -1636,8 +1719,8 @@
       "nameZh": "音速之刃"
     },
     {
-      "name": "Sonic Cross",
-      "input": "214P ~ 6P",
+      "name": "214P~6P",
+      "input": "214P~6P",
       "damage": "600(800),400",
       "startup": "10",
       "active": "-",
@@ -1655,8 +1738,8 @@
       "notes": "No charge required to throw projectile; the 6P button strength determines projectile speed and Drive damage on block (LP 3500 / MP 5000 / HP 4000); enhanced version becomes a 2-hit projectile that puts opponents into limited juggle state on hit; input 6+P within 3f of each other for Perfect Boom (+200 damage on 1st hit); if Sonic Blade dissipates before Boom passes through it, the projectile is not enhanced; the projectile speed of 214P~6LP is very slow for the first 8 frames (almost stationary); arm hurtbox appears 2f before active",
       "raw": {
         "source": "supercombo",
-        "moveName": "Sonic Cross",
-        "plnCmd": "214P ~ 6P",
+        "moveName": "214P~6P",
+        "plnCmd": "214P~6P",
         "startup": 10,
         "active": null,
         "recovery": 28,
@@ -1665,15 +1748,14 @@
         "dmg": 600,
         "moveType": "special",
         "section": "Specials",
-        "sourceName": "Sonic Cross",
-        "sourceInput": "214P ~ 6P",
+        "sourceName": "214P~6P",
+        "sourceInput": "214P~6P",
         "cancelText": "SA3"
-      },
-      "nameZh": "音速十字"
+      }
     },
     {
-      "name": "Sonic Cross",
-      "input": "214P ~ 6PP",
+      "name": "214P~6PP",
+      "input": "214P~6PP",
       "damage": "400x2,500 (1300)",
       "startup": "10",
       "active": "-",
@@ -1692,8 +1774,8 @@
       "notes": "No charge required to throw projectile; enhanced version becomes a 3-hit OD projectile that puts opponents into limited juggle state on hit; if Sonic Blade dissipates before OD Boom passes through it, the projectile remains a regular OD Sonic Boom; SA2 cancel: KD+65/+25; projectile speed accelerates until no longer on screen",
       "raw": {
         "source": "supercombo",
-        "moveName": "Sonic Cross",
-        "plnCmd": "214P ~ 6PP",
+        "moveName": "214P~6PP",
+        "plnCmd": "214P~6PP",
         "startup": 10,
         "active": null,
         "recovery": 28,
@@ -1702,11 +1784,10 @@
         "dmg": null,
         "moveType": "special",
         "section": "Specials",
-        "sourceName": "Sonic Cross",
-        "sourceInput": "214P ~ 6PP",
+        "sourceName": "214P~6PP",
+        "sourceInput": "214P~6PP",
         "cancelText": "SA2 SA3"
-      },
-      "nameZh": "音速十字"
+      }
     },
     {
       "name": "Sonic Cross",
@@ -1714,8 +1795,9 @@
       "damage": "300x2",
       "startup": "15",
       "active": "-",
+      "projectileActive": 100,
       "recovery": "24",
-      "onBlock": "-4",
+      "onBlock": "+1",
       "onHit": "KD +57",
       "category": "special",
       "cancels": [
@@ -1726,7 +1808,7 @@
         "type": "soft",
         "advantage": 57
       },
-      "notes": "2-hit OD projectile; [] refers to stationary projectile active time; on grounded connect, 1st hit knocks down and the 2nd hit remains active; either hit puts opponent into limited juggle state; cannot activate SA1 while Sonic Blade is active on-screen; SA2 cancel: KD+68/+11",
+      "notes": "2-hit OD projectile; button combination determines forward movement speed of the projectile (LP+MP slowest, LP+HP mid, MP+HP fastest); [] refers to projectile active time; on grounded connect, 1st hit knocks down and the 2nd hit remains active; either hit puts opponent into limited juggle state; cannot activate SA1 while Sonic Blade is active on-screen; gives slight advantage on block and can be extremely plus when used with meaty timing; SA2 cancel: KD+68/+16",
       "raw": {
         "source": "supercombo",
         "moveName": "Sonic Cross",
@@ -1734,9 +1816,10 @@
         "startup": 15,
         "active": null,
         "recovery": 24,
-        "onBlock": -4,
+        "onBlock": 1,
         "onHit": null,
         "dmg": null,
+        "total": 39,
         "moveType": "special",
         "section": "Specials",
         "sourceName": "Sonic Cross",
@@ -1850,7 +1933,7 @@
     },
     {
       "name": "Sonic Break (follow-up)",
-      "input": "6P~P",
+      "input": "[4]6P~P",
       "damage": "600 each",
       "startup": "11",
       "active": "-",
@@ -1862,7 +1945,7 @@
       "raw": {
         "source": "supercombo",
         "moveName": "Sonic Break (follow-up)",
-        "plnCmd": "6P~P",
+        "plnCmd": "[4]6P~P",
         "startup": 11,
         "active": null,
         "recovery": 25,
@@ -1872,14 +1955,14 @@
         "moveType": "special",
         "section": "Specials",
         "sourceName": "Sonic Break (follow-up)",
-        "sourceInput": "6P~P",
+        "sourceInput": "[4]6P~P",
         "cancelText": "-"
       },
       "nameZh": "音速突破(追击)"
     },
     {
       "name": "OD Sonic Break (follow-up)",
-      "input": "6PP~P",
+      "input": "[4]6PP~P",
       "damage": "500x2 (1000)",
       "startup": "11",
       "active": "-",
@@ -1895,7 +1978,7 @@
       "raw": {
         "source": "supercombo",
         "moveName": "OD Sonic Break (follow-up)",
-        "plnCmd": "6PP~P",
+        "plnCmd": "[4]6PP~P",
         "startup": 11,
         "active": null,
         "recovery": 24,
@@ -1905,14 +1988,14 @@
         "moveType": "special",
         "section": "Specials",
         "sourceName": "OD Sonic Break (follow-up)",
-        "sourceInput": "6PP~P",
+        "sourceInput": "[4]6PP~P",
         "cancelText": "-"
       },
       "nameZh": "OD音速突破(追击)"
     },
     {
       "name": "Sonic Hurricane",
-      "input": "646P",
+      "input": "[4]646P",
       "damage": "200x6,800 (2000)",
       "startup": "8(11)",
       "active": "51",
@@ -1924,11 +2007,11 @@
         "type": "soft",
         "advantage": 41
       },
-      "notes": "45f charge (charge lasts 22f after releasing back direction); 7-hit Super projectile; can input this horizontal version with LP or MP; cannot be used while Sonic Blade projectile is active on-screen; for the first 3 active frames, most of the hitbox only connects if the opponent is already in hitstun (only the very base of the hitbox is active; functionally 11f startup to reach its full range)",
+      "notes": "45f charge (charge lasts 22f after releasing back direction); 7-hit Super projectile; can input this horizontal version with LP or MP; cannot be used while Sonic Blade projectile is active on-screen; active frames 1-3 only hits on the shorter-range hitbox in front of Guile, but extends a combo-only hitbox to its full range that connects if the opponent is in hitstun (essentially has 11f startup as a long-range punish tool, like when used against the opponent's projectile); the upper combo-only hitbox applies to strike-based hitstun (e.g. j.MP air-to-air) while the lower combo-only hitbox applies to projectile-based hitstun (e.g. anti-air Sonic Boom); can be juggled into after HP SA1 if the opponent was launched from a grounded state",
       "raw": {
         "source": "supercombo",
         "moveName": "Sonic Hurricane",
-        "plnCmd": "646P",
+        "plnCmd": "[4]646P",
         "startup": 8,
         "active": 51,
         "recovery": 81,
@@ -1940,14 +2023,14 @@
         "section": "Supers",
         "blockstun": 106,
         "sourceName": "Sonic Hurricane",
-        "sourceInput": "646P",
+        "sourceInput": "[4]646P",
         "cancelText": "-"
       },
       "nameZh": "音速飓风"
     },
     {
       "name": "Sonic Hurricane",
-      "input": "646HP",
+      "input": "[4]646HP",
       "damage": "200x6,600 (1800)",
       "startup": "7",
       "active": "52",
@@ -1959,11 +2042,11 @@
         "type": "soft",
         "advantage": 70
       },
-      "notes": "45f charge (charge lasts 22f after releasing back direction); 7-hit Super projectile; primarily used in air juggles (whiffs on crouching opponents unless they extend a vertical hurtbox, can hit standing opponents at close range); puts opponent into limited juggle state; KD Adv. can vary depending on juggle height; cannot be used while Sonic Blade projectile is active on-screen",
+      "notes": "45f charge (charge lasts 22f after releasing back direction); 7-hit Super projectile; primarily used in air juggles (whiffs on crouching opponents unless they extend a vertical hurtbox, can hit standing opponents at close range); puts opponent into limited juggle state; KD Adv. can vary depending on juggle height; cannot be used while Sonic Blade projectile is active on-screen; can follow up with a LP/MP SA1 after hitting a grounded opponent",
       "raw": {
         "source": "supercombo",
         "moveName": "Sonic Hurricane",
-        "plnCmd": "646HP",
+        "plnCmd": "[4]646HP",
         "startup": 7,
         "active": 52,
         "recovery": 68,
@@ -1975,7 +2058,7 @@
         "section": "Supers",
         "blockstun": 118,
         "sourceName": "Sonic Hurricane",
-        "sourceInput": "646HP",
+        "sourceInput": "[4]646HP",
         "cancelText": "-"
       },
       "nameZh": "音速飓风"
@@ -2012,7 +2095,7 @@
     },
     {
       "name": "Crossfire Somersault",
-      "input": "646K",
+      "input": "[4]646K",
       "damage": "4000(3000)",
       "startup": "9",
       "active": "6",
@@ -2024,11 +2107,11 @@
         "type": "hard",
         "advantage": 16
       },
-      "notes": "45f charge (charge lasts 22f after releasing back direction); active frames 3-6 give a non-cinematic hit with reduced damage and chip; cannot hit cross-up; available at 25% HP or below; cinematic time regenerates ~2 Drive bars for Guile",
+      "notes": "45f charge (charge lasts 22f after releasing back direction); active frames 3-6 give a non-cinematic hit with reduced damage and chip; cannot hit cross-up; cinematic time regenerates ~1.8 Drive bars for Guile",
       "raw": {
         "source": "supercombo",
         "moveName": "Crossfire Somersault",
-        "plnCmd": "646K",
+        "plnCmd": "[4]646K",
         "startup": 9,
         "active": 6,
         "recovery": 70,
@@ -2040,11 +2123,11 @@
         "section": "Supers",
         "blockstun": 17,
         "sourceName": "Crossfire Somersault",
-        "sourceInput": "646K",
+        "sourceInput": "[4]646K",
         "cancelText": "-"
       },
       "nameZh": "交叉火力斩空腿"
     }
   ],
-  "lastUpdated": "2026-03-19"
+  "lastUpdated": "2026-12-18"
 }

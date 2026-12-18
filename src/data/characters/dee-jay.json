@@ -270,31 +270,31 @@
       "damage": "600",
       "startup": "6",
       "active": "4",
-      "recovery": "14",
+      "recovery": "14(15)",
       "onBlock": "-1",
-      "onHit": "+4",
+      "onHit": "+5",
       "category": "normal",
       "cancels": [
         "Special",
         "Super",
         "Drive Rush"
       ],
-      "notes": "Good combo/buffer tool and meaty normal; good hitbox priority against low pokes; very long special hitconfirm window (but only 15f when canceling to 236KK); 6LP cancel: 0/-5; 236LK cancel: -5/-10",
+      "notes": "1f extra recovery on whiff; good combo/buffer tool and meaty normal; good hitbox priority against low pokes; very long special hitconfirm window (but only 13f when canceling to 214MP or 18f into 236KK); when used out of Drive Rush, can link to 5HP on crouching opponents; 6LP cancel: +1/-5; 236LK cancel: -4/-10",
       "raw": {
         "source": "supercombo",
         "moveName": "Crouch MP",
         "plnCmd": "2MP",
         "startup": 6,
         "active": 4,
-        "recovery": 14,
+        "recovery": 15,
         "onBlock": -1,
-        "onHit": 4,
+        "onHit": 5,
         "dmg": 600,
-        "total": 23,
+        "total": 24,
         "moveType": "normal",
         "section": "Normals and Target Combos",
         "blockstun": 17,
-        "hitstun": 22,
+        "hitstun": 23,
         "sourceName": "Crouch MP",
         "sourceInput": "2MP",
         "cancelText": "Sp SA"
@@ -378,6 +378,7 @@
       "recovery": "19",
       "onBlock": "-6",
       "onHit": "KD +29",
+      "onPunishCounter": "HKD +29",
       "category": "normal",
       "knockdown": {
         "type": "soft",
@@ -413,6 +414,7 @@
       "recovery": "15",
       "onBlock": "-11(-2)",
       "onHit": "HKD +33(+42)",
+      "onPunishCounter": "HKD +52(+61)",
       "category": "normal",
       "knockdown": {
         "type": "hard",
@@ -649,7 +651,7 @@
         "Super",
         "Drive Rush"
       ],
-      "notes": "The first 2 active frames only hit airborne opponents (great vertical hitbox that causes a spike knockdown); () refers to startup vs. grounded opponents and 1f better advantage vs. crouching opponents; not an overhead despite the animation; good tool for oki or approaching in neutral with long range and forward movement",
+      "notes": "The first 2 active frames only hit airborne opponents; great vertical hitbox that puts airborne opponents into a limited juggle OTG bounce state (combos into any Super when canceled on airborne hit); () refers to startup vs. grounded opponents and 1f better advantage vs. crouching opponents; not an overhead despite the animation; good tool for oki or approaching in neutral with long range and forward movement",
       "raw": {
         "source": "supercombo",
         "moveName": "Sunrise Heel",
@@ -744,8 +746,8 @@
       "startup": "9",
       "active": "3",
       "recovery": "20",
-      "onBlock": "-3 (Whiff -24)",
-      "onHit": "+2 (Whiff -19)",
+      "onBlock": "-3(-24 whiff)",
+      "onHit": "+2(-19 whiff)",
       "category": "normal",
       "cancels": [
         "Target Combo",
@@ -979,8 +981,8 @@
       "nameZh": "放克舞蹈佯攻"
     },
     {
-      "name": "Party in the Air",
-      "input": "j.MP~HP",
+      "name": "j.MP~j.HP",
+      "input": "j.MP~j.HP",
       "damage": "700",
       "startup": "8",
       "active": "7",
@@ -991,8 +993,8 @@
       "notes": "Causes spike knockdown vs. airborne opponents",
       "raw": {
         "source": "supercombo",
-        "moveName": "Party in the Air",
-        "plnCmd": "j.MP~HP",
+        "moveName": "j.MP~j.HP",
+        "plnCmd": "j.MP~j.HP",
         "startup": 8,
         "active": 7,
         "recovery": 3,
@@ -1002,11 +1004,10 @@
         "total": 17,
         "moveType": "normal",
         "section": "Normals and Target Combos",
-        "sourceName": "Party in the Air",
-        "sourceInput": "j.MP~HP",
+        "sourceName": "j.MP~j.HP",
+        "sourceInput": "j.MP~j.HP",
         "cancelText": "-"
-      },
-      "nameZh": "空中派对"
+      }
     },
     {
       "name": "Diss Track",
@@ -1017,12 +1018,13 @@
       "recovery": "23",
       "onBlock": "-",
       "onHit": "KD +34",
+      "onPunishCounter": "HKD +34",
       "category": "throw",
       "knockdown": {
         "type": "soft",
         "advantage": 34
       },
-      "notes": "Allows corner throw loop by walking or dashing; dash + whiff 5LP sets up +3 situation; a successful Throw Escape builds 1 Drive bar and 1000 Super gauge (10% bar); Throw Escape is awarded to a random player if input simultaneously",
+      "notes": "Allows corner throw loop by walking or dashing; dash + whiff 5LP sets up +3 situation; a successful Throw Escape builds 0.5 Drive bars for the defender; Throw Escape is awarded to a random player if input simultaneously",
       "raw": {
         "source": "supercombo",
         "moveName": "Diss Track",
@@ -1051,12 +1053,13 @@
       "recovery": "23",
       "onBlock": "-",
       "onHit": "KD +22",
+      "onPunishCounter": "HKD +22",
       "category": "throw",
       "knockdown": {
         "type": "soft",
         "advantage": 22
       },
-      "notes": "After back throw into corner, Dee Jay is +3 after dash (out of throw range but can beat wakeup buttons with 2MP); must Drive Rush for true strike/throw oki; a successful Throw Escape builds 1 Drive bar and 1000 Super gauge (10% bar); Throw Escape is awarded to a random player if input simultaneously",
+      "notes": "After back throw into corner, Dee Jay is +3 after dash (out of throw range but can beat wakeup buttons with 2MP); must Drive Rush for true strike/throw oki; a successful Throw Escape builds 0.5 Drive bars for the defender; Throw Escape is awarded to a random player if input simultaneously",
       "raw": {
         "source": "supercombo",
         "moveName": "Flip Throw",
@@ -1124,7 +1127,7 @@
         "type": "soft",
         "advantage": 23
       },
-      "notes": "Performed by holding 6HPHK on wakeup; 5f extra recovery on hit; does not have any screen freeze; see Drive Reversal.",
+      "notes": "Performed by inputting 6HPHK during blockstun; 5f extra recovery on hit; freezes the screen for 4f during startup; see Drive Reversal.",
       "raw": {
         "source": "supercombo",
         "moveName": "Leg Scratch (Block)",
@@ -1235,7 +1238,7 @@
     },
     {
       "name": "Air Slasher",
-      "input": "6LP",
+      "input": "[4]6LP",
       "damage": "-",
       "startup": "-",
       "active": "-",
@@ -1247,7 +1250,7 @@
       "raw": {
         "source": "supercombo",
         "moveName": "Air Slasher",
-        "plnCmd": "6LP",
+        "plnCmd": "[4]6LP",
         "startup": null,
         "active": null,
         "recovery": 21,
@@ -1257,14 +1260,14 @@
         "moveType": "special",
         "section": "Specials",
         "sourceName": "Air Slasher",
-        "sourceInput": "6LP",
+        "sourceInput": "[4]6LP",
         "cancelText": "-"
       },
       "nameZh": "空气切"
     },
     {
       "name": "Air Slasher",
-      "input": "6MP",
+      "input": "[4]6MP",
       "damage": "600",
       "startup": "17",
       "active": "-",
@@ -1280,7 +1283,7 @@
       "raw": {
         "source": "supercombo",
         "moveName": "Air Slasher",
-        "plnCmd": "6MP",
+        "plnCmd": "[4]6MP",
         "startup": 17,
         "active": null,
         "recovery": 27,
@@ -1290,14 +1293,14 @@
         "moveType": "special",
         "section": "Specials",
         "sourceName": "Air Slasher",
-        "sourceInput": "6MP",
+        "sourceInput": "[4]6MP",
         "cancelText": "SA3 22PP"
       },
       "nameZh": "空气切"
     },
     {
       "name": "Air Slasher",
-      "input": "6HP",
+      "input": "[4]6HP",
       "damage": "500x2",
       "startup": "17(34)",
       "active": "-",
@@ -1313,7 +1316,7 @@
       "raw": {
         "source": "supercombo",
         "moveName": "Air Slasher",
-        "plnCmd": "6HP",
+        "plnCmd": "[4]6HP",
         "startup": 17,
         "active": null,
         "recovery": 43,
@@ -1323,14 +1326,14 @@
         "moveType": "special",
         "section": "Specials",
         "sourceName": "Air Slasher",
-        "sourceInput": "6HP",
+        "sourceInput": "[4]6HP",
         "cancelText": "SA3 22PP"
       },
       "nameZh": "空气切"
     },
     {
       "name": "Air Slasher",
-      "input": "6PP",
+      "input": "[4]6PP",
       "damage": "500x2",
       "startup": "10(23)",
       "active": "-",
@@ -1350,7 +1353,7 @@
       "raw": {
         "source": "supercombo",
         "moveName": "Air Slasher",
-        "plnCmd": "6PP",
+        "plnCmd": "[4]6PP",
         "startup": 10,
         "active": null,
         "recovery": 35,
@@ -1360,14 +1363,14 @@
         "moveType": "special",
         "section": "Specials",
         "sourceName": "Air Slasher",
-        "sourceInput": "6PP",
+        "sourceInput": "[4]6PP",
         "cancelText": "SA2 SA3"
       },
       "nameZh": "空气切"
     },
     {
       "name": "Jackknife Maximum",
-      "input": "8LK",
+      "input": "[2]8LK",
       "damage": "-",
       "startup": "23",
       "active": "-",
@@ -1375,11 +1378,11 @@
       "onBlock": "-",
       "onHit": "-",
       "category": "special",
-      "notes": "40f charge time (holds charge for 12f after release); startup refers to earliest air normal timing; 6f landing recovery only applies to empty jump version (air normals have the usual 3f landing recovery)",
+      "notes": "40f charge time (holds charge for 12f after release); startup refers to earliest air normal timing; 6f landing recovery only applies to empty jump version (air normals have the usual 3f landing recovery); can hold back mid-air to shorten jump trajectory; Distance: 1.51~1.63",
       "raw": {
         "source": "supercombo",
         "moveName": "Jackknife Maximum",
-        "plnCmd": "8LK",
+        "plnCmd": "[2]8LK",
         "startup": 23,
         "active": null,
         "recovery": 28,
@@ -1389,14 +1392,14 @@
         "moveType": "special",
         "section": "Specials",
         "sourceName": "Jackknife Maximum",
-        "sourceInput": "8LK",
+        "sourceInput": "[2]8LK",
         "cancelText": "-"
       },
       "nameZh": "终极折叠刀"
     },
     {
       "name": "Jackknife Maximum",
-      "input": "8MK",
+      "input": "[2]8MK",
       "damage": "600,500 (1100)",
       "startup": "6",
       "active": "4(9)4",
@@ -1412,7 +1415,7 @@
       "raw": {
         "source": "supercombo",
         "moveName": "Jackknife Maximum",
-        "plnCmd": "8MK",
+        "plnCmd": "[2]8MK",
         "startup": 6,
         "active": 17,
         "recovery": 32,
@@ -1424,20 +1427,21 @@
         "section": "Specials",
         "blockstun": 17,
         "sourceName": "Jackknife Maximum",
-        "sourceInput": "8MK",
+        "sourceInput": "[2]8MK",
         "cancelText": "-"
       },
       "nameZh": "终极折叠刀"
     },
     {
       "name": "Jackknife Maximum",
-      "input": "8HK",
+      "input": "[2]8HK",
       "damage": "600,200,500 (1300)",
       "startup": "5",
       "active": "5(7)5(8)4",
       "recovery": "17+15 land",
       "onBlock": "-44",
       "onHit": "KD +42(+37)",
+      "onPunishCounter": "KD +42",
       "category": "special",
       "knockdown": {
         "type": "soft",
@@ -1447,7 +1451,7 @@
       "raw": {
         "source": "supercombo",
         "moveName": "Jackknife Maximum",
-        "plnCmd": "8HK",
+        "plnCmd": "[2]8HK",
         "startup": 5,
         "active": 29,
         "recovery": 32,
@@ -1459,14 +1463,14 @@
         "section": "Specials",
         "blockstun": 17,
         "sourceName": "Jackknife Maximum",
-        "sourceInput": "8HK",
+        "sourceInput": "[2]8HK",
         "cancelText": "-"
       },
       "nameZh": "终极折叠刀"
     },
     {
       "name": "Jackknife Maximum",
-      "input": "8KK",
+      "input": "[2]8KK",
       "damage": "300x5 (1500)",
       "startup": "6",
       "active": "6(7)3(9)3",
@@ -1482,7 +1486,7 @@
       "raw": {
         "source": "supercombo",
         "moveName": "Jackknife Maximum",
-        "plnCmd": "8KK",
+        "plnCmd": "[2]8KK",
         "startup": 6,
         "active": 28,
         "recovery": 44,
@@ -1494,7 +1498,7 @@
         "section": "Specials",
         "blockstun": 17,
         "sourceName": "Jackknife Maximum",
-        "sourceInput": "8KK",
+        "sourceInput": "[2]8KK",
         "cancelText": "-"
       },
       "nameZh": "终极折叠刀"
@@ -1606,7 +1610,7 @@
       "name": "Double Rolling Sobat",
       "input": "236KK",
       "damage": "700,600 (1300)",
-      "startup": "19",
+      "startup": "17",
       "active": "2(9)3",
       "recovery": "19",
       "onBlock": "-2",
@@ -1621,18 +1625,18 @@
         "type": "soft",
         "advantage": 39
       },
-      "notes": "Low crush 14-28f (not airborne); puts opponent into limited juggle state (can only combo into SA2/SA3 vs. grounded, but much more lenient juggle state vs. airborne opponents); somewhat weak to Drive Impact because only 2nd hit is Super cancelable",
+      "notes": "Low crush 12-26f (not airborne); puts opponent into limited juggle state (can only combo into SA2/SA3 vs. grounded, but much more lenient juggle state vs. airborne opponents); somewhat weak to Drive Impact because only 2nd hit is Super cancelable",
       "raw": {
         "source": "supercombo",
         "moveName": "Double Rolling Sobat",
         "plnCmd": "236KK",
-        "startup": 19,
+        "startup": 17,
         "active": 14,
         "recovery": 19,
         "onBlock": -2,
         "onHit": null,
         "dmg": 700,
-        "total": 51,
+        "total": 49,
         "moveType": "special",
         "section": "Specials",
         "blockstun": 31,
@@ -1760,11 +1764,11 @@
       "name": "Machine Gun Uppercut",
       "input": "214PP",
       "damage": "2500 (800)",
-      "startup": "28",
+      "startup": "26",
       "active": "4",
       "recovery": "35",
       "onBlock": "-19",
-      "onHit": "HKD +23",
+      "onHit": "HKD +52",
       "category": "special",
       "cancels": [
         "SA2",
@@ -1772,20 +1776,20 @@
       ],
       "knockdown": {
         "type": "hard",
-        "advantage": 23
+        "advantage": 52
       },
-      "notes": "Damage Distribution: 100x12,150x3,200,650; () refers to damage on high juggle; combo/juggle tool; requires CH/PC/DR 5HP or 4HK(1st) to combo on the ground; doesn't play out full animation on block or on high juggle connect; cancel occurs on 1st or 2nd to last hit; Punish Counter Drive dmg refers to before and after Super cancelable hit; good anti-air hitbox but cannot hit cross-up and is too slow for practical AA purposes",
+      "notes": "Damage Distribution: 100x12,150x3,200,650; () refers to damage on high juggle; combo/juggle tool; only combos naturally from 5HP or 4HK (1st hit), or from 2MP after Punish Counter or Drive Rush; doesn't play out full animation on block or on high juggle connect; cancel occurs on 1st or 2nd to last hit; Punish Counter Drive dmg refers to before and after Super cancelable hit; good anti-air hitbox but cannot hit cross-up and is too slow for practical AA purposes; gives incredible oki anywhere on the screen (2 dashes leaves Dee Jay at HKD +14, and can use DR~6MK to become +11/+7 and safe to Drive Reversal)",
       "raw": {
         "source": "supercombo",
         "moveName": "Machine Gun Uppercut",
         "plnCmd": "214PP",
-        "startup": 28,
+        "startup": 26,
         "active": 4,
         "recovery": 35,
         "onBlock": -19,
         "onHit": null,
         "dmg": 2500,
-        "total": 66,
+        "total": 64,
         "moveType": "special",
         "section": "Specials",
         "blockstun": 20,
@@ -1820,6 +1824,41 @@
         "section": "Specials",
         "sourceName": "Jus Cool",
         "sourceInput": "214K",
+        "cancelText": "-"
+      },
+      "nameZh": "就是酷"
+    },
+    {
+      "name": "Jus Cool",
+      "input": "214KK",
+      "damage": "500",
+      "startup": "8",
+      "active": "5",
+      "recovery": "36(37)",
+      "onBlock": "-18",
+      "onHit": "KD +33",
+      "category": "special",
+      "knockdown": {
+        "type": "soft",
+        "advantage": 33
+      },
+      "notes": "1f extra recovery on block; can input attack follow-ups on frames 25-37 (frames 13-25 of the sway itself), and can input 6P dash follow-up after frame 19; puts opponent into limited juggle state; attack follow-ups can be input 3f earlier on block, allowing for 4f frame trap with LK follow-up; Distance: 0.74 back",
+      "raw": {
+        "source": "supercombo",
+        "moveName": "Jus Cool",
+        "plnCmd": "214KK",
+        "startup": 8,
+        "active": 5,
+        "recovery": 37,
+        "onBlock": -18,
+        "onHit": null,
+        "dmg": 500,
+        "total": 49,
+        "moveType": "special",
+        "section": "Specials",
+        "blockstun": 23,
+        "sourceName": "Jus Cool",
+        "sourceInput": "214KK",
         "cancelText": "-"
       },
       "nameZh": "就是酷"
@@ -1860,6 +1899,42 @@
       "nameZh": "放克切割者"
     },
     {
+      "name": "Funky Slicer",
+      "input": "214KK~LK",
+      "damage": "900",
+      "startup": "25+9",
+      "active": "3",
+      "recovery": "19(24)",
+      "onBlock": "-2",
+      "onHit": "+6",
+      "category": "special",
+      "cancels": [
+        "SA2",
+        "SA3"
+      ],
+      "notes": "Safe low ender; 5f extra recovery on whiff or vs. armor; good for whiff punishing after baiting opponent with 214KK; earliest timing on block gives 4f gap that can set up trade combos into 5HP",
+      "raw": {
+        "source": "supercombo",
+        "moveName": "Funky Slicer",
+        "plnCmd": "214KK~LK",
+        "startup": 25,
+        "active": 3,
+        "recovery": 24,
+        "onBlock": -2,
+        "onHit": 6,
+        "dmg": 900,
+        "total": 51,
+        "moveType": "special",
+        "section": "Specials",
+        "blockstun": 20,
+        "hitstun": 28,
+        "sourceName": "Funky Slicer",
+        "sourceInput": "214KK~LK",
+        "cancelText": "SA2 SA3"
+      },
+      "nameZh": "放克切割者"
+    },
+    {
       "name": "Waning Moon",
       "input": "214K~MK",
       "damage": "1000",
@@ -1890,6 +1965,38 @@
         "blockstun": 20,
         "sourceName": "Waning Moon",
         "sourceInput": "214K~MK",
+        "cancelText": "-"
+      },
+      "nameZh": "残月"
+    },
+    {
+      "name": "Waning Moon",
+      "input": "214KK~MK",
+      "damage": "1100",
+      "startup": "25+19(21)",
+      "active": "5",
+      "recovery": "17",
+      "onBlock": "-2",
+      "onHit": "+6(+7)",
+      "category": "special",
+      "notes": "Safe overhead ender that can lead to follow-up combos on hit; 12-22f low crush (not airborne); first 2 active frames can only hit airborne; +7 on hit vs. standing; +6 on hit vs. all crouching characters (most likely scenario due to being an overhead); causes OTG bounce vs. airborne opponents (can juggle into any Super, OD Jackknife, or MK/HK Sobat); Punish Counter vs. airborne gives a more lenient juggle state on ground bounce",
+      "raw": {
+        "source": "supercombo",
+        "moveName": "Waning Moon",
+        "plnCmd": "214KK~MK",
+        "startup": 25,
+        "active": 5,
+        "recovery": 17,
+        "onBlock": -2,
+        "onHit": 6,
+        "dmg": 1100,
+        "total": 46,
+        "moveType": "special",
+        "section": "Specials",
+        "blockstun": 20,
+        "hitstun": 28,
+        "sourceName": "Waning Moon",
+        "sourceInput": "214KK~MK",
         "cancelText": "-"
       },
       "nameZh": "残月"
@@ -1933,167 +2040,6 @@
       "nameZh": "终极打击"
     },
     {
-      "name": "Juggling Dash",
-      "input": "214K~6P",
-      "damage": "-",
-      "startup": "13",
-      "active": "-",
-      "recovery": "27",
-      "onBlock": "-",
-      "onHit": "-",
-      "category": "special",
-      "notes": "Startup refers to fastest 214K animation before 6P can be input, recovery refers to 6P dash animation; cancelable into 4P backdash on frames 18-23 of dash; can low profile under many high attacks while dashing; Distance: 2.36 forward",
-      "raw": {
-        "source": "supercombo",
-        "moveName": "Juggling Dash",
-        "plnCmd": "214K~6P",
-        "startup": 13,
-        "active": null,
-        "recovery": 27,
-        "onBlock": null,
-        "onHit": null,
-        "dmg": null,
-        "moveType": "special",
-        "section": "Specials",
-        "sourceName": "Juggling Dash",
-        "sourceInput": "214K~6P",
-        "cancelText": "-"
-      },
-      "nameZh": "杂耍冲刺"
-    },
-    {
-      "name": "Juggling Sway",
-      "input": "214K~6P~4P",
-      "damage": "-",
-      "startup": "13+17",
-      "active": "-",
-      "recovery": "29",
-      "onBlock": "-",
-      "onHit": "-",
-      "category": "special",
-      "notes": "Startup refers to fastest 214K + 6P animation before 4P can be input, recovery refers to the 4P dash animation; only 1f faster than letting 6P dash finish and ending with regular backdash; Distance: 1.0 back",
-      "raw": {
-        "source": "supercombo",
-        "moveName": "Juggling Sway",
-        "plnCmd": "214K~6P~4P",
-        "startup": 13,
-        "active": null,
-        "recovery": 29,
-        "onBlock": null,
-        "onHit": null,
-        "dmg": null,
-        "moveType": "special",
-        "section": "Specials",
-        "sourceName": "Juggling Sway",
-        "sourceInput": "214K~6P~4P",
-        "cancelText": "-"
-      },
-      "nameZh": "杂耍摇摆"
-    },
-    {
-      "name": "Jus Cool",
-      "input": "214KK",
-      "damage": "500",
-      "startup": "8",
-      "active": "5",
-      "recovery": "36(37)",
-      "onBlock": "-18",
-      "onHit": "KD +33",
-      "category": "special",
-      "knockdown": {
-        "type": "soft",
-        "advantage": 33
-      },
-      "notes": "1f extra recovery on block; can input attack follow-ups on frames 25-37 (frames 13-25 of the sway itself), and can input 6P dash follow-up after frame 19; puts opponent into limited juggle state; attack follow-ups can be input 3f earlier on block, allowing for 4f frame trap with LK follow-up; Distance: 0.74 back",
-      "raw": {
-        "source": "supercombo",
-        "moveName": "Jus Cool",
-        "plnCmd": "214KK",
-        "startup": 8,
-        "active": 5,
-        "recovery": 37,
-        "onBlock": -18,
-        "onHit": null,
-        "dmg": 500,
-        "total": 49,
-        "moveType": "special",
-        "section": "Specials",
-        "blockstun": 23,
-        "sourceName": "Jus Cool",
-        "sourceInput": "214KK",
-        "cancelText": "-"
-      },
-      "nameZh": "就是酷"
-    },
-    {
-      "name": "Funky Slicer",
-      "input": "214KK~LK",
-      "damage": "900",
-      "startup": "25+9",
-      "active": "3",
-      "recovery": "19(24)",
-      "onBlock": "-2",
-      "onHit": "+6",
-      "category": "special",
-      "cancels": [
-        "SA2",
-        "SA3"
-      ],
-      "notes": "Safe low ender; 5f extra recovery on whiff or vs. armor; good for whiff punishing after baiting opponent with 214KK; earliest timing on block gives 4f gap that can set up trade combos into 5HP",
-      "raw": {
-        "source": "supercombo",
-        "moveName": "Funky Slicer",
-        "plnCmd": "214KK~LK",
-        "startup": 25,
-        "active": 3,
-        "recovery": 24,
-        "onBlock": -2,
-        "onHit": 6,
-        "dmg": 900,
-        "total": 51,
-        "moveType": "special",
-        "section": "Specials",
-        "blockstun": 20,
-        "hitstun": 28,
-        "sourceName": "Funky Slicer",
-        "sourceInput": "214KK~LK",
-        "cancelText": "SA2 SA3"
-      },
-      "nameZh": "放克切割者"
-    },
-    {
-      "name": "Waning Moon",
-      "input": "214KK~MK",
-      "damage": "1100",
-      "startup": "25+19",
-      "active": "5",
-      "recovery": "17",
-      "onBlock": "-4(-2)",
-      "onHit": "+5(+7)",
-      "category": "special",
-      "notes": "Safe overhead ender that can lead to follow-up combos on hit; 12-22f low crush (not airborne); first 2 active frames whiff on most standing characters (can hit airborne or tall characters); +6 on hit vs. all crouching characters (most likely scenario due to being an overhead); causes OTG bounce vs. airborne opponents (can juggle into any Super, OD Jackknife, or MK/HK Sobat); Punish Counter vs. airborne gives a more lenient juggle state on ground bounce",
-      "raw": {
-        "source": "supercombo",
-        "moveName": "Waning Moon",
-        "plnCmd": "214KK~MK",
-        "startup": 25,
-        "active": 5,
-        "recovery": 17,
-        "onBlock": -4,
-        "onHit": 5,
-        "dmg": 1100,
-        "total": 46,
-        "moveType": "special",
-        "section": "Specials",
-        "blockstun": 18,
-        "hitstun": 27,
-        "sourceName": "Waning Moon",
-        "sourceInput": "214KK~MK",
-        "cancelText": "-"
-      },
-      "nameZh": "残月"
-    },
-    {
       "name": "Maximum Strike",
       "input": "214KK~HK",
       "damage": "1000",
@@ -2102,6 +2048,7 @@
       "recovery": "21",
       "onBlock": "-8",
       "onHit": "KD +55(+57)",
+      "onPunishCounter": "KD +65(+57)",
       "category": "special",
       "cancels": [
         "SA2",
@@ -2131,6 +2078,35 @@
         "cancelText": "SA2 SA3"
       },
       "nameZh": "终极打击"
+    },
+    {
+      "name": "Juggling Dash",
+      "input": "214K~6P",
+      "damage": "-",
+      "startup": "13",
+      "active": "-",
+      "recovery": "27",
+      "onBlock": "-",
+      "onHit": "-",
+      "category": "special",
+      "notes": "Startup refers to fastest 214K animation before 6P can be input, recovery refers to 6P dash animation; cancelable into 4P backdash on frames 18-23 of dash; can low profile under many high attacks while dashing; Distance: 2.36 forward",
+      "raw": {
+        "source": "supercombo",
+        "moveName": "Juggling Dash",
+        "plnCmd": "214K~6P",
+        "startup": 13,
+        "active": null,
+        "recovery": 27,
+        "onBlock": null,
+        "onHit": null,
+        "dmg": null,
+        "moveType": "special",
+        "section": "Specials",
+        "sourceName": "Juggling Dash",
+        "sourceInput": "214K~6P",
+        "cancelText": "-"
+      },
+      "nameZh": "杂耍冲刺"
     },
     {
       "name": "Juggling Dash",
@@ -2167,6 +2143,35 @@
     },
     {
       "name": "Juggling Sway",
+      "input": "214K~6P~4P",
+      "damage": "-",
+      "startup": "13+17",
+      "active": "-",
+      "recovery": "29",
+      "onBlock": "-",
+      "onHit": "-",
+      "category": "special",
+      "notes": "Startup refers to fastest 214K + 6P animation before 4P can be input, recovery refers to the 4P dash animation; only 1f faster than letting 6P dash finish and ending with regular backdash; Distance: 1.0 back; can follow up with Jus Cool LK / MK / HK follow-ups (but not another Juggling Dash)",
+      "raw": {
+        "source": "supercombo",
+        "moveName": "Juggling Sway",
+        "plnCmd": "214K~6P~4P",
+        "startup": 13,
+        "active": null,
+        "recovery": 29,
+        "onBlock": null,
+        "onHit": null,
+        "dmg": null,
+        "moveType": "special",
+        "section": "Specials",
+        "sourceName": "Juggling Sway",
+        "sourceInput": "214K~6P~4P",
+        "cancelText": "-"
+      },
+      "nameZh": "杂耍摇摆"
+    },
+    {
+      "name": "Juggling Sway",
       "input": "214KK~6P~4P",
       "damage": "-",
       "startup": "19+16",
@@ -2179,7 +2184,7 @@
         "type": "soft",
         "advantage": 24
       },
-      "notes": "Hit/block advantage refers to data after 214KK attack connects (fastest timing); only 1f faster than letting 6P dash finish and ending with regular backdash; Distance: 1.0 back",
+      "notes": "Hit/block advantage refers to data after 214KK attack connects (fastest timing); only 1f faster than letting 6P dash finish and ending with regular backdash; Distance: 1.0 back; can follow up with OD Jus Cool LK / MK / HK follow-ups (but not another Juggling Dash)",
       "raw": {
         "source": "supercombo",
         "moveName": "Juggling Sway",
@@ -2208,7 +2213,7 @@
       "onBlock": "-",
       "onHit": "-",
       "category": "special",
-      "notes": "If Dee Jay reaches 2 bars of meter, he enters a second dance animation that lasts an extra 73f; can hold buttons to extend dance; counter-hit state for entire duration; can be canceled into from any version of 6P (remains in a Punish Counter state afterwards); builds Super Art gauge (2000 after 68f, then 49 per frame beginning on frame 96 when held); recovery starts after 95f when tapped (168f if tapping puts Dee Jay at 2 bars), or when buttons are released; takes 259f to go from 2 to 3 bars",
+      "notes": "Can hold buttons to extend dance; counter-hit state for entire duration; can be canceled into from any version of 6P (remains in a Punish Counter state afterwards); builds Super Art gauge (2000 after 88f, then 49 per frame beginning on frame 109 when held); recovery starts after 88f when tapped or when buttons are released; takes 272f to build 1 bar; if Dee Jay reaches 2 bars of Super Gauge, transitions to a new dance animation with more recovery",
       "raw": {
         "source": "supercombo",
         "moveName": "Speedy Maracas",
@@ -2308,7 +2313,7 @@
         "type": "soft",
         "advantage": 6
       },
-      "notes": "Comes out on hit only; 9f timing window after 236236HP; KD +41~42 when juggled into (can juggle afterward)",
+      "notes": "Comes out on hit only; 45f timing window after 236236LP; KD +41 when juggled into (can juggle afterwards)",
       "raw": {
         "source": "supercombo",
         "moveName": "+LP (Lowkey Hit 1)",
@@ -2338,7 +2343,7 @@
       "onBlock": "-",
       "onHit": "+6",
       "category": "super",
-      "notes": "Comes out on hit only; () refers to correct rhythm timing; 9f timing window after 236236HP~LP; KD +57 OTG Bounce when juggled into",
+      "notes": "Comes out on hit only; f timing window after 236236LP~LP; KD +57 OTG Bounce when juggled into",
       "raw": {
         "source": "supercombo",
         "moveName": "+MP (Lowkey Hit 2)",
@@ -2369,7 +2374,7 @@
       "onBlock": "-",
       "onHit": "+6",
       "category": "super",
-      "notes": "Comes out on hit only; () refers to correct rhythm timing; 9f timing window after 236236HP~LP~MP; KD +49 when juggled into (can juggle afterward)",
+      "notes": "Comes out on hit only; f timing window after 236236LP~LP~MP; KD +49 when juggled into (can juggle afterwards)",
       "raw": {
         "source": "supercombo",
         "moveName": "+HP (Lowkey Hit 3)",
@@ -2388,7 +2393,7 @@
         "sourceInput": "~HP (3)",
         "cancelText": "-"
       },
-      "nameZh": "+重拳(低调一击3)"
+      "nameZh": "高潮打击"
     },
     {
       "name": "+LK (Lowkey Hit 4)",
@@ -2400,7 +2405,7 @@
       "onBlock": "-",
       "onHit": "+6",
       "category": "super",
-      "notes": "Comes out on hit only; () refers to correct rhythm timing; 9f timing window after 236236HP~LP~MP~HP; KD +41 when juggled into",
+      "notes": "Comes out on hit only; f timing window after 236236LP~LP~MP~HP; KD +41 when juggled into",
       "raw": {
         "source": "supercombo",
         "moveName": "+LK (Lowkey Hit 4)",
@@ -2431,7 +2436,7 @@
       "onBlock": "-",
       "onHit": "+6",
       "category": "super",
-      "notes": "Comes out on hit only; () refers to correct rhythm timing; 13f timing window after 236236HP~LP~MP~HP~LK; KD +32 when juggled into",
+      "notes": "Comes out on hit only; f timing window after 236236LP~LP~MP~HP~LK; KD +32 when juggled into",
       "raw": {
         "source": "supercombo",
         "moveName": "+MK (Lowkey Hit 5)",
@@ -2466,7 +2471,7 @@
         "type": "hard",
         "advantage": 29
       },
-      "notes": "Stays on same side; only possible after landing all rhythm timings; () refers to KD Adv. when juggled into; 42f timing window after 236236HP~LP~MP~HP~LK~MK~HK",
+      "notes": "Comes out on hit only; f timing window after 236236LP~LP~MP~HP~LK~MK; HKD +28 when juggled into",
       "raw": {
         "source": "supercombo",
         "moveName": "+HK (Lowkey Hit End)",
@@ -2484,7 +2489,7 @@
         "sourceInput": "~HK (End)",
         "cancelText": "-"
       },
-      "nameZh": "+重脚(低调一击结束)"
+      "nameZh": "+重脚(奇妙一击6)"
     },
     {
       "name": "Marvelous Sunrise Festival",
@@ -2519,6 +2524,37 @@
       "nameZh": "奇妙日出节"
     },
     {
+      "name": "Climactic Strike",
+      "input": "~HP (3)",
+      "damage": "100(200)",
+      "startup": "12",
+      "active": "3",
+      "recovery": "24",
+      "onBlock": "-",
+      "onHit": "+6",
+      "category": "super",
+      "notes": "Comes out on hit only; () refers to correct rhythm timing; 16f timing window after 236236MP~LP~MP; KD +48~49 when juggled into (can juggle afterward)",
+      "raw": {
+        "source": "supercombo",
+        "moveName": "Climactic Strike",
+        "plnCmd": "~HP (3)",
+        "startup": 12,
+        "active": 3,
+        "recovery": 24,
+        "onBlock": null,
+        "onHit": 6,
+        "dmg": 100,
+        "total": 38,
+        "moveType": "super",
+        "section": "Supers",
+        "hitstun": 33,
+        "sourceName": "Climactic Strike",
+        "sourceInput": "~HP (3)",
+        "cancelText": "-"
+      },
+      "nameZh": "高潮打击"
+    },
+    {
       "name": "+HK (Marvelous Hit 6)",
       "input": "~HK (6)",
       "damage": "400,600(200x2)",
@@ -2532,7 +2568,7 @@
         "type": "hard",
         "advantage": 19
       },
-      "notes": "Comes out on hit only; () refers to correct rhythm timing; 15f timing window after 236236HP~LP~MP~HP~LK~MK; KD +26~27 when juggled into",
+      "notes": "Comes out on hit only; () refers to correct rhythm timing; 22f timing window after 236236MP~LP~MP~HP~LK~MK; KD +26 when juggled into",
       "raw": {
         "source": "supercombo",
         "moveName": "+HK (Marvelous Hit 6)",
@@ -2553,7 +2589,7 @@
       "nameZh": "+重脚(奇妙一击6)"
     },
     {
-      "name": "Climactic Strike",
+      "name": "+HP (Lowkey Hit 3)",
       "input": "~HP (End)",
       "damage": "400,700",
       "startup": "1",
@@ -2566,10 +2602,10 @@
         "type": "hard",
         "advantage": 24
       },
-      "notes": "Switches sides; only possible after landing all rhythm timings; () refers to KD Adv. when juggled into; 42f timing window after 236236HP~LP~MP~HP~LK~MK~HK",
+      "notes": "Switches sides; only possible after landing all rhythm timings; () refers to KD Adv. when juggled into; 42f timing window after 236236MP~LP~MP~HP~LK~MK~HK",
       "raw": {
         "source": "supercombo",
-        "moveName": "Climactic Strike",
+        "moveName": "+HP (Lowkey Hit 3)",
         "plnCmd": "~HP (End)",
         "startup": 1,
         "active": null,
@@ -2579,7 +2615,7 @@
         "dmg": 400,
         "moveType": "super",
         "section": "Supers",
-        "sourceName": "Climactic Strike",
+        "sourceName": "+HP (Lowkey Hit 3)",
         "sourceInput": "~HP (End)",
         "cancelText": "-"
       },
@@ -2618,6 +2654,40 @@
       "nameZh": "压轴日出节"
     },
     {
+      "name": "+HK (Lowkey Hit End)",
+      "input": "~HK (6)",
+      "damage": "400,600(250x2)",
+      "startup": "18",
+      "active": "3(5)3",
+      "recovery": "79(64)",
+      "onBlock": "-",
+      "onHit": "HKD +19 (KD +46)",
+      "category": "super",
+      "knockdown": {
+        "type": "hard",
+        "advantage": 19
+      },
+      "notes": "Comes out on hit only; () refers to correct rhythm timing; 15f timing window after 236236HP~LP~MP~HP~LK~MK; KD +26~27 when juggled into",
+      "raw": {
+        "source": "supercombo",
+        "moveName": "+HK (Lowkey Hit End)",
+        "plnCmd": "~HK (6)",
+        "startup": 18,
+        "active": 11,
+        "recovery": 64,
+        "onBlock": null,
+        "onHit": null,
+        "dmg": null,
+        "total": 92,
+        "moveType": "super",
+        "section": "Supers",
+        "sourceName": "+HK (Lowkey Hit End)",
+        "sourceInput": "~HK (6)",
+        "cancelText": "-"
+      },
+      "nameZh": "+重脚(奇妙一击6)"
+    },
+    {
       "name": "Weekend Pleasure",
       "input": "214214P",
       "damage": "4000",
@@ -2631,7 +2701,7 @@
         "type": "hard",
         "advantage": 26
       },
-      "notes": "Cannot hit cross-up; available at 25% HP or below; cinematic time regenerates ~2.3 Drive bars for Dee Jay",
+      "notes": "Cannot hit cross-up; cinematic time regenerates ~2 Drive bars for Dee Jay",
       "raw": {
         "source": "supercombo",
         "moveName": "Weekend Pleasure",
@@ -2653,5 +2723,5 @@
       "nameZh": "周末狂欢"
     }
   ],
-  "lastUpdated": "2026-03-19"
+  "lastUpdated": "2026-12-18"
 }

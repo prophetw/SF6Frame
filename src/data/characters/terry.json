@@ -270,7 +270,7 @@
       "damage": "600",
       "startup": "6",
       "active": "4",
-      "recovery": "13(14)",
+      "recovery": "13(14/15)",
       "onBlock": "-1",
       "onHit": "+5",
       "category": "normal",
@@ -279,18 +279,18 @@
         "Super",
         "Drive Rush"
       ],
-      "notes": "1f extra recovery on block/whiff; great poke, counterpoke, meaty, and combo tool that can be up to +3 on block; topmost hurtbox on frames 1-9 is vulnerable only to aerial strikes (preventing its use as an anti-air)",
+      "notes": "2f extra recovery on whiff; 1f extra recovery on block; great poke, counterpoke, meaty, and combo tool that can be up to +3 on block; topmost hurtbox on frames 1-9 is vulnerable only to aerial strikes (preventing its use as an anti-air)",
       "raw": {
         "source": "supercombo",
         "moveName": "Crouch MP",
         "plnCmd": "2MP",
         "startup": 6,
         "active": 4,
-        "recovery": 14,
+        "recovery": 42,
         "onBlock": -1,
         "onHit": 5,
         "dmg": 600,
-        "total": 23,
+        "total": 51,
         "moveType": "normal",
         "section": "Normals and Target Combos",
         "blockstun": 16,
@@ -421,6 +421,7 @@
       "recovery": "24",
       "onBlock": "-11",
       "onHit": "KD +40",
+      "onPunishCounter": "HKD +47",
       "category": "normal",
       "knockdown": {
         "type": "soft",
@@ -646,7 +647,7 @@
       "startup": "22",
       "active": "3",
       "recovery": "19",
-      "onBlock": "-2",
+      "onBlock": "-3",
       "onHit": "+2",
       "category": "normal",
       "notes": "Can link into 5LP/2LP with perfect meaty timing; leaves Terry slightly out of throw range when used from Drive Rush",
@@ -657,13 +658,13 @@
         "startup": 22,
         "active": 3,
         "recovery": 19,
-        "onBlock": -2,
+        "onBlock": -3,
         "onHit": 2,
         "dmg": 800,
         "total": 43,
         "moveType": "normal",
         "section": "Normals and Target Combos",
-        "blockstun": 20,
+        "blockstun": 19,
         "hitstun": 24,
         "sourceName": "Hammer Punch",
         "sourceInput": "6HP",
@@ -748,7 +749,7 @@
     {
       "name": "Power Dunk",
       "input": "5MP~HK~HK",
-      "damage": "1050 (910)",
+      "damage": "1300 (910)",
       "startup": "18",
       "active": "3(21)6",
       "recovery": "33",
@@ -759,7 +760,7 @@
         "type": "soft",
         "advantage": 25
       },
-      "notes": "() refers to scaled damage from CH 5MP combo starter; extra damage when performed within a strict 2f timing window (success indicated by screen shake); can only be performed on hit; useful for corner carry and oki",
+      "notes": "() refers to 70% scaled damage after a CH/PC/DR/meaty 5MP combo starter; this standard version occurs when buffering Power Dunk early or within the final 2f of the cancel window; KD advantage varies depending on timing (early input gives better advantage); can only be performed on hit; useful for corner carry and oki",
       "raw": {
         "source": "supercombo",
         "moveName": "Power Dunk",
@@ -769,7 +770,7 @@
         "recovery": 33,
         "onBlock": null,
         "onHit": null,
-        "dmg": 1050,
+        "dmg": 1300,
         "total": 80,
         "moveType": "normal",
         "section": "Normals and Target Combos",
@@ -898,7 +899,7 @@
         "type": "soft",
         "advantage": 35
       },
-      "notes": "Puts opponent into limited juggle state; () refers to scaled damage from 2MK combo starter; can always be interrupted by an invincible reversal if DR canceled on block; DR cancel is delayed until after 2nd recovery frame; special cancel is delayed until after 3rd recovery frame",
+      "notes": "Puts opponent into limited juggle state; () refers to scaled damage from 2MK combo starter; can always be interrupted by an invincible reversal if DR canceled on block; DR/214LP cancel is delayed until after 2nd recovery frame; special/DI cancel (except 214LP) is delayed until after 3rd recovery frame",
       "raw": {
         "source": "supercombo",
         "moveName": "Fire Kick",
@@ -928,12 +929,13 @@
       "recovery": "23",
       "onBlock": "-",
       "onHit": "KD +22",
+      "onPunishCounter": "HKD +22",
       "category": "throw",
       "knockdown": {
         "type": "soft",
         "advantage": 22
       },
-      "notes": "Can dash for a +3 corner throw loop that leaves Terry point blank; can also walk forward with manual frame-perfect timing that allows a shimmy (4f timing vs. Zangief, 3f vs. Blanka/E. Honda, 2f vs. Marisa/Sagat); a successful Throw Escape builds 1 Drive bar and 1000 Super gauge (10% bar); Throw Escape is awarded to a random player if input simultaneously",
+      "notes": "Can dash for a +3 corner throw loop that leaves Terry point blank; can also walk forward with manual frame-perfect timing that allows a shimmy (4f timing vs. Zangief, 3f vs. Blanka/E. Honda, 2f vs. Marisa/Sagat); a successful Throw Escape builds 0.5 Drive bars for the defender; Throw Escape is awarded to a random player if input simultaneously",
       "raw": {
         "source": "supercombo",
         "moveName": "Grasping Upper",
@@ -962,12 +964,13 @@
       "recovery": "23",
       "onBlock": "-",
       "onHit": "KD +18",
+      "onPunishCounter": "HKD +18",
       "category": "throw",
       "knockdown": {
         "type": "soft",
         "advantage": 18
       },
-      "notes": "Side switches; cannot walk or dash for a corner throw loops; can use immediate DR~2MP for corner oki, but this is susceptible to invincible reversals on reaction; midscreen, chasing with Drive Rush gives very weak oki; a successful Throw Escape builds 1 Drive bar and 1000 Super gauge (10% bar); Throw Escape is awarded to a random player if input simultaneously",
+      "notes": "Side switches; cannot walk or dash for a corner throw loops; can use immediate DR~2MP for corner oki, but this is susceptible to invincible reversals on reaction; midscreen, chasing with Drive Rush gives very weak oki; a successful Throw Escape builds 0.5 Drive bars for the defender; Throw Escape is awarded to a random player if input simultaneously",
       "raw": {
         "source": "supercombo",
         "moveName": "Buster Throw",
@@ -1035,7 +1038,7 @@
         "type": "soft",
         "advantage": 23
       },
-      "notes": "Performed by holding 6HPHK on wakeup; 5f extra recovery on hit; does not have any screen freeze; see Drive Reversal.",
+      "notes": "Performed by inputting 6HPHK during blockstun; 5f extra recovery on hit; freezes the screen for 4f during startup; see Drive Reversal.",
       "raw": {
         "source": "supercombo",
         "moveName": "Back Knuckle (Block)",
@@ -1185,6 +1188,7 @@
       "recovery": "32",
       "onBlock": "-6",
       "onHit": "0",
+      "onPunishCounter": "KD +33~46",
       "category": "special",
       "cancels": [
         "SA3"
@@ -1279,18 +1283,18 @@
     {
       "name": "Quick Burn",
       "input": "214LP",
-      "damage": "500,400 (900)",
+      "damage": "300,600 (900)",
       "startup": "10(22)",
       "active": "2(10)2",
       "recovery": "23",
       "onBlock": "-5",
-      "onHit": "+2",
+      "onHit": "+3",
       "category": "special",
       "cancels": [
         "SA3",
         "(2nd)"
       ],
-      "notes": "2 hits; functionally 22f startup as an overhead; on hit, leaves Terry at close range for a strike/throw/shimmy mixup; short range, primarily used in light confirms",
+      "notes": "2 hits; functionally 22f startup as an overhead; on hit, leaves Terry at close range for a strike/throw/shimmy mixup or can backdash shimmy to become at least +10 vs. throw tech; short range, primarily used in light confirms",
       "raw": {
         "source": "supercombo",
         "moveName": "Quick Burn",
@@ -1299,13 +1303,13 @@
         "active": 14,
         "recovery": 23,
         "onBlock": -5,
-        "onHit": 2,
-        "dmg": 500,
+        "onHit": 3,
+        "dmg": 300,
         "total": 46,
         "moveType": "special",
         "section": "Specials",
         "blockstun": 32,
-        "hitstun": 39,
+        "hitstun": 40,
         "sourceName": "Quick Burn",
         "sourceInput": "214LP",
         "cancelText": "SA3 (2nd)"
@@ -1315,7 +1319,7 @@
     {
       "name": "Quick Burn",
       "input": "214LPMP or 214LPHP",
-      "damage": "400x2,600 (1400)",
+      "damage": "400x2,800 (1600)",
       "startup": "10(22)",
       "active": "2(10)2",
       "recovery": "23",
@@ -1331,7 +1335,7 @@
         "type": "soft",
         "advantage": 33
       },
-      "notes": "2 hits that transition to a 3rd attack on hit only; functionally 22f startup as an overhead",
+      "notes": "2 hits that transition to a 3rd attack on hit only; functionally 22f startup as an overhead; gives solid damage and oki from light normals",
       "raw": {
         "source": "supercombo",
         "moveName": "Quick Burn",
@@ -1739,6 +1743,7 @@
       "onHit": "KD +55~76 Wall Bounce",
       "category": "special",
       "cancels": [
+        "Sp*",
         "SA2",
         "SA3"
       ],
@@ -1746,7 +1751,7 @@
         "type": "soft",
         "advantage": 55
       },
-      "notes": "Causes Wall Bounce on hit; if used twice in a combo, 2nd hit will cause a quick wall splat that drops straight to the ground; KD advantage varies based on distance from wall (farther away gives higher advantage)",
+      "notes": "Causes Wall Bounce on hit; cancelable on frames 20-39 into special moves (except Power Charge) on hit only (useful for midscreen positioning or keeping opponent cornered after wall bounce); if used twice in a combo, 2nd hit will cause a quick wall splat that drops straight to the ground; KD advantage varies based on distance from wall (farther away gives higher advantage); wall bounce may not come out after a delayed cancel into 214K (can scroll the screen forward to prevent the opponent from hitting the wall)",
       "raw": {
         "source": "supercombo",
         "moveName": "Power Charge",
@@ -1763,7 +1768,7 @@
         "blockstun": 18,
         "sourceName": "Power Charge",
         "sourceInput": "236KK",
-        "cancelText": "SA2 SA3"
+        "cancelText": "Sp* SA2 SA3"
       },
       "nameZh": "力量冲锋"
     },
@@ -1776,6 +1781,7 @@
       "recovery": "4+14 land",
       "onBlock": "-3",
       "onHit": "+1",
+      "onPunishCounter": "HKD +29",
       "category": "special",
       "notes": "First 2 active frames can only hit airborne opponents (functionally 18f startup); cannot hit cross-up; causes spike knockdown vs. airborne opponents; causes Hard Knockdown on Punish Counter (prevents follow-up links); can hop over many grounded attacks (especially crouching); can be used for a sideswitch mid-combo or a corpse hop on downed opponents; very strong vs. Burnout, dealing chip while staying close range with frame advantage",
       "raw": {
@@ -1808,6 +1814,7 @@
       "recovery": "2+16 land",
       "onBlock": "-3",
       "onHit": "+3",
+      "onPunishCounter": "HKD +28",
       "category": "special",
       "notes": "2 hits vs. airborne, 1 hit vs. grounded (different damage values accordingly); first 5 active frames can only hit airborne opponents (functionally 22f startup); cannot hit cross-up; puts airborne opponents into limited juggle state; causes Hard Knockdown on Counter-hit/Punish Counter (prevents follow-up links); can hop over many grounded attacks (even some standing); can be used for a sideswitch mid-combo or a corpse hop on downed opponents; very strong vs. Burnout, dealing chip while staying close range with frame advantage",
       "raw": {
@@ -1875,6 +1882,7 @@
       "recovery": "2+17 land",
       "onBlock": "-2",
       "onHit": "KD +29",
+      "onPunishCounter": "HKD +29",
       "category": "special",
       "knockdown": {
         "type": "soft",
@@ -2043,7 +2051,7 @@
       "name": "Rising Fang",
       "input": "236236P",
       "damage": "4000(2650-3000)",
-      "startup": "8(3)",
+      "startup": "8(2)",
       "active": "27",
       "recovery": "29+28 land",
       "onBlock": "-50(-53)",
@@ -2053,7 +2061,7 @@
         "type": "hard",
         "advantage": 22
       },
-      "notes": "Available at 25% HP or below; only the first 3 active frames cause cinematic hit; damage distribution on non-cinematic hit is 350(x6-7),1050 with no HKD and less KD advantage; cinematic time regenerates ~2.1 Drive bars for Terry; faster 3f startup when canceled from Rising Tackle, Quick Burn, or Burning Knuckle; final hit whiffs on crouch block (reduced chip and Drive damage)",
+      "notes": "Only the first 3 active frames cause cinematic hit; damage distribution on non-cinematic hit is 350(x6-7),550 with no HKD and less KD advantage; cinematic time regenerates ~2.1 Drive bars for Terry; faster 2f startup when canceled from Rising Tackle, Quick Burn, or Burning Knuckle; final hit whiffs on crouch block (reduced chip and Drive damage)",
       "raw": {
         "source": "supercombo",
         "moveName": "Rising Fang",
@@ -2075,5 +2083,5 @@
       "nameZh": "升龙之牙"
     }
   ],
-  "lastUpdated": "2026-03-19"
+  "lastUpdated": "2026-12-18"
 }

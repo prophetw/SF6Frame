@@ -103,7 +103,7 @@
         "HJ",
         "Drive Rush"
       ],
-      "notes": "Long range poke that can be converted into damaging combos with High Jump cancel into Feint or Seismo; HJC~214HP Feint cancel: +6 oH / 0 oB",
+      "notes": "Long range poke that can be converted into damaging combos with High Jump cancel into Feint or Seismo; HJC~214HP Feint cancel: +6 oH / +1 oB",
       "raw": {
         "source": "supercombo",
         "moveName": "Stand HP",
@@ -171,13 +171,13 @@
       "active": "3",
       "recovery": "18(20)",
       "onBlock": "-3",
-      "onHit": "+4",
+      "onHit": "+5",
       "category": "normal",
       "cancels": [
         "HJ",
         "Drive Rush"
       ],
-      "notes": "Strong poke that can combo into specials with a High Jump cancel (214HP can whiff at farther ranges); 2f extra recovery on whiff; HJC~214HP Feint cancel: +4 oH / -3 oB",
+      "notes": "Strong poke that can combo into specials with a High Jump cancel (214HP can whiff at farther ranges); can link into SA2 on counter-hit from around the max range of 2MP; 2f extra recovery on whiff; HJC~214HP Feint cancel: +5 oH / -3 oB",
       "raw": {
         "source": "supercombo",
         "moveName": "Stand MK",
@@ -186,13 +186,13 @@
         "active": 3,
         "recovery": 20,
         "onBlock": -3,
-        "onHit": 4,
+        "onHit": 5,
         "dmg": 700,
         "total": 30,
         "moveType": "normal",
         "section": "Normals and Target Combos",
         "blockstun": 18,
-        "hitstun": 25,
+        "hitstun": 26,
         "sourceName": "Stand MK",
         "sourceInput": "5MK",
         "cancelText": "HJ"
@@ -365,7 +365,7 @@
         "HJ",
         "Drive Rush"
       ],
-      "notes": "Chains into 5LP/2LP/2LK; can be High Jump canceled allowing for stronger combo options than most 2LKs; HJC~214HP Feint cancel: -6 oH / -11 oB",
+      "notes": "Chains into 5LP/2LP/2LK; can be High Jump canceled allowing for stronger combo options than most 2LKs; can input High Jump Cancel without returning to neutral for easier execution; HJC~214HP Feint cancel: -6 oH / -11 oB",
       "raw": {
         "source": "supercombo",
         "moveName": "Crouch LK",
@@ -401,7 +401,7 @@
         "HJ",
         "Drive Rush"
       ],
-      "notes": "Amazing range for a low poke that can lead to combos with High Jump cancel; HJC~214HP Feint cancel: +4 oH / -2 oB",
+      "notes": "Amazing range for a low poke that can lead to combos with High Jump cancel; can input High Jump Cancel without returning to neutral for easier execution; HJC~214HP Feint cancel: +4 oH / -2 oB",
       "raw": {
         "source": "supercombo",
         "moveName": "Crouch MK",
@@ -432,12 +432,13 @@
       "recovery": "25(29)",
       "onBlock": "-11",
       "onHit": "KD +34",
+      "onPunishCounter": "HKD +45",
       "category": "normal",
       "knockdown": {
         "type": "soft",
         "advantage": 34
       },
-      "notes": "4f extra recovery on block; C. Viper's only standard normal that cannot be High Jump canceled; does not have natural juggle potential unlike most sweeps; Punish Counter sets up a safe jump using High Jump (fairly impractical outside the corner, as a forward High Jump usually sails over the opponent)",
+      "notes": "4f extra recovery on block; C. Viper's only standard normal that cannot be High Jump canceled; has some juggle potential; Punish Counter sets up a safe jump using High Jump (fairly impractical outside the corner, as a forward High Jump usually sails over the opponent)",
       "raw": {
         "source": "supercombo",
         "moveName": "Viper Kick",
@@ -731,12 +732,13 @@
       "recovery": "23",
       "onBlock": "-",
       "onHit": "KD +28",
+      "onPunishCounter": "HKD +28",
       "category": "throw",
       "knockdown": {
         "type": "soft",
         "advantage": 28
       },
-      "notes": "Grants a corner throw loop by walking or dashing (+7, requires delayed throw); can pressure with MK Burning Kick (+2 oB, DI-safe), MK Burning Kick ~ Double Burn (also +2 oB, true blockstring, gives better Drive damage but the sequence loses to wakeup DI), or HK Burning Kick ~ Double Burn (leaves a small blockstring gap between hits, allowing C. Viper to land and counter-DI); a successful Throw Escape builds 1 Drive bar and 1000 Super gauge (10% bar); Throw Escape is awarded to a random player if input simultaneously",
+      "notes": "Grants a corner throw loop by walking or dashing (+7, requires delayed throw); can pressure with MK Burning Kick (+2 oB, DI-safe), MK Burning Kick ~ Double Burn (also +2 oB, true blockstring, gives better Drive damage but the sequence loses to wakeup DI), or HK Burning Kick ~ Double Burn (leaves a small blockstring gap between hits, allowing C. Viper to land and counter-DI); a successful Throw Escape builds 0.5 Drive bars for the defender; Throw Escape is awarded to a random player if input simultaneously",
       "raw": {
         "source": "supercombo",
         "moveName": "High Impulse",
@@ -765,12 +767,13 @@
       "recovery": "23",
       "onBlock": "-",
       "onHit": "KD +19",
+      "onPunishCounter": "HKD +19",
       "category": "throw",
       "knockdown": {
         "type": "soft",
         "advantage": 19
       },
-      "notes": "Side switch; can pressure with Drive Rush after a corner side switch (but cannot beat reversal 4f normals with another throw); meaty LK Burning Kick can lead to a DI-safe Double Burn blockstring, but loses to wakeup Drive Impact; a successful Throw Escape builds 1 Drive bar and 1000 Super gauge (10% bar); Throw Escape is awarded to a random player if input simultaneously",
+      "notes": "Side switch; can pressure with Drive Rush after a corner side switch (but cannot beat reversal 4f normals with another throw); meaty LK Burning Kick can lead to a DI-safe Double Burn blockstring, but loses to wakeup Drive Impact; a successful Throw Escape builds 0.5 Drive bars for the defender; Throw Escape is awarded to a random player if input simultaneously",
       "raw": {
         "source": "supercombo",
         "moveName": "Thunder Cradle",
@@ -838,7 +841,7 @@
         "type": "soft",
         "advantage": 23
       },
-      "notes": "Performed by holding 6HPHK on wakeup; 5f extra recovery on hit; does not have any screen freeze; see Drive Reversal.",
+      "notes": "Performed by inputting 6HPHK during blockstun; 5f extra recovery on hit; freezes the screen for 4f during startup; see Drive Reversal.",
       "raw": {
         "source": "supercombo",
         "moveName": "Counter Spark (Block)",
@@ -961,7 +964,7 @@
         "Special",
         "Super"
       ],
-      "notes": "Costs 1 bar of Drive gauge (except during SA1 install); jumps slightly higher and over 50% farther than a standard jump; can be input in neutral or canceled on hit/block from all normals (except 2HK/6MP/6HK) and from Seismic Hammer; can be input as a forward or neutral jump (cannot High Jump backwards, but attempting this as a cancel results in neutral jump); cancelable into grounded special moves and Supers during prejump frames 2-6, effectively allowing any HJ-cancelable attack to be special/super cancelable; C. Viper is in a Counter-hit state for the entire duration and in a Forced Knockdown state when airborne; Drive Gauge recovery acts similar to OD specials (can start regaining meter quickly, effectively refunding part of its cost by hitting the opponent afterward; grounded High Jump Cancel into grounded Burning Kick cannot be buffered on the first jump frame (results in a strict 2f window to properly input a combo sequence like juggled 5HK > HJC OD Burning Kick); can be used in safe jump setups with a KD Advantage of +45; the Up direction must be input no later than the 8th frame after initiating the Down direction (holding down before inputting a jump does not result in a High Jump)",
+      "notes": "Costs 1 bar of Drive gauge (except during SA1 install); jumps slightly higher and over 50% farther than a standard jump; can be input in neutral or canceled on hit/block from all normals (except 2HK/6MP/6HK) and from Seismic Hammer; can be input as a forward or neutral jump (cannot High Jump backwards, but attempting this as a cancel results in neutral jump); cancelable into grounded special moves and Supers during prejump frames 2-6, effectively allowing any HJ-cancelable attack to be special/super cancelable; C. Viper is in a Counter-hit state for the entire duration and in a Forced Knockdown state when airborne; Drive Gauge recovery acts similar to OD specials (can start regaining meter quickly, effectively refunding part of its cost by hitting the opponent afterward; grounded High Jump Cancel into grounded Burning Kick cannot be buffered on the first jump frame (results in a strict 2f window to properly input a combo sequence like juggled 5HK > HJC OD Burning Kick); can be used in safe jump setups with a KD Advantage of +45; the Up direction must be input no later than the 8th frame after initiating the Down direction (holding down before inputting a jump does not result in a High Jump); when canceled from a normal that is otherwise not special cancelable, execution requirements are relaxed and a neutral input is no longer required before the HJC (most useful for 2MK/2LK)",
       "raw": {
         "source": "supercombo",
         "moveName": "High Jump",
@@ -989,13 +992,13 @@
       "active": "4",
       "recovery": "23",
       "onBlock": "-4(-1)",
-      "onHit": "+1(+4)",
+      "onHit": "+2(+5)",
       "category": "special",
       "cancels": [
         "SA3",
         "Feint"
       ],
-      "notes": "Crouch-sized hurtbox on frames 14-43 (standing state); can be spaced meaty for better advantage (very precise spacing required for the final active frame to connect); can duck under projectiles with precise timing (impractical as a reaction to fast fireballs, and can be clipped on her back during recovery against slow fireballs); combos naturally from medium/heavy normals; punishing a projectile can link into lights, 2MP, or SA2 depending on the range; startup can be canceled into Feint by inputting K (feint occurs after 12 startup frames); cancelable into Tracer Combination (6PP) on hit/block only",
+      "notes": "Crouch-sized hurtbox on frames 14-43 (standing state); can be spaced meaty for better advantage (very precise spacing required for the final active frame to connect); can duck under projectiles with precise timing (impractical as a reaction to fast fireballs, and can be clipped on her back during recovery against slow fireballs); combos naturally from medium/heavy normals; punishing a projectile can link into 2MP, SA2, 5MK, or 2HP depending on the range; startup can be canceled into Feint by inputting K (feint occurs after 12 startup frames); cancelable into Tracer Combination (6PP) on hit/block only",
       "raw": {
         "source": "supercombo",
         "moveName": "Thunder Dash",
@@ -1004,13 +1007,13 @@
         "active": 4,
         "recovery": 23,
         "onBlock": -4,
-        "onHit": 1,
+        "onHit": 2,
         "dmg": 900,
         "total": 43,
         "moveType": "special",
         "section": "Specials",
         "blockstun": 23,
-        "hitstun": 28,
+        "hitstun": 29,
         "sourceName": "Thunder Dash",
         "sourceInput": "214LP",
         "cancelText": "SA3 Feint"
@@ -1206,6 +1209,7 @@
       "recovery": "25",
       "onBlock": "-13",
       "onHit": "KD +18(KD +30~34)",
+      "onPunishCounter": "KD +18",
       "category": "special",
       "cancels": [
         "SA3"
@@ -1278,6 +1282,7 @@
       "recovery": "7+13 land",
       "onBlock": "-2(+2)",
       "onHit": "KD +38",
+      "onPunishCounter": "KD +43",
       "category": "special",
       "knockdown": {
         "type": "soft",
@@ -1313,6 +1318,7 @@
       "recovery": "7+13 land",
       "onBlock": "-2(+2)",
       "onHit": "KD +38",
+      "onPunishCounter": "KD +43",
       "category": "special",
       "knockdown": {
         "type": "soft",
@@ -1348,6 +1354,7 @@
       "recovery": "7+13 land",
       "onBlock": "-2(+2)",
       "onHit": "KD +38",
+      "onPunishCounter": "KD +43",
       "category": "special",
       "knockdown": {
         "type": "soft",
@@ -1422,6 +1429,7 @@
       "recovery": "14+20 land",
       "onBlock": "-15",
       "onHit": "KD +23(+30)",
+      "onPunishCounter": "KD +24(+31)",
       "category": "special",
       "knockdown": {
         "type": "soft",
@@ -1489,29 +1497,29 @@
       "damage": "900",
       "startup": "22",
       "active": "7",
-      "recovery": "13(21) land",
-      "onBlock": "-3(+2)",
+      "recovery": "13(14/21) land",
+      "onBlock": "-5(+2)",
       "onHit": "KD +38(+43)",
       "category": "special",
       "knockdown": {
         "type": "soft",
         "advantage": 38
       },
-      "notes": "Can be input from a forward/neutral jump or High Jump; stops forward air momentum; can hit crossup; 8f extra landing recovery on whiff after crossing over the opponent; comes out after 7 airborne frames (normal jump) or 3 airborne frames (High Jump); High Jump version deals 1f less blockstun but hits lower to the ground resulting in better advantage when used low to the ground; advantage on knockdown or block varies greatly depending on angle, distance, and height when activated; earliest input timing (Tiger Knee input) at close range results in KD +39 / -3 oB (regular jump), KD +43 / 0 oB (High Jump)",
+      "notes": "Can be input from a forward/neutral jump or High Jump; stops forward air momentum; can hit crossup; 1f extra landing recovery frame when blocked as a cross-up; 8f extra landing recovery on whiff after crossing over the opponent; comes out after 7 airborne frames (normal jump) or 3 airborne frames (High Jump); High Jump version deals 1f less blockstun but hits lower to the ground resulting in better advantage when used low to the ground; advantage on knockdown or block varies greatly depending on angle, distance, and height when activated; earliest input timing (Tiger Knee input) at close range results in KD +39 / -2 oB (regular jump), KD +43 / +1 oB (High Jump)",
       "raw": {
         "source": "supercombo",
         "moveName": "Aerial Burning Kick",
         "plnCmd": "j.236LK",
         "startup": 22,
         "active": 7,
-        "recovery": 21,
-        "onBlock": -3,
+        "recovery": 48,
+        "onBlock": -5,
         "onHit": null,
         "dmg": 900,
-        "total": 49,
+        "total": 76,
         "moveType": "special",
         "section": "Specials",
-        "blockstun": 17,
+        "blockstun": 15,
         "sourceName": "Aerial Burning Kick",
         "sourceInput": "j.236LK",
         "cancelText": "-"
@@ -1524,29 +1532,29 @@
       "damage": "900",
       "startup": "20",
       "active": "7",
-      "recovery": "13(21) land",
-      "onBlock": "-3(+3)",
+      "recovery": "13(14/21) land",
+      "onBlock": "-5(+8)",
       "onHit": "KD +37(+48)",
       "category": "special",
       "knockdown": {
         "type": "soft",
         "advantage": 37
       },
-      "notes": "Can be input from a forward/neutral jump or High Jump; maintains some forward air momentum; can hit crossup; 8f extra landing recovery on whiff after crossing over the opponent; comes out after 7 airborne frames (normal jump) or 3 airborne frames (High Jump); High Jump version deals 1f less blockstun but hits lower to the ground resulting in better advantage when used low to the ground; advantage on knockdown or block varies greatly depending on angle, distance, and height when activated; earliest input timing (Tiger Knee input) at close range results in KD +40 / -2 oB (regular jump), KD +43 / 0 oB (High Jump); using this version after Seismic Hammer launch allows a midscreen juggle into MP Thunder Dash + Tracer Combination (great damage, oki, and potential SA3 cancel with less meter cost than OD Burning Kick routes)",
+      "notes": "Can be input from a forward/neutral jump or High Jump; maintains some forward air momentum; can hit crossup; 1f extra landing recovery frame when blocked as a cross-up; 8f extra landing recovery on whiff after crossing over the opponent; comes out after 7 airborne frames (normal jump) or 3 airborne frames (High Jump); High Jump version deals 1f less blockstun but hits lower to the ground resulting in better advantage when used low to the ground; advantage on knockdown or block varies greatly depending on angle, distance, and height when activated; earliest input timing (Tiger Knee input) at close range results in KD +40 / -1 oB (regular jump), KD +43 / +1 oB (High Jump); using this version after Seismic Hammer launch allows a midscreen juggle into MP Thunder Dash + Tracer Combination (great damage, oki, and potential SA3 cancel with less meter cost than OD Burning Kick routes)",
       "raw": {
         "source": "supercombo",
         "moveName": "Aerial Burning Kick",
         "plnCmd": "j.236MK",
         "startup": 20,
         "active": 7,
-        "recovery": 21,
-        "onBlock": -3,
+        "recovery": 48,
+        "onBlock": -5,
         "onHit": null,
         "dmg": 900,
-        "total": 47,
+        "total": 74,
         "moveType": "special",
         "section": "Specials",
-        "blockstun": 17,
+        "blockstun": 15,
         "sourceName": "Aerial Burning Kick",
         "sourceInput": "j.236MK",
         "cancelText": "-"
@@ -1559,29 +1567,29 @@
       "damage": "900",
       "startup": "18",
       "active": "7",
-      "recovery": "13(21) land",
-      "onBlock": "-4(+1)",
+      "recovery": "13(14/21) land",
+      "onBlock": "-5(+7)",
       "onHit": "KD +36(+48)",
       "category": "special",
       "knockdown": {
         "type": "soft",
         "advantage": 36
       },
-      "notes": "Can be input from a forward/neutral jump or High Jump; maintains the most forward air momentum; effective approach tool when used from immediate High Jump; can hit crossup; 8f extra landing recovery on whiff after crossing over the opponent; comes out after 7 airborne frames (normal jump) or 3 airborne frames (High Jump); High Jump version deals 1f less blockstun but hits lower to the ground resulting in better advantage when used low to the ground; advantage on knockdown or block varies greatly depending on angle, distance, and height when activated; earliest input timing (Tiger Knee input) at close range results in KD +38 / -4 oB (regular jump), KD +41 / -2 oB (High Jump)",
+      "notes": "Can be input from a forward/neutral jump or High Jump; maintains the most forward air momentum; effective approach tool when used from immediate High Jump; can hit crossup; 1f extra landing recovery frame when blocked as a cross-up; 8f extra landing recovery on whiff after crossing over the opponent; comes out after 7 airborne frames (normal jump) or 3 airborne frames (High Jump); High Jump version deals 1f less blockstun but hits lower to the ground resulting in better advantage when used low to the ground; advantage on knockdown or block varies greatly depending on angle, distance, and height when activated; earliest input timing (Tiger Knee input) at close range results in KD +38 / -3 oB (regular jump), KD +41 / -1 oB (High Jump)",
       "raw": {
         "source": "supercombo",
         "moveName": "Aerial Burning Kick",
         "plnCmd": "j.236HK",
         "startup": 18,
         "active": 7,
-        "recovery": 21,
-        "onBlock": -4,
+        "recovery": 48,
+        "onBlock": -5,
         "onHit": null,
         "dmg": 900,
-        "total": 45,
+        "total": 72,
         "moveType": "special",
         "section": "Specials",
-        "blockstun": 16,
+        "blockstun": 15,
         "sourceName": "Aerial Burning Kick",
         "sourceInput": "j.236HK",
         "cancelText": "-"
@@ -1670,7 +1678,7 @@
       "startup": "19",
       "active": "8",
       "recovery": "26",
-      "onBlock": "-8",
+      "onBlock": "-6",
       "onHit": "KD +53",
       "category": "special",
       "cancels": [
@@ -1683,7 +1691,7 @@
         "type": "soft",
         "advantage": 53
       },
-      "notes": "1-hit OD projectile; covers wide area in front of C. Viper (~50% screen); puts opponents into a limited juggle state; combos from medium normals; cancelable into High Jump on hit or block for 1 extra Drive bar (no extra cost during SA1 install); startup cannot be canceled with Seismo Feint; HJC~214HP Feint cancel: KD +61 / 0 oB; hitbox is very low to the ground, allowing opponent to block when landing from an empty jump; hurtbox expands forward beginning on the 2nd active frame",
+      "notes": "1-hit OD projectile; covers wide area in front of C. Viper (~50% screen); puts opponents into a limited juggle state; combos from medium normals; cancelable into High Jump on hit or block for 1 extra Drive bar (no extra cost during SA1 install); startup cannot be canceled with Seismo Feint; HJC~214HP Feint cancel: KD +61 / +2 oB; hitbox is very low to the ground, allowing opponent to block when landing from an empty jump; hurtbox expands forward beginning on the 2nd active frame",
       "raw": {
         "source": "supercombo",
         "moveName": "Seismic Hammer",
@@ -1691,13 +1699,13 @@
         "startup": 19,
         "active": 8,
         "recovery": 26,
-        "onBlock": -8,
+        "onBlock": -6,
         "onHit": null,
         "dmg": 900,
         "total": 52,
         "moveType": "special",
         "section": "Specials",
-        "blockstun": 26,
+        "blockstun": 28,
         "sourceName": "Seismic Hammer",
         "sourceInput": "623PP",
         "cancelText": "SA2 SA3 HJ Feint"
@@ -1742,6 +1750,7 @@
       "recovery": "36",
       "onBlock": "-16",
       "onHit": "KD +24",
+      "onPunishCounter": "KD +26",
       "category": "special",
       "cancels": [
         "Dash"
@@ -1780,6 +1789,7 @@
       "recovery": "36",
       "onBlock": "-16",
       "onHit": "KD +24",
+      "onPunishCounter": "KD +26",
       "category": "special",
       "cancels": [
         "Dash"
@@ -1887,7 +1897,7 @@
     },
     {
       "name": "Focus Force (Lv.3)",
-      "input": "214",
+      "input": "214[K]",
       "damage": "700x2 (1400)",
       "startup": "59+10",
       "active": "4(4)4",
@@ -1906,7 +1916,7 @@
       "raw": {
         "source": "supercombo",
         "moveName": "Focus Force (Lv.3)",
-        "plnCmd": "214",
+        "plnCmd": "214[K]",
         "startup": 59,
         "active": 12,
         "recovery": 36,
@@ -1918,7 +1928,45 @@
         "section": "Specials",
         "blockstun": 38,
         "sourceName": "Focus Force (Lv.3)",
-        "sourceInput": "214",
+        "sourceInput": "214[K]",
+        "cancelText": "Dash"
+      },
+      "nameZh": "专注之力(Lv.3)"
+    },
+    {
+      "name": "Focus Force (Lv.3)",
+      "input": "214[KK]",
+      "damage": "1000x2 (2000)",
+      "startup": "57+10",
+      "active": "4(4)4",
+      "recovery": "36",
+      "onBlock": "-10",
+      "onHit": "KD +73 Crumple",
+      "category": "special",
+      "cancels": [
+        "Dash"
+      ],
+      "knockdown": {
+        "type": "soft",
+        "advantage": 73
+      },
+      "notes": "Fully charged Lv.3 version when button is held at least 57f; Punish Counter causes a limited juggle crumple state (+29 before opponent falls to the ground); extremely powerful combo starter for Stun or punishing very unsafe Supers; 1-hit armor frames cover the full body; attack hitbox starts up 10f after reaching full charge (no armor on these frames); absorbing a strike while charging results in an automatic counter-attack with 10f startup; C. Viper incurs only 7f armor hitstop from absorbing a strike; armor can absorb projectiles but does not perform counter-attack (C. Viper incurs 10f projectile hitstop during armor); cancelable into Forward Dash from frame 9-58 (not possible after absorbing a strike); C. Viper is in a Punish Counter state for entire duration (including Forward Dash cancel); only the first hit gains the bonus damage from a Counter-hit/Punish Counter; -17 on Punish Counter if only the first hit of counter-attack reaches opponent (e.g. absorbing a ranged Dhalsim poke)",
+      "raw": {
+        "source": "supercombo",
+        "moveName": "Focus Force (Lv.3)",
+        "plnCmd": "214[KK]",
+        "startup": 57,
+        "active": 12,
+        "recovery": 36,
+        "onBlock": -10,
+        "onHit": null,
+        "dmg": null,
+        "total": 104,
+        "moveType": "special",
+        "section": "Specials",
+        "blockstun": 38,
+        "sourceName": "Focus Force (Lv.3)",
+        "sourceInput": "214[KK]",
         "cancelText": "Dash"
       },
       "nameZh": "专注之力(Lv.3)"
@@ -1937,7 +1985,7 @@
         "type": "soft",
         "advantage": 21
       },
-      "notes": "Puts C.Viper into an install state on frame 21 (after active frames) that removes the meter cost of her 1-bar moves (High Jump, extensions from Thunder Dash and Burning Kick); during Burnout, the install ends after one use of these moves; install lasts for 700 frames (11.7 seconds) and freezes during hitstop or cinematics; cannot build additional Super gauge while install is active; KD advantage varies slightly when used in juggles or as an anti-air; if 1st hit is Perfect Parried, opponent can interrupt 2nd hit with 5f or faster attack that reaches around standing chest-height; if 1st hit trades with a projectile at close range, C. Viper can pick up a juggle into 214HP, SA1, or SA2 depending on the distance and fireball hitstun (useful in blockstrings with a large gap, like Terry 5HP > Round Wave)",
+      "notes": "Puts C.Viper into an install state on frame 21 (after active frames) that removes the meter cost of her 1-bar moves (High Jump, extensions from Thunder Dash and Burning Kick) and also causes the 1-bar special follow-ups to build 3000 Drive gauge on hit/block; during Burnout, the install ends after one use of these moves; install lasts for 700 frames (11.7 seconds) and freezes during hitstop or cinematics; cannot build additional Super gauge while install is active; KD advantage varies slightly when used in juggles or as an anti-air; if 1st hit is Perfect Parried, opponent can interrupt 2nd hit with 5f or faster attack that reaches around standing chest-height; if 1st hit trades with a projectile at close range, C. Viper can pick up a juggle into 214HP, SA1, or SA2 depending on the distance and fireball hitstun (useful in blockstrings with a large gap, like Terry 5HP > Round Wave)",
       "raw": {
         "source": "supercombo",
         "moveName": "Limit Decoupler",
@@ -1972,7 +2020,7 @@
         "type": "hard",
         "advantage": 19
       },
-      "notes": "Strong reversal but short range makes it a poor projectile counter; cinematic carries opponent over half screen",
+      "notes": "Strong reversal but short range makes it a poor projectile counter; cinematic carries opponent over half screen; cannot be executed using easy input shortcuts when inputting with HP button or immediately after High Jump (to prevent input overlap issues with HP Thunder Dash and Feint cancels)",
       "raw": {
         "source": "supercombo",
         "moveName": "Mission Complete",
@@ -2007,7 +2055,7 @@
         "type": "hard",
         "advantage": 21
       },
-      "notes": "Short range makes it a poor projectile counter; available at 25% HP or below; cinematic time regenerates ~2.2 Drive bars for C.Viper",
+      "notes": "Short range makes it a poor projectile counter; cinematic time regenerates ~2 Drive bars for C.Viper",
       "raw": {
         "source": "supercombo",
         "moveName": "Hard Luck Rejector",
@@ -2029,5 +2077,5 @@
       "nameZh": "厄运拒绝者"
     }
   ],
-  "lastUpdated": "2026-03-19"
+  "lastUpdated": "2026-12-18"
 }

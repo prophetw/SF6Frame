@@ -56,7 +56,7 @@
       "damage": "700",
       "startup": "10",
       "active": "4",
-      "recovery": "13(15)",
+      "recovery": "13(17)",
       "onBlock": "+1",
       "onHit": "+6",
       "category": "normal",
@@ -66,18 +66,18 @@
         "Target Combo",
         "Drive Rush"
       ],
-      "notes": "2f extra recovery on whiff; good poke and pressure starter due to its hitbox priority, distance traveled, and block advantage",
+      "notes": "4f extra recovery on whiff; good poke and pressure starter due to its hitbox priority, distance traveled, and block advantage",
       "raw": {
         "source": "supercombo",
         "moveName": "Stand MP",
         "plnCmd": "5MP",
         "startup": 10,
         "active": 4,
-        "recovery": 15,
+        "recovery": 17,
         "onBlock": 1,
         "onHit": 6,
         "dmg": 700,
-        "total": 28,
+        "total": 30,
         "moveType": "normal",
         "section": "Normals and Target Combos",
         "blockstun": 18,
@@ -103,7 +103,7 @@
         "Super",
         "Drive Rush"
       ],
-      "notes": "1st active frame only hits above Honda, and 2nd active frame only hits point blank (realistically 10f startup vs. grounded opponents in most scenarios); first 3 active frames are cancelable and a solid anti-air (cannot hit cross-up); Punish Counter causes a crumple vs. grounded opponents, or slams airborne opponents down into a free OTG juggle state (5HP must be canceled to combo afterwards); only the first 3 active frames are cancelable (with Sumo Spirit, later active frames can be canceled into 214P); final 4 active frames make 5HP a solid poke in neutral; extends a hurtbox on frame 10 (1f before longer-range active frames) that is vulnerable to projectiles; special/DR cancel is delayed until after 2nd active frame; Honda's most important meterless route into 236K~2P launcher (higher damage and identical range compared to 5HK 1st hit)",
+      "notes": "1st active frame only hits above Honda, and 2nd active frame only hits point blank (realistically 10f startup vs. grounded opponents in most scenarios); first 3 active frames are cancelable and a solid anti-air (cannot hit cross-up); Punish Counter causes a crumple vs. grounded opponents, or slams airborne opponents down into a free OTG juggle state (5HP must be canceled to combo afterwards); only the first 3 active frames are cancelable (with Sumo Spirit, later active frames can be canceled into 214P); final 4 active frames make 5HP a solid poke in neutral; extends a hurtbox on frame 10 (1f before longer-range active frames) that is vulnerable to projectiles; Honda's most important meterless route into 236K~2P launcher (higher damage and identical range compared to 5HK 1st hit)",
       "raw": {
         "source": "supercombo",
         "moveName": "Stand HP",
@@ -201,7 +201,7 @@
       "startup": "8",
       "active": "2(1)4",
       "recovery": "22",
-      "onBlock": "-5(-11)",
+      "onBlock": "-5(-9)",
       "onHit": "-1",
       "category": "normal",
       "cancels": [
@@ -209,7 +209,7 @@
         "Super",
         "Drive Rush"
       ],
-      "notes": "1st hit forces stand (can only connect on crouchers at close range); 2nd hit whiffs vs. crouching opponents unless they extend a vertical hurtbox; if 1st hit connects on crouch block and the 2nd hit whiffs, the cancel window of the first hit is extended, making it possible to confirm into a safe special move; 1st hit puts airborne opponents into a free juggle state; 2nd hit puts airborne opponents into a limited juggle state; Counter-hit/Punish Counter advantage carries through both hits; gives Honda a meterless combo into 236K~2P launcher (weaker than 5HP starter, but required in some routes like CH 5MP/2MK or DR~2LP)",
+      "notes": "1st hit forces stand (can only connect on crouchers at close range); 2nd hit whiffs vs. crouching opponents unless they extend a vertical hurtbox; if 1st hit connects on crouch block and the 2nd hit whiffs, the cancel window of the first hit is extended, making it possible to confirm into a safe special move; 1st hit puts airborne opponents into a free juggle state; 2nd hit puts airborne opponents into a limited juggle state; Counter-hit/Punish Counter advantage carries through both hits; gives Honda a meterless combo into 236K~2P launcher (weaker than 5HP starter, but required in some routes like CH 5MP/2MK or DR~2LP); can frame trap when canceled into 236K~P for safe pressure",
       "raw": {
         "source": "supercombo",
         "moveName": "Stand HK",
@@ -316,6 +316,10 @@
       "onBlock": "-3(-1)",
       "onHit": "+3(+5)",
       "category": "normal",
+      "cancels": [
+        "Super",
+        "Drive Rush"
+      ],
       "notes": "2f extra recovery on whiff or if armor absorbed; not a low attack despite the animation; can be spaced to hit on later active frames for improved advantage; cancelable into 214P with Sumo Spirit enhancement (combos into any strength version)",
       "raw": {
         "source": "supercombo",
@@ -334,7 +338,7 @@
         "hitstun": 24,
         "sourceName": "Crouch HP",
         "sourceInput": "2HP",
-        "cancelText": "-"
+        "cancelText": "SA"
       },
       "nameZh": "蹲下重拳"
     },
@@ -415,6 +419,7 @@
       "recovery": "14",
       "onBlock": "-10(-1)",
       "onHit": "KD +30(+39)",
+      "onPunishCounter": "HKD +45(+54)",
       "category": "normal",
       "knockdown": {
         "type": "soft",
@@ -674,8 +679,9 @@
       "recovery": "21",
       "onBlock": "-5",
       "onHit": "+1",
+      "onPunishCounter": "KD +76",
       "category": "normal",
-      "notes": "Ranged low poke that knocks down on Punish Counter; can be made safe due to pushback",
+      "notes": "Ranged low poke that knocks down on Punish Counter with huge KD advantage; can be made safe due to pushback; Punish Counter can get oki from anywhere with whiffed MP Sumo Headbutt + Forward Dash; if the initial PC 6HK was spaced out, can get sideswitch oki with whiff 5LK + HP Sumo Headbutt (if too close, opponent will Back Rise the wrong direction)",
       "raw": {
         "source": "supercombo",
         "moveName": "Harai Kick",
@@ -850,12 +856,13 @@
       "recovery": "23",
       "onBlock": "-",
       "onHit": "KD +17",
+      "onPunishCounter": "HKD +17",
       "category": "throw",
       "knockdown": {
         "type": "soft",
         "advantage": 17
       },
-      "notes": "No corner throw loop, but can Drive Rush and meaty with any normal 9f or faster; a successful Throw Escape builds 1 Drive bar and 1000 Super gauge (10% bar); Throw Escape is awarded to a random player if input simultaneously",
+      "notes": "No corner throw loop, but can Drive Rush and meaty with any normal 9f or faster; a successful Throw Escape builds 0.5 Drive bars for the defender; Throw Escape is awarded to a random player if input simultaneously",
       "raw": {
         "source": "supercombo",
         "moveName": "Saba Ori",
@@ -884,12 +891,13 @@
       "recovery": "23",
       "onBlock": "-",
       "onHit": "KD +24",
+      "onPunishCounter": "HKD +24",
       "category": "throw",
       "knockdown": {
         "type": "soft",
         "advantage": 24
       },
-      "notes": "Side switch; after throwing opponent into corner, can Dash (+5) into LK/OD Oicho Throw or a ranged meaty, or use Drive Rush for strike/throw mixup (DR~2HP is +10/+4 auto-timed); a successful Throw Escape builds 1 Drive bar and 1000 Super gauge (10% bar); Throw Escape is awarded to a random player if input simultaneously",
+      "notes": "Side switch; after throwing opponent into corner, can Dash (+5) into LK/OD Oicho Throw or a ranged meaty, or use Drive Rush for strike/throw mixup (DR~2HP is +10/+4 auto-timed); a successful Throw Escape builds 0.5 Drive bars for the defender; Throw Escape is awarded to a random player if input simultaneously",
       "raw": {
         "source": "supercombo",
         "moveName": "Tawara Throw",
@@ -957,7 +965,7 @@
         "type": "soft",
         "advantage": 23
       },
-      "notes": "Performed by holding 6HPHK on wakeup; 5f extra recovery on hit; does not have any screen freeze; see Drive Reversal.",
+      "notes": "Performed by inputting 6HPHK during blockstun; 5f extra recovery on hit; freezes the screen for 4f during startup; see Drive Reversal.",
       "raw": {
         "source": "supercombo",
         "moveName": "Raiden-Ho (Block)",
@@ -1076,7 +1084,7 @@
       "onBlock": "-",
       "onHit": "-",
       "category": "special",
-      "notes": "Enhances the next Hundred Hand Slap (increased damage and hit advantage); allows 5HP (all active frames), 2HP, and 22P to cancel into Hundred Hand Slap",
+      "notes": "Enhances the next Hundred Hand Slap (increases damage and improves frame advantage by +2 on hit and +4 on block); allows 5HP (all active frames), 2HP, and 22P to cancel into Hundred Hand Slap",
       "raw": {
         "source": "supercombo",
         "moveName": "Sumo Spirit",
@@ -1108,7 +1116,7 @@
       "cancels": [
         "SA3"
       ],
-      "notes": "[] refers to enhanced Sumo Spirit version (extra damage and +2 Hit advantage); Counter-hit/Punish Counter bonus advantage carries through all hits; only final hit is Super cancelable; puts airborne opponents into limited juggle state (Enhanced version: causes OTG bounce); combo scaling only applies to Enhanced version",
+      "notes": "Counter-hit/Punish Counter bonus advantage carries through all hits; only final hit is Super cancelable; puts airborne opponents into limited juggle state",
       "raw": {
         "source": "supercombo",
         "moveName": "Hundred Hand Slap",
@@ -1134,7 +1142,7 @@
       "name": "Hundred Hand Slap",
       "input": "214MP",
       "damage": "80x8,360 (1000)",
-      "startup": "18",
+      "startup": "16",
       "active": "2(4)2(1)1(3)1(2)1(3)1(3)1(2)1(2)2",
       "recovery": "17",
       "onBlock": "-8",
@@ -1143,18 +1151,18 @@
       "cancels": [
         "SA3"
       ],
-      "notes": "[] refers to enhanced Sumo Spirit version (extra damage and +2 Hit advantage); Counter-hit/Punish Counter bonus advantage carries through all hits; only final hit is Super cancelable; puts airborne opponents into limited juggle state (Enhanced version: causes OTG bounce); combo scaling only applies to Enhanced version",
+      "notes": "Counter-hit/Punish Counter bonus advantage carries through all hits; only final hit is Super cancelable; puts airborne opponents into limited juggle state; combos from 5LP/2LP",
       "raw": {
         "source": "supercombo",
         "moveName": "Hundred Hand Slap",
         "plnCmd": "214MP",
-        "startup": 18,
+        "startup": 16,
         "active": 32,
         "recovery": 17,
         "onBlock": -8,
         "onHit": 2,
         "dmg": null,
-        "total": 66,
+        "total": 64,
         "moveType": "special",
         "section": "Specials",
         "blockstun": 41,
@@ -1169,7 +1177,7 @@
       "name": "Hundred Hand Slap",
       "input": "214HP",
       "damage": "80x11,320 (1200)",
-      "startup": "21",
+      "startup": "19",
       "active": "2(4)2(3)1(3)1(3)1(3)1(3)1(3)1(2)1(2)1(2)1(1)2",
       "recovery": "17",
       "onBlock": "-8",
@@ -1178,18 +1186,18 @@
       "cancels": [
         "SA3"
       ],
-      "notes": "[] refers to enhanced Sumo Spirit version (extra damage and +2 Hit advantage); Counter-hit/Punish Counter bonus advantage carries through all hits; only final hit is Super cancelable; puts airborne opponents into limited juggle state (Enhanced version: causes OTG bounce); combo scaling only applies to Enhanced version",
+      "notes": "Counter-hit/Punish Counter bonus advantage carries through all hits; only final hit is Super cancelable; puts airborne opponents into limited juggle state",
       "raw": {
         "source": "supercombo",
         "moveName": "Hundred Hand Slap",
         "plnCmd": "214HP",
-        "startup": 21,
+        "startup": 19,
         "active": 44,
         "recovery": 17,
         "onBlock": -8,
         "onHit": 2,
         "dmg": null,
-        "total": 81,
+        "total": 79,
         "moveType": "special",
         "section": "Specials",
         "blockstun": 53,
@@ -1214,7 +1222,7 @@
         "SA2",
         "SA3"
       ],
-      "notes": "[] refers to enhanced Sumo Spirit version (extra damage and +2 Hit advantage); Counter-hit/Punish Counter bonus advantage carries through all hits; only final hit is Super cancelable; puts airborne opponents into limited juggle state (Enhanced version: causes OTG bounce)",
+      "notes": "Counter-hit/Punish Counter bonus advantage carries through all hits; only final hit is Super cancelable; puts airborne opponents into limited juggle state",
       "raw": {
         "source": "supercombo",
         "moveName": "Hundred Hand Slap",
@@ -1238,7 +1246,7 @@
     },
     {
       "name": "Sumo Headbutt",
-      "input": "6LP",
+      "input": "[4]6LP",
       "damage": "1400(1000)",
       "startup": "10",
       "active": "1~22",
@@ -1257,7 +1265,7 @@
       "raw": {
         "source": "supercombo",
         "moveName": "Sumo Headbutt",
-        "plnCmd": "6LP",
+        "plnCmd": "[4]6LP",
         "startup": 10,
         "active": 1,
         "recovery": 17,
@@ -1269,14 +1277,14 @@
         "section": "Specials",
         "blockstun": 18,
         "sourceName": "Sumo Headbutt",
-        "sourceInput": "6LP",
+        "sourceInput": "[4]6LP",
         "cancelText": "SA3"
       },
       "nameZh": "相扑头锤"
     },
     {
       "name": "Sumo Headbutt",
-      "input": "6MP",
+      "input": "[4]6MP",
       "damage": "1400(1100)",
       "startup": "10",
       "active": "1~24",
@@ -1295,7 +1303,7 @@
       "raw": {
         "source": "supercombo",
         "moveName": "Sumo Headbutt",
-        "plnCmd": "6MP",
+        "plnCmd": "[4]6MP",
         "startup": 10,
         "active": 1,
         "recovery": 20,
@@ -1307,14 +1315,14 @@
         "section": "Specials",
         "blockstun": 18,
         "sourceName": "Sumo Headbutt",
-        "sourceInput": "6MP",
+        "sourceInput": "[4]6MP",
         "cancelText": "SA3"
       },
       "nameZh": "相扑头锤"
     },
     {
       "name": "Sumo Headbutt",
-      "input": "6HP",
+      "input": "[4]6HP",
       "damage": "1500(1300)",
       "startup": "14",
       "active": "1~34",
@@ -1333,7 +1341,7 @@
       "raw": {
         "source": "supercombo",
         "moveName": "Sumo Headbutt",
-        "plnCmd": "6HP",
+        "plnCmd": "[4]6HP",
         "startup": 14,
         "active": 1,
         "recovery": 20,
@@ -1345,14 +1353,14 @@
         "section": "Specials",
         "blockstun": 18,
         "sourceName": "Sumo Headbutt",
-        "sourceInput": "6HP",
+        "sourceInput": "[4]6HP",
         "cancelText": "SA3"
       },
       "nameZh": "相扑头锤"
     },
     {
       "name": "Sumo Headbutt",
-      "input": "6PP",
+      "input": "[4]6PP",
       "damage": "600,1000",
       "startup": "9",
       "active": "5,1~30",
@@ -1368,7 +1376,7 @@
       "raw": {
         "source": "supercombo",
         "moveName": "Sumo Headbutt",
-        "plnCmd": "6PP",
+        "plnCmd": "[4]6PP",
         "startup": 9,
         "active": 6,
         "recovery": 37,
@@ -1380,20 +1388,21 @@
         "section": "Specials",
         "blockstun": 16,
         "sourceName": "Sumo Headbutt",
-        "sourceInput": "6PP",
+        "sourceInput": "[4]6PP",
         "cancelText": "-"
       },
       "nameZh": "相扑头锤"
     },
     {
       "name": "Sumo Smash",
-      "input": "8LK",
+      "input": "[2]8LK",
       "damage": "400,1000",
       "startup": "11(45)",
       "active": "4(26)8",
       "recovery": "17 land",
       "onBlock": "+1",
       "onHit": "HKD +23",
+      "onPunishCounter": "KD +23",
       "category": "special",
       "knockdown": {
         "type": "hard",
@@ -1403,7 +1412,7 @@
       "raw": {
         "source": "supercombo",
         "moveName": "Sumo Smash",
-        "plnCmd": "8LK",
+        "plnCmd": "[2]8LK",
         "startup": 11,
         "active": 38,
         "recovery": 17,
@@ -1415,20 +1424,21 @@
         "section": "Specials",
         "blockstun": 56,
         "sourceName": "Sumo Smash",
-        "sourceInput": "8LK",
+        "sourceInput": "[2]8LK",
         "cancelText": "-"
       },
       "nameZh": "相扑粉碎"
     },
     {
       "name": "Sumo Smash",
-      "input": "8MK",
+      "input": "[2]8MK",
       "damage": "400,1000",
       "startup": "11(42)",
       "active": "4(24)7",
       "recovery": "17 land",
       "onBlock": "+1",
       "onHit": "HKD +23",
+      "onPunishCounter": "KD +23",
       "category": "special",
       "knockdown": {
         "type": "hard",
@@ -1438,7 +1448,7 @@
       "raw": {
         "source": "supercombo",
         "moveName": "Sumo Smash",
-        "plnCmd": "8MK",
+        "plnCmd": "[2]8MK",
         "startup": 11,
         "active": 35,
         "recovery": 17,
@@ -1450,20 +1460,21 @@
         "section": "Specials",
         "blockstun": 53,
         "sourceName": "Sumo Smash",
-        "sourceInput": "8MK",
+        "sourceInput": "[2]8MK",
         "cancelText": "-"
       },
       "nameZh": "相扑粉碎"
     },
     {
       "name": "Sumo Smash",
-      "input": "8HK",
+      "input": "[2]8HK",
       "damage": "400,1000",
       "startup": "11(39)",
       "active": "4(22)6",
       "recovery": "17 land",
       "onBlock": "+1",
       "onHit": "HKD +23",
+      "onPunishCounter": "KD +23",
       "category": "special",
       "knockdown": {
         "type": "hard",
@@ -1473,7 +1484,7 @@
       "raw": {
         "source": "supercombo",
         "moveName": "Sumo Smash",
-        "plnCmd": "8HK",
+        "plnCmd": "[2]8HK",
         "startup": 11,
         "active": 32,
         "recovery": 17,
@@ -1485,14 +1496,14 @@
         "section": "Specials",
         "blockstun": 50,
         "sourceName": "Sumo Smash",
-        "sourceInput": "8HK",
+        "sourceInput": "[2]8HK",
         "cancelText": "-"
       },
       "nameZh": "相扑粉碎"
     },
     {
       "name": "Sumo Smash",
-      "input": "8KK",
+      "input": "[2]8KK",
       "damage": "400,1000",
       "startup": "6(31~36)",
       "active": "12(13~17)9",
@@ -1508,7 +1519,7 @@
       "raw": {
         "source": "supercombo",
         "moveName": "Sumo Smash",
-        "plnCmd": "8KK",
+        "plnCmd": "[2]8KK",
         "startup": 6,
         "active": 34,
         "recovery": 17,
@@ -1520,7 +1531,7 @@
         "section": "Specials",
         "blockstun": 53,
         "sourceName": "Sumo Smash",
-        "sourceInput": "8KK",
+        "sourceInput": "[2]8KK",
         "cancelText": "-"
       },
       "nameZh": "相扑粉碎"
@@ -1528,7 +1539,7 @@
     {
       "name": "Oicho Throw",
       "input": "63214LK",
-      "damage": "2000 (2300)",
+      "damage": "2000",
       "startup": "6",
       "active": "4",
       "recovery": "52",
@@ -1539,7 +1550,7 @@
         "type": "hard",
         "advantage": 7
       },
-      "notes": "Cannot be canceled into from normals; () refers to Punish Counter damage; Range: 1.19",
+      "notes": "Cannot be canceled into from normals; 2300 damage on Punish Counter; Range: 1.19",
       "raw": {
         "source": "supercombo",
         "moveName": "Oicho Throw",
@@ -1562,7 +1573,7 @@
     {
       "name": "Oicho Throw",
       "input": "63214MK",
-      "damage": "2200 (2645)",
+      "damage": "2200",
       "startup": "6",
       "active": "4",
       "recovery": "52",
@@ -1573,7 +1584,7 @@
         "type": "hard",
         "advantage": 7
       },
-      "notes": "Cannot be canceled into from normals; () refers to Punish Counter damage; Range: 1.09",
+      "notes": "Cannot be canceled into from normals; 2645 damage on Punish Counter; Range: 1.09",
       "raw": {
         "source": "supercombo",
         "moveName": "Oicho Throw",
@@ -1596,7 +1607,7 @@
     {
       "name": "Oicho Throw",
       "input": "63214HK",
-      "damage": "2400 (2760)",
+      "damage": "2400",
       "startup": "6",
       "active": "4",
       "recovery": "52",
@@ -1607,7 +1618,7 @@
         "type": "hard",
         "advantage": 7
       },
-      "notes": "Cannot be canceled into from normals; () refers to Punish Counter damage; Range: 0.99",
+      "notes": "Cannot be canceled into from normals; 2760 damage on Punish Counter; Range: 0.99",
       "raw": {
         "source": "supercombo",
         "moveName": "Oicho Throw",
@@ -1630,7 +1641,7 @@
     {
       "name": "Oicho Throw",
       "input": "63214KK",
-      "damage": "2800 (3220)",
+      "damage": "2800",
       "startup": "6",
       "active": "4",
       "recovery": "52",
@@ -1641,7 +1652,7 @@
         "type": "hard",
         "advantage": 7
       },
-      "notes": "Cannot be canceled into from normals; () refers to Punish Counter damage; Range: 1.19",
+      "notes": "Cannot be canceled into from normals; 3220 damage on Punish Counter; Range: 1.19",
       "raw": {
         "source": "supercombo",
         "moveName": "Oicho Throw",
@@ -1665,20 +1676,20 @@
       "name": "Sumo Dash",
       "input": "236K",
       "damage": "-",
-      "startup": "14",
+      "startup": "13(14)",
       "active": "-",
-      "recovery": "51 total",
+      "recovery": "44 total",
       "onBlock": "-",
       "onHit": "-",
       "category": "special",
-      "notes": "Can cancel into P or 2P follow-ups on frames 14-43; Movement Speed: 0.052",
+      "notes": "Can cancel into 5P on frame 13 or 2P on frame 14 (until the end of recovery); Movement Speed: 0.052; Total Distance: 2.22 (0.63 before the earliest Teppo Triple Slap timing)",
       "raw": {
         "source": "supercombo",
         "moveName": "Sumo Dash",
         "plnCmd": "236K",
-        "startup": 14,
+        "startup": 13,
         "active": null,
-        "recovery": 51,
+        "recovery": 44,
         "onBlock": null,
         "onHit": null,
         "dmg": null,
@@ -1700,7 +1711,7 @@
       "onBlock": "-",
       "onHit": "-",
       "category": "special",
-      "notes": "Can cancel into P follow-up on frames 13-27, or the 2P follow-up on frames 11-27; Movement Speed: 0.067",
+      "notes": "Can cancel into 5P follow-up on frames 13-27 or the 2P follow-up on frames 11-27; Movement Speed: 0.067; Total Distance: 2.17 (0.79 before the earliest Teppo Triple Slap timing)",
       "raw": {
         "source": "supercombo",
         "moveName": "Sumo Dash",
@@ -1723,7 +1734,7 @@
       "name": "Teppo Triple Slap 1",
       "input": "236K~P",
       "damage": "400x2",
-      "startup": "14+9",
+      "startup": "13+9",
       "active": "3(13)3",
       "recovery": "22",
       "onBlock": "-3",
@@ -1736,18 +1747,18 @@
         "type": "soft",
         "advantage": 42
       },
-      "notes": "Puts opponents into limited juggle state on hit, allowing for Super or P follow-up to juggle; incredibly disjointed hitbox for neutral approaches; safe but minus on block (recovers outside the opponent's throw range if well spaced); canceling into the final P follow-up creates a 2f frame trap that can punish opponents trying to retake their turn; sets up a safe jump anywhere on screen",
+      "notes": "Puts opponents into limited juggle state on hit, allowing for Super or P follow-up to juggle; incredibly disjointed hitbox for neutral approaches; safe but minus on block (recovers outside the opponent's throw range if well spaced); canceling into the final P follow-up creates a 2f frame trap that can punish opponents trying to retake their turn; sets up a safe jump anywhere on screen if not canceled into the Triple Slap ender; can frame trap from 5HP or 5HK (1st hit) at closer ranges; combos from 5MP for a great neutral threat",
       "raw": {
         "source": "supercombo",
         "moveName": "Teppo Triple Slap 1",
         "plnCmd": "236K~P",
-        "startup": 14,
+        "startup": 13,
         "active": 19,
         "recovery": 22,
         "onBlock": -3,
         "onHit": null,
         "dmg": null,
-        "total": 54,
+        "total": 53,
         "moveType": "special",
         "section": "Specials",
         "blockstun": 38,
@@ -1802,6 +1813,7 @@
       "recovery": "38",
       "onBlock": "-24",
       "onHit": "KD +22",
+      "onPunishCounter": "KD +25",
       "category": "special",
       "knockdown": {
         "type": "soft",
@@ -2013,7 +2025,7 @@
     },
     {
       "name": "Ultimate Killer Head Ram",
-      "input": "646K",
+      "input": "[4]646K",
       "damage": "2850(2800)",
       "startup": "12",
       "active": "2(2),1~21",
@@ -2029,7 +2041,7 @@
       "raw": {
         "source": "supercombo",
         "moveName": "Ultimate Killer Head Ram",
-        "plnCmd": "646K",
+        "plnCmd": "[4]646K",
         "startup": 12,
         "active": 5,
         "recovery": 45,
@@ -2041,7 +2053,7 @@
         "section": "Supers",
         "blockstun": 23,
         "sourceName": "Ultimate Killer Head Ram",
-        "sourceInput": "646K",
+        "sourceInput": "[4]646K",
         "cancelText": "-"
       },
       "nameZh": "终极杀手头锤"
@@ -2060,7 +2072,7 @@
         "type": "hard",
         "advantage": 11
       },
-      "notes": "() refers to non-cinematic hit when 1st hit whiffs (1750 less damage, Drive Dmg is unaffected); available at 25% HP or below; cinematic time regenerates ~2.2 Drive bars for E. Honda; cinematic hit has around 1/2 screen range (2/3 screen for non-cinematic hit); can use the first hit to force Burnout to ensure a chip KO the 2nd hit",
+      "notes": "() refers to non-cinematic hit when 1st hit whiffs (1500 less damage, Drive Dmg is unaffected); cinematic time regenerates ~2.4 Drive bars for E. Honda; cinematic hit has around 1/2 screen range (2/3 screen for non-cinematic hit); can use the first hit to force Burnout to ensure a chip KO the 2nd hit",
       "raw": {
         "source": "supercombo",
         "moveName": "The Final Bout",
@@ -2082,5 +2094,5 @@
       "nameZh": "最终决战"
     }
   ],
-  "lastUpdated": "2026-03-19"
+  "lastUpdated": "2026-12-18"
 }

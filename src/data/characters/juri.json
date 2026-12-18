@@ -104,7 +104,7 @@
         "Target Combo",
         "Drive Rush"
       ],
-      "notes": "Strong combo/pressure starter and meaty tool, especially out of Drive Rush to minimize pushback; meaty timing can be up to +10/+5; SA2 cancel: +14/+9; special/DR cancel is delayed until after 2nd active frame",
+      "notes": "Strong combo/pressure starter and meaty tool, especially out of Drive Rush to minimize pushback; meaty timing can be up to +10/+5; SA2 cancel: +14/+9; special/DR/DI cancel is delayed until after 2nd active frame",
       "raw": {
         "source": "supercombo",
         "moveName": "Stand MP",
@@ -142,7 +142,7 @@
         "Super",
         "Drive Rush"
       ],
-      "notes": "Chained version during SA2 (FSE); maintains juggle state vs. airborne opponents; 2f shorter hitconfirm window when chained into; special/DR cancel is delayed until after 2nd active frame",
+      "notes": "Chained version during SA2 (FSE); maintains juggle state vs. airborne opponents; 2f shorter hitconfirm window when chained into; special/DR/DI cancel is delayed until after 2nd active frame",
       "raw": {
         "source": "supercombo",
         "moveName": "Stand MP",
@@ -257,7 +257,7 @@
         "Super",
         "Drive Rush"
       ],
-      "notes": "Good range for a light normal, but can't combo into 214MK; SA2 cancel: +5/0; special cancel is delayed until after 2nd active frame",
+      "notes": "Good range for a light normal, but can't combo into 214MK; SA2 cancel: +5/0; special/DI cancel is delayed until after 2nd active frame",
       "raw": {
         "source": "supercombo",
         "moveName": "Stand LK",
@@ -295,7 +295,7 @@
         "Super",
         "Drive Rush"
       ],
-      "notes": "Chained version during SA2 (FSE); maintains juggle state vs. airborne opponents; special cancel is delayed until after 2nd active frame",
+      "notes": "Chained version during SA2 (FSE); maintains juggle state vs. airborne opponents; special/DI cancel is delayed until after 2nd active frame",
       "raw": {
         "source": "supercombo",
         "moveName": "Stand LK",
@@ -333,7 +333,7 @@
         "(1st)",
         "Drive Rush"
       ],
-      "notes": "8f startup for 2nd hit only; 1st hit can combo from 5LP and has enough hitstun to combo to 214HK for a launch and Fuha stock; great poke in neutral (1st hit can interrupt opponent's button while 2nd hit extends for long range); very effective when used out of Drive Rush; SA2 cancel: +19/+7 (1st hit)",
+      "notes": "8f startup for 2nd hit only; deals full 700 damage if only the 2nd hit connects; 1st hit can combo from 5LP and has enough hitstun to combo to 214HK for a launch and Fuha stock; great poke in neutral (1st hit can interrupt opponent's button while 2nd hit extends for long range); very effective when used out of Drive Rush; SA2 cancel: +19/+7 (1st hit)",
       "raw": {
         "source": "supercombo",
         "moveName": "Stand MK",
@@ -358,7 +358,7 @@
     {
       "name": "Stand MK",
       "input": "5MK (FSE Chain)",
-      "damage": "300,200",
+      "damage": "300,200 (500)",
       "startup": "5(8)",
       "active": "2(1)3",
       "recovery": "17",
@@ -371,7 +371,7 @@
         "Super",
         "Drive Rush"
       ],
-      "notes": "Chained version during SA2 (FSE); 1st hit has 4f less hitstun (cannot combo into 214HK); when chained into, 4f shorter hitconfirm window (2f if 2nd hit only); maintains juggle state vs. airborne opponents",
+      "notes": "Chained version during SA2 (FSE); deals full 500 damage if only the 2nd hit connects; 1st hit has 4f less hitstun (cannot combo into 214HK); when chained into, 4f shorter hitconfirm window (2f if 2nd hit only); maintains juggle state vs. airborne opponents",
       "raw": {
         "source": "supercombo",
         "moveName": "Stand MK",
@@ -403,7 +403,7 @@
       "onBlock": "-3(0)",
       "onHit": "+2(+5)",
       "category": "normal",
-      "notes": "Not airborne despite the animation; Counter-Hit/Punish Counter puts airborne opponents into limited juggle state; Punish Counter also puts grounded opponents into limited juggle state with a follow-up juggle; long range and safe on block makes it great in neutral; better frame advantage when well spaced (very difficult to connect with the final active frame); extends a hurtbox 1f before active that is vulnerable to projectiles",
+      "notes": "Not airborne despite the animation; Counter-Hit/Punish Counter puts airborne opponents into limited juggle state; Punish Counter also puts grounded opponents into limited juggle state (can follow up, including Supers or DR~2LP); long range and safe on block makes it great in neutral; better frame advantage when well spaced (very difficult to connect with the final active frame); extends a hurtbox 1f before active that is vulnerable to projectiles",
       "raw": {
         "source": "supercombo",
         "moveName": "Stand HK",
@@ -445,7 +445,7 @@
         "type": "soft",
         "advantage": 34
       },
-      "notes": "Becomes fully cancelable during FSE, even when not chained into; not airborne despite the animation; maintains juggle state vs. airborne opponents; 2f shorter hitconfirm window when chained into; special/DR cancel is delayed until after 5th recovery frame; extends a hurtbox 1f before active that is vulnerable to projectiles",
+      "notes": "Becomes fully cancelable during FSE, even when not chained into; not airborne despite the animation; maintains juggle state vs. airborne opponents; 2f shorter hitconfirm window when chained into; special/DR/DI cancel is delayed until after 5th recovery frame; extends a hurtbox 1f before active that is vulnerable to projectiles",
       "raw": {
         "source": "supercombo",
         "moveName": "Stand HK",
@@ -784,7 +784,7 @@
         "Super",
         "Drive Rush"
       ],
-      "notes": "Excellent range for a cancelable low poke in neutral; SA2 cancel: +15/+8; Range: 1.517 (1st frame: 1.446); DR cancel is delayed until after active frames; has an extended hurtbox on whiff until the end of recovery",
+      "notes": "Excellent range for a cancelable low poke in neutral; SA2 cancel: +15/+8; shorter range on 1st active frame; DR cancel is delayed until after active frames; has an extended hurtbox on whiff until the end of recovery",
       "raw": {
         "source": "supercombo",
         "moveName": "Crouch MK",
@@ -822,7 +822,7 @@
         "Super",
         "Drive Rush"
       ],
-      "notes": "Chained version during SA2 (FSE); 1f shorter hitconfirm window when chained into; maintains juggle state vs. airborne opponents; Range: 1.517 (1st frame: 1.446); DR cancel is delayed until after active frames; has an extended hurtbox on whiff until the end of recovery",
+      "notes": "Chained version during SA2 (FSE); 1f shorter hitconfirm window when chained into; maintains juggle state vs. airborne opponents; shorter range on 1st active frame; DR cancel is delayed until after active frames; has an extended hurtbox on whiff until the end of recovery",
       "raw": {
         "source": "supercombo",
         "moveName": "Crouch MK",
@@ -853,6 +853,7 @@
       "recovery": "23",
       "onBlock": "-11",
       "onHit": "KD +38",
+      "onPunishCounter": "HKD +47",
       "category": "normal",
       "knockdown": {
         "type": "soft",
@@ -888,6 +889,7 @@
       "recovery": "23",
       "onBlock": "-11",
       "onHit": "KD +38",
+      "onPunishCounter": "HKD +47",
       "category": "normal",
       "cancels": [
         "Special",
@@ -1271,7 +1273,7 @@
     },
     {
       "name": "Jump HK",
-      "input": "7HK or 9HK",
+      "input": "j.HK",
       "damage": "800",
       "startup": "10",
       "active": "6",
@@ -1283,7 +1285,7 @@
       "raw": {
         "source": "supercombo",
         "moveName": "Jump HK",
-        "plnCmd": "7HK or 9HK",
+        "plnCmd": "j.HK",
         "startup": 10,
         "active": 6,
         "recovery": 3,
@@ -1296,7 +1298,7 @@
         "blockstun": 11,
         "hitstun": 15,
         "sourceName": "Jump HK",
-        "sourceInput": "7HK or 9HK",
+        "sourceInput": "j.HK",
         "cancelText": "-"
       },
       "nameZh": "跳跃重脚"
@@ -1418,7 +1420,7 @@
         "Super",
         "Drive Rush"
       ],
-      "notes": "SA2 cancel: +16/+9",
+      "notes": "Continues juggle state when comboed into (e.g. after 214KK free juggle launch); SA2 cancel: +16/+9",
       "raw": {
         "source": "supercombo",
         "moveName": "Kyosesho",
@@ -1529,7 +1531,7 @@
         "type": "soft",
         "advantage": 25
       },
-      "notes": "Chained Feng Shui Engine version; not airborne despite the animation; the special/chain cancel window only applies when chaining into 6MK and the KD doesn't allow anything to juggle on hit; 2 extra recovery frames on whiff; special/DR cancel is delayed until after 2nd active frame",
+      "notes": "Chained Feng Shui Engine version; not airborne despite the animation; the special/chain cancel window only applies when chaining into 6MK and the KD doesn't allow anything to juggle on hit; 2 extra recovery frames on whiff; special/DR/DI cancel is delayed until after 2nd active frame",
       "raw": {
         "source": "supercombo",
         "moveName": "Senkai Kick",
@@ -1556,7 +1558,7 @@
       "damage": "500x2",
       "startup": "15(23)",
       "active": "3(5)3",
-      "recovery": "20",
+      "recovery": "20(23)",
       "onBlock": "-4",
       "onHit": "+2",
       "category": "normal",
@@ -1565,18 +1567,18 @@
         "Super",
         "Drive Rush"
       ],
-      "notes": "Both hits are cancelable; 23f startup for 2nd hit only; 1st hit has more hitstun and blockstun for cancels; both hits put airborne opponent into limited juggle state; carries counter-hit/Punish Counter advantage through both hits; SA2 cancel: +18/+8 (1st hit), +17/+11 (2nd hit)",
+      "notes": "3f extra recovery on whiff; both hits are cancelable; 23f startup for 2nd hit only; 1st hit has more hitstun and blockstun for cancels; both hits put airborne opponent into limited juggle state; carries counter-hit/Punish Counter advantage through both hits; extended whiff hurtbox lasts until the end of recovery; SA2 cancel: +18/+8 (1st hit), +17/+11 (2nd hit)",
       "raw": {
         "source": "supercombo",
         "moveName": "Renko Kicks",
         "plnCmd": "6HP",
         "startup": 15,
         "active": 11,
-        "recovery": 20,
+        "recovery": 23,
         "onBlock": -4,
         "onHit": 2,
         "dmg": null,
-        "total": 45,
+        "total": 48,
         "moveType": "normal",
         "section": "Normals and Target Combos",
         "blockstun": 27,
@@ -1593,7 +1595,7 @@
       "damage": "400x2",
       "startup": "15(23)",
       "active": "3(5)3",
-      "recovery": "20",
+      "recovery": "20(23)",
       "onBlock": "-4",
       "onHit": "KD +40",
       "category": "normal",
@@ -1607,18 +1609,18 @@
         "type": "soft",
         "advantage": 40
       },
-      "notes": "Chained version during SA2 (FSE); maintains juggle state vs. airborne opponents; 4f shorter hitconfirm window when chained into; canceling the 1st hit uses less juggle potential, allowing alternate juggle routes in exchange for some initial damage",
+      "notes": "Chained version during SA2 (FSE); 3f extra recovery on whiff; maintains juggle state vs. airborne opponents; 4f shorter hitconfirm window when chained into; canceling the 1st hit uses less juggle potential, allowing alternate juggle routes in exchange for some initial damage; extended whiff hurtbox lasts until the end of recovery",
       "raw": {
         "source": "supercombo",
         "moveName": "Renko Kicks",
         "plnCmd": "6HP (FSE Chain)",
         "startup": 15,
         "active": 11,
-        "recovery": 20,
+        "recovery": 23,
         "onBlock": -4,
         "onHit": null,
         "dmg": null,
-        "total": 45,
+        "total": 48,
         "moveType": "normal",
         "section": "Normals and Target Combos",
         "blockstun": 27,
@@ -1636,14 +1638,14 @@
       "active": "3(6)3",
       "recovery": "19",
       "onBlock": "-6",
-      "onHit": "+2",
+      "onHit": "+3",
       "category": "normal",
       "cancels": [
         "Special",
         "Super",
         "Drive Rush"
       ],
-      "notes": "Both hits are cancelable; 1st hit forces stand and puts airborne opponents into limited juggle state; 2nd hit causes OTG bounce vs. airborne opponents; 19f startup for 2nd hit only; carries counter-hit/Punish Counter advantage through both hits; SA2 cancel: +12/+6 (1st hit), +16/+8 (2nd hit)",
+      "notes": "Both hits are cancelable; 1st hit forces stand and puts airborne opponents into limited juggle state; 2nd hit causes OTG bounce vs. airborne opponents; 19f startup for 2nd hit only; carries counter-hit/Punish Counter advantage through both hits; combos naturally into 236MK for a hitconfirmable extension; links into SA1 on Punish Counter; SA2 cancel: +12/+6 (1st hit), +17/+8 (2nd hit)",
       "raw": {
         "source": "supercombo",
         "moveName": "Korenzan",
@@ -1652,13 +1654,13 @@
         "active": 12,
         "recovery": 19,
         "onBlock": -6,
-        "onHit": 2,
+        "onHit": 3,
         "dmg": null,
         "total": 40,
         "moveType": "normal",
         "section": "Normals and Target Combos",
         "blockstun": 25,
-        "hitstun": 33,
+        "hitstun": 34,
         "sourceName": "Korenzan",
         "sourceInput": "4HK",
         "cancelText": "Sp SA"
@@ -1794,12 +1796,13 @@
       "recovery": "23",
       "onBlock": "-",
       "onHit": "KD +25",
+      "onPunishCounter": "HKD +25",
       "category": "throw",
       "knockdown": {
         "type": "soft",
         "advantage": 25
       },
-      "notes": "Has access to corner throw loops by dashing (+3); a successful Throw Escape builds 1 Drive bar and 1000 Super gauge (10% bar); Throw Escape is awarded to a random player if input simultaneously",
+      "notes": "Has access to corner throw loops by dashing (+3); a successful Throw Escape builds 0.5 Drive bars for the defender; Throw Escape is awarded to a random player if input simultaneously",
       "raw": {
         "source": "supercombo",
         "moveName": "Spider Fang Throw",
@@ -1828,12 +1831,13 @@
       "recovery": "23",
       "onBlock": "-",
       "onHit": "KD +18",
+      "onPunishCounter": "HKD +18",
       "category": "throw",
       "knockdown": {
         "type": "soft",
         "advantage": 18
       },
-      "notes": "No throw oki after back throwing opponent into corner, but can use meaty strikes; a successful Throw Escape builds 1 Drive bar and 1000 Super gauge (10% bar); Throw Escape is awarded to a random player if input simultaneously",
+      "notes": "No throw oki after back throwing opponent into corner, but can use meaty strikes; a successful Throw Escape builds 0.5 Drive bars for the defender; Throw Escape is awarded to a random player if input simultaneously",
       "raw": {
         "source": "supercombo",
         "moveName": "Shadow Kick Throw",
@@ -1862,6 +1866,7 @@
       "recovery": "3 land",
       "onBlock": "-",
       "onHit": "KD +2(+4)",
+      "onPunishCounter": "HKD +2(+4)",
       "category": "throw",
       "knockdown": {
         "type": "soft",
@@ -1935,7 +1940,7 @@
         "type": "soft",
         "advantage": 23
       },
-      "notes": "Performed by holding 6HPHK on wakeup; 5f extra recovery on hit; does not have any screen freeze; see Drive Reversal.",
+      "notes": "Performed by inputting 6HPHK during blockstun; 5f extra recovery on hit; freezes the screen for 4f during startup; see Drive Reversal.",
       "raw": {
         "source": "supercombo",
         "moveName": "Kaita Raid (Block)",
@@ -2176,7 +2181,7 @@
         "type": "soft",
         "advantage": 45
       },
-      "notes": "Gains 1 Fuha stock on hit/block/whiff on frame 12; 2-hit OD projectile clash hitbox on frames 10-17; launches opponent high into a limited juggle state; takes small step forward (consistent like the MK version while comboing naturally from light normals); SA2 cancel: KD+49/-8; 8f hitstop when clashing with projectile",
+      "notes": "Gains 1 Fuha stock on hit/block/whiff on frame 12; 2-hit OD projectile clash hitbox on frames 10-17; launches opponent high into a free juggle state (limited juggle when 214KK is juggled into); takes small step forward (consistent like the MK version while comboing naturally from light normals); SA2 cancel: KD+49/-8; 8f hitstop when clashing with projectile",
       "raw": {
         "source": "supercombo",
         "moveName": "Fuhajin",
@@ -2234,38 +2239,6 @@
     },
     {
       "name": "Saihasho",
-      "input": "236LK (1 Stock)",
-      "damage": "600",
-      "startup": "16",
-      "active": "-",
-      "recovery": "29",
-      "onBlock": "-3",
-      "onHit": "+1",
-      "category": "special",
-      "cancels": [
-        "SA3"
-      ],
-      "notes": "1-hit projectile; costs 1 Fuha stock; can press MK or HK to cancel into other 236K specials for 1 Fuha stock (within the first 3 active frames)",
-      "raw": {
-        "source": "supercombo",
-        "moveName": "Saihasho",
-        "plnCmd": "236LK (1 Stock)",
-        "startup": 16,
-        "active": null,
-        "recovery": 29,
-        "onBlock": -3,
-        "onHit": 1,
-        "dmg": 600,
-        "moveType": "special",
-        "section": "Specials",
-        "sourceName": "Saihasho",
-        "sourceInput": "236LK (1 Stock)",
-        "cancelText": "SA3"
-      },
-      "nameZh": "岁破冲"
-    },
-    {
-      "name": "Saihasho",
       "input": "236LKMK",
       "damage": "400x2",
       "startup": "11",
@@ -2273,6 +2246,7 @@
       "recovery": "27",
       "onBlock": "-2",
       "onHit": "KD +39",
+      "onPunishCounter": "KD +42",
       "category": "special",
       "cancels": [
         "SA2",
@@ -2308,7 +2282,7 @@
       "startup": "24",
       "active": "4",
       "recovery": "19 land",
-      "onBlock": "-10",
+      "onBlock": "-8",
       "onHit": "KD +5",
       "category": "special",
       "cancels": [
@@ -2318,7 +2292,7 @@
         "type": "soft",
         "advantage": 5
       },
-      "notes": "8-27f low crush; KD vs. airborne opponents",
+      "notes": "8-27f low crush; KD vs. airborne opponents; hitbox gradually expands forward during active frames (easier to space more safely); active frames 2-4 cause a knockdown; proximity guard box appears on frame 5 to make it harder for the opponent to walk out of range",
       "raw": {
         "source": "supercombo",
         "moveName": "Ankensatsu",
@@ -2326,53 +2300,15 @@
         "startup": 24,
         "active": 4,
         "recovery": 19,
-        "onBlock": -10,
+        "onBlock": -8,
         "onHit": null,
         "dmg": 600,
         "total": 46,
         "moveType": "special",
         "section": "Specials",
-        "blockstun": 13,
+        "blockstun": 15,
         "sourceName": "Ankensatsu",
         "sourceInput": "236MK",
-        "cancelText": "SA3"
-      },
-      "nameZh": "暗剑杀"
-    },
-    {
-      "name": "Ankensatsu",
-      "input": "236MK (1 Stock)",
-      "damage": "600",
-      "startup": "24",
-      "active": "4",
-      "recovery": "19 land",
-      "onBlock": "-10",
-      "onHit": "KD +8",
-      "category": "special",
-      "cancels": [
-        "SA3"
-      ],
-      "knockdown": {
-        "type": "soft",
-        "advantage": 8
-      },
-      "notes": "Costs 1 Fuha stock; 8-27f low crush; KD vs. airborne opponents; can press LK or HK to cancel into other 236K specials for 1 Fuha stock",
-      "raw": {
-        "source": "supercombo",
-        "moveName": "Ankensatsu",
-        "plnCmd": "236MK (1 Stock)",
-        "startup": 24,
-        "active": 4,
-        "recovery": 19,
-        "onBlock": -10,
-        "onHit": null,
-        "dmg": 600,
-        "total": 46,
-        "moveType": "special",
-        "section": "Specials",
-        "blockstun": 13,
-        "sourceName": "Ankensatsu",
-        "sourceInput": "236MK (1 Stock)",
         "cancelText": "SA3"
       },
       "nameZh": "暗剑杀"
@@ -2384,18 +2320,14 @@
       "startup": "24",
       "active": "4",
       "recovery": "19 land",
-      "onBlock": "-10",
-      "onHit": "KD +9",
+      "onBlock": "-8",
+      "onHit": "+9",
       "category": "special",
       "cancels": [
         "SA2",
         "SA3"
       ],
-      "knockdown": {
-        "type": "soft",
-        "advantage": 9
-      },
-      "notes": "8-27f low crush; OTG bounce vs. airborne opponents (limited juggle state); pressing LK or HK cancels to other OD 236K specials for 1 Fuha stock + 1 Drive bar; SA2 cancel: +16/-3",
+      "notes": "8-27f low crush; puts airborne opponents into a limited juggle OTG bounce state; pressing LK or HK cancels to other OD 236K specials for 1 Fuha stock + 1 Drive bar; hitbox gradually expands forward during active frames (easier to space more safely); SA2 cancel: +16/-3",
       "raw": {
         "source": "supercombo",
         "moveName": "Ankensatsu",
@@ -2403,13 +2335,14 @@
         "startup": 24,
         "active": 4,
         "recovery": 19,
-        "onBlock": -10,
-        "onHit": null,
+        "onBlock": -8,
+        "onHit": 9,
         "dmg": 800,
         "total": 46,
         "moveType": "special",
         "section": "Specials",
-        "blockstun": 13,
+        "blockstun": 15,
+        "hitstun": 32,
         "sourceName": "Ankensatsu",
         "sourceInput": "236LKHK",
         "cancelText": "SA2 SA3"
@@ -2433,7 +2366,7 @@
         "type": "soft",
         "advantage": 27
       },
-      "notes": "Costs 1 Fuha stock; both hits are Super cancelable; can press LK or MK to cancel into other 236K specials for 1 Fuha stock; puts opponent into limited juggle state (only airborne hit launches high enough for follow-up juggle besides SA3 cancel); good for damage when comboing into SA3",
+      "notes": "Puts airborne opponents into limited juggle state (only high airborne connect launches high enough for follow-up juggle besides SA3 cancel); good juggle ender for damage when canceling to SA3",
       "raw": {
         "source": "supercombo",
         "moveName": "Go Ohsatsu",
@@ -2510,7 +2443,7 @@
         "type": "soft",
         "advantage": 37
       },
-      "notes": "Both hits are SA3 cancelable; not airborne; fairly consistent combo ender",
+      "notes": "Both hits are SA3 cancelable; not airborne; fairly consistent combo ender; 2nd hit has a combo-only hitbox for juggle consistency",
       "raw": {
         "source": "supercombo",
         "moveName": "Tensenrin",
@@ -2670,6 +2603,39 @@
       "nameZh": "疾空闪"
     },
     {
+      "name": "OD Shiku-sen",
+      "input": "j.214KK",
+      "damage": "300",
+      "startup": "16",
+      "active": "until landing",
+      "recovery": "18 land",
+      "onBlock": "-10(-3)",
+      "onHit": "KD +37(+44)",
+      "category": "special",
+      "knockdown": {
+        "type": "soft",
+        "advantage": 37
+      },
+      "notes": "During forward jump only; can input follow-up on hit only; puts opponent into limited juggle state",
+      "raw": {
+        "source": "supercombo",
+        "moveName": "OD Shiku-sen",
+        "plnCmd": "j.214KK",
+        "startup": 16,
+        "active": null,
+        "recovery": 18,
+        "onBlock": -10,
+        "onHit": null,
+        "dmg": 300,
+        "moveType": "special",
+        "section": "Specials",
+        "sourceName": "OD Shiku-sen",
+        "sourceInput": "j.214KK",
+        "cancelText": "-"
+      },
+      "nameZh": "OD疾空闪"
+    },
+    {
       "name": "Shiren-sen",
       "input": "j.214K~K",
       "damage": "300x2,600 (1200)",
@@ -2702,39 +2668,6 @@
         "cancelText": "-"
       },
       "nameZh": "死连闪"
-    },
-    {
-      "name": "OD Shiku-sen",
-      "input": "j.214KK",
-      "damage": "300",
-      "startup": "16",
-      "active": "until landing",
-      "recovery": "18 land",
-      "onBlock": "-10(-3)",
-      "onHit": "KD +37(+44)",
-      "category": "special",
-      "knockdown": {
-        "type": "soft",
-        "advantage": 37
-      },
-      "notes": "During forward jump only; can input follow-up on hit only; puts opponent into limited juggle state",
-      "raw": {
-        "source": "supercombo",
-        "moveName": "OD Shiku-sen",
-        "plnCmd": "j.214KK",
-        "startup": 16,
-        "active": null,
-        "recovery": 18,
-        "onBlock": -10,
-        "onHit": null,
-        "dmg": 300,
-        "moveType": "special",
-        "section": "Specials",
-        "sourceName": "OD Shiku-sen",
-        "sourceInput": "j.214KK",
-        "cancelText": "-"
-      },
-      "nameZh": "OD疾空闪"
     },
     {
       "name": "OD Shiren-sen",
@@ -2805,7 +2738,7 @@
     },
     {
       "name": "Sakkai Fuhazan (hold)",
-      "input": "236236",
+      "input": "236236[K]",
       "damage": "2100",
       "startup": "7",
       "active": "-",
@@ -2821,7 +2754,7 @@
       "raw": {
         "source": "supercombo",
         "moveName": "Sakkai Fuhazan (hold)",
-        "plnCmd": "236236",
+        "plnCmd": "236236[K]",
         "startup": 7,
         "active": null,
         "recovery": 201,
@@ -2831,7 +2764,7 @@
         "moveType": "super",
         "section": "Supers",
         "sourceName": "Sakkai Fuhazan (hold)",
-        "sourceInput": "236236",
+        "sourceInput": "236236[K]",
         "cancelText": "-"
       },
       "nameZh": "杀界风破斩(蓄力)"
@@ -2867,7 +2800,7 @@
     },
     {
       "name": "Feng Shui Engine (hold)",
-      "input": "214214",
+      "input": "214214[P]",
       "damage": "300",
       "startup": "9",
       "active": "11",
@@ -2879,7 +2812,7 @@
       "raw": {
         "source": "supercombo",
         "moveName": "Feng Shui Engine (hold)",
-        "plnCmd": "214214",
+        "plnCmd": "214214[P]",
         "startup": 9,
         "active": 11,
         "recovery": 26,
@@ -2892,7 +2825,7 @@
         "blockstun": 20,
         "hitstun": 33,
         "sourceName": "Feng Shui Engine (hold)",
-        "sourceInput": "214214",
+        "sourceInput": "214214[P]",
         "cancelText": "-"
       },
       "nameZh": "风水引擎(蓄力)"
@@ -2911,7 +2844,7 @@
         "type": "hard",
         "advantage": 22
       },
-      "notes": "Available at 25% HP or below; cinematic time regenerates ~2.4 Drive bars for Juri",
+      "notes": "Cinematic time regenerates ~2 Drive bars for Juri",
       "raw": {
         "source": "supercombo",
         "moveName": "Kaisen Dankai Raku",
@@ -2933,5 +2866,5 @@
       "nameZh": "回旋断界落"
     }
   ],
-  "lastUpdated": "2026-03-19"
+  "lastUpdated": "2026-12-18"
 }

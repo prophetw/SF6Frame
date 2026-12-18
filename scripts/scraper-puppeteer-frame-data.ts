@@ -191,6 +191,20 @@ function normalizeInput(value: string): string {
     return normalizeFrameText(value, false);
 }
 
+// The wiki's Frame_data cargo tables use input-only labels with charge/hold
+// brackets (e.g. "[4]6LP", "5[HP]") and stance prefixes ("W.236LK"). Collapse
+// these onto the legacy notation so existing names/translations still match.
+function canonicalInputKey(value: string): string {
+    return normalizeInput(value)
+        .replace(/^\[[1-9]\]/, '')
+        .replace(/\[[0-9A-Z]+\]/g, '')
+        .replace(/\bW\./gi, '')
+        .replace(/\s*\([^)]*\)/g, '')
+        .replace(/\s+/g, ' ')
+        .trim()
+        .toLowerCase();
+}
+
 function normalizeMoveName(value: string): string {
     return simplifyMoveName(normalizeFrameText(value));
 }
@@ -415,7 +429,7 @@ function loadExistingMoveExtras(filePath: string): Map<string, { nameZh?: string
         for (const move of moves) {
             if (!move || !move.name || !move.input) continue;
             if (move.nameZh === undefined && move.noMeaty === undefined) continue;
-            const key = `${move.name}||${move.input}`;
+            const key = canonicalInputKey(String(move.input));
             extras.set(key, { nameZh: move.nameZh, noMeaty: move.noMeaty });
         }
     } catch {
@@ -433,7 +447,7 @@ function loadExistingMoveNamesByInput(filePath: string): Map<string, string[]> {
         const moves = Array.isArray(parsed?.moves) ? parsed.moves : [];
         for (const move of moves) {
             if (!move || !move.input || !move.name) continue;
-            const input = normalizeInput(String(move.input));
+            const input = canonicalInputKey(String(move.input));
             const name = normalizeMoveName(String(move.name));
             if (!input || input === '-' || !name || name === '-') continue;
             const variants = names.get(input) ?? [];
@@ -1101,10 +1115,10 @@ async function scrapeCharacter(browser: any, config: CharacterConfig): Promise<F
 
         for (const rawMove of scrapeResult.moves) {
             const scrapedMove = { ...(rawMove as ScrapedMove) };
-            const normalizedInput = normalizeInput(scrapedMove.input);
-            const occurrence = occurrencesByInput.get(normalizedInput) ?? 0;
-            occurrencesByInput.set(normalizedInput, occurrence + 1);
-            const existingNames = existingMoveNamesByInput.get(normalizedInput);
+            const canonicalInput = canonicalInputKey(scrapedMove.input);
+            const occurrence = occurrencesByInput.get(canonicalInput) ?? 0;
+            occurrencesByInput.set(canonicalInput, occurrence + 1);
+            const existingNames = existingMoveNamesByInput.get(canonicalInput);
             const existingName = existingNames?.[occurrence] ?? existingNames?.[0];
             if (existingName) {
                 scrapedMove.name = existingName;
@@ -1123,7 +1137,7 @@ async function scrapeCharacter(browser: any, config: CharacterConfig): Promise<F
 
         if (existingMoveExtras.size > 0) {
             for (const move of validMoves) {
-                const key = `${move.name}||${move.input}`;
+                const key = canonicalInputKey(move.input);
                 const extras = existingMoveExtras.get(key);
                 if (!extras) continue;
                 if (extras.nameZh !== undefined) move.nameZh = extras.nameZh;

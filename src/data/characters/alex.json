@@ -7,7 +7,7 @@
   "stats": {
     "health": 10500,
     "forwardDash": 22,
-    "backDash": 25,
+    "backDash": 23,
     "forwardWalk": 0.042,
     "backWalk": 0.027
   },
@@ -55,9 +55,9 @@
       "damage": "600",
       "startup": "7",
       "active": "4",
-      "recovery": "15(17)",
+      "recovery": "14(15/17)",
       "onBlock": "0",
-      "onHit": "+3",
+      "onHit": "+4",
       "category": "normal",
       "cancels": [
         "Special",
@@ -65,21 +65,21 @@
         "Target Combo",
         "Drive Rush"
       ],
-      "notes": "2f extra recovery on whiff; extends a wide arm and foot hurtbox on the first 15 recovery frames; can lead to a hitconfirmable TC knockdown; great meaty tool with very low pushback (up to +6 oH / +3 oB)",
+      "notes": "1f extra recovery on block; 2f extra recovery on whiff; extends a wide arm and foot hurtbox on the first 15 recovery frames; can lead to a hitconfirmable TC knockdown; great meaty tool with very low pushback (up to +7 oH / +3 oB)",
       "raw": {
         "source": "supercombo",
         "moveName": "5MP",
         "plnCmd": "5MP",
         "startup": 7,
         "active": 4,
-        "recovery": 17,
+        "recovery": 46,
         "onBlock": 0,
-        "onHit": 3,
+        "onHit": 4,
         "dmg": 600,
-        "total": 27,
+        "total": 56,
         "moveType": "normal",
         "section": "Normals and Target Combos",
-        "blockstun": 19,
+        "blockstun": 18,
         "hitstun": 22,
         "sourceName": "5MP",
         "sourceInput": "5MP",
@@ -123,7 +123,7 @@
     },
     {
       "name": "5",
-      "input": "5",
+      "input": "5[HP]",
       "damage": "1000",
       "startup": "23",
       "active": "3",
@@ -141,7 +141,7 @@
       "raw": {
         "source": "supercombo",
         "moveName": "5",
-        "plnCmd": "5",
+        "plnCmd": "5[HP]",
         "startup": 23,
         "active": 3,
         "recovery": 22,
@@ -154,7 +154,7 @@
         "blockstun": 27,
         "hitstun": 30,
         "sourceName": "5",
-        "sourceInput": "5",
+        "sourceInput": "5[HP]",
         "cancelText": "PS Sp SA"
       }
     },
@@ -257,6 +257,45 @@
       }
     },
     {
+      "name": "5",
+      "input": "5[HK]",
+      "damage": "1000",
+      "startup": "25",
+      "active": "3",
+      "recovery": "20",
+      "onBlock": "+2",
+      "onHit": "KD +40",
+      "onPunishCounter": "KD +69",
+      "category": "normal",
+      "cancels": [
+        "PS",
+        "Drive Rush"
+      ],
+      "knockdown": {
+        "type": "soft",
+        "advantage": 40
+      },
+      "notes": "Button must be held 16f (early release results in uncharged version); more damage, range, and juggle potential than uncharged version; stops forward momentum when used out of Drive Rush (good for baiting DR checks); Punish Counter (ground/air) puts opponent into a free juggle state; puts airborne opponents into a limited juggle state on normal hit; startup frames 17-24 extend a small leg hurtbox (more easily counter-poked by standing buttons); extends a wide leg hurtbox on the first 10 recovery frames; Prowler Stance cancel: KD +42 oH / +4 oB (KD advantage varies on airborne opponents)",
+      "raw": {
+        "source": "supercombo",
+        "moveName": "5",
+        "plnCmd": "5[HK]",
+        "startup": 25,
+        "active": 3,
+        "recovery": 20,
+        "onBlock": 2,
+        "onHit": null,
+        "dmg": 1000,
+        "total": 47,
+        "moveType": "normal",
+        "section": "Normals and Target Combos",
+        "blockstun": 25,
+        "sourceName": "5",
+        "sourceInput": "5[HK]",
+        "cancelText": "PS"
+      }
+    },
+    {
       "name": "2LP",
       "input": "2LP",
       "damage": "300",
@@ -338,6 +377,7 @@
       "recovery": "22",
       "onBlock": "-6",
       "onHit": "-3",
+      "onPunishCounter": "KD +48",
       "category": "normal",
       "cancels": [
         "PS",
@@ -410,9 +450,9 @@
       "active": "3",
       "recovery": "18",
       "onBlock": "-2",
-      "onHit": "+4",
+      "onHit": "+5",
       "category": "normal",
-      "notes": "Good low starter from Drive Rush (links to 2MP except from longer ranges); solid poke range to punish back walk",
+      "notes": "Good low starter that links into 2LP naturally, into 5MP on counter-hit, or into 2MP from Drive Rush (except from max range); solid poke range to punish back walk",
       "raw": {
         "source": "supercombo",
         "moveName": "2MK",
@@ -421,13 +461,13 @@
         "active": 3,
         "recovery": 18,
         "onBlock": -2,
-        "onHit": 4,
+        "onHit": 5,
         "dmg": 600,
         "total": 28,
         "moveType": "normal",
         "section": "Normals and Target Combos",
         "blockstun": 19,
-        "hitstun": 25,
+        "hitstun": 26,
         "sourceName": "2MK",
         "sourceInput": "2MK",
         "cancelText": "-"
@@ -442,12 +482,17 @@
       "recovery": "26",
       "onBlock": "-11",
       "onHit": "KD +29",
+      "onPunishCounter": "HKD +44",
       "category": "normal",
+      "cancels": [
+        "PS*",
+        "Drive Rush"
+      ],
       "knockdown": {
         "type": "soft",
         "advantage": 29
       },
-      "notes": "Long range sweep; has juggle potential",
+      "notes": "Long range sweep; has juggle potential; Prowler Stance cancel: KD +24 (normal hit) / HKD +39 (PC)",
       "raw": {
         "source": "supercombo",
         "moveName": "2HK",
@@ -464,7 +509,7 @@
         "blockstun": 18,
         "sourceName": "2HK",
         "sourceInput": "2HK",
-        "cancelText": "-"
+        "cancelText": "PS*"
       }
     },
     {
@@ -508,7 +553,11 @@
       "onBlock": "+5(+7)",
       "onHit": "+9(+11)",
       "category": "normal",
-      "notes": "Puts airborne opponents into a limited juggle state; lower body projectile invuln 7-21f (if used immediately on the way up, can avoid the 2nd hit of JP's OD Amnesia bombs)",
+      "cancels": [
+        "Target Combo",
+        "Drive Rush"
+      ],
+      "notes": "Puts airborne opponents into a limited juggle state; cancelable into j.2HP from forward jump only; can situationally combo into j.MP~j.2HP (like after regular 2PP~MP, PC 2HP, or CH/PC 2PP~HP); lower body projectile invuln 7-21f (if used immediately on the way up, can avoid the 2nd hit of JP's OD Amnesia bombs)",
       "raw": {
         "source": "supercombo",
         "moveName": "j.MP",
@@ -526,7 +575,7 @@
         "hitstun": 16,
         "sourceName": "j.MP",
         "sourceInput": "j.MP",
-        "cancelText": "-"
+        "cancelText": "TC"
       }
     },
     {
@@ -691,10 +740,10 @@
       "startup": "7",
       "active": "3",
       "recovery": "15",
-      "onBlock": "+1",
+      "onBlock": "+2",
       "onHit": "+5",
       "category": "normal",
-      "notes": "Transitions into Collapsing Driver for a cinematic knockdown on backturned opponents; good punish starter into 2MP; strong pressure tool with a 5LP frame trap that links to 5MP on Counter-hit, or with DR~4MK into itself",
+      "notes": "Transitions into Collapsing Driver for a cinematic knockdown on backturned opponents; good punish starter into 2MP; strong pressure tool on block (frame traps into 5LP/2LP which can link to 5MP on counter-hit, and can tick throw into 63214HP at close range); DR~4MK gives even stronger pressure (frame trap into itself or 2HP, or tick throw into 63214LP even from longer ranges)",
       "raw": {
         "source": "supercombo",
         "moveName": "4MK",
@@ -702,13 +751,13 @@
         "startup": 7,
         "active": 3,
         "recovery": 15,
-        "onBlock": 1,
+        "onBlock": 2,
         "onHit": 5,
         "dmg": 600,
         "total": 24,
         "moveType": "normal",
         "section": "Normals and Target Combos",
-        "blockstun": 19,
+        "blockstun": 20,
         "hitstun": 23,
         "sourceName": "4MK",
         "sourceInput": "4MK",
@@ -758,7 +807,7 @@
       "onBlock": "-14(-1)",
       "onHit": "0(+13)",
       "category": "normal",
-      "notes": "Forward Jump only; 15f extra recovery on whiff; Alex is in a crouching state during landing recovery (standing-sized hurtbox for the first 3 frames); puts airborne opponents into a limited juggle state; leg hurtbox is projectile invuln on frame 19 until landing",
+      "notes": "Forward Jump only; can be canceled into from forward j.MP; 15f extra recovery on whiff; Alex is in a crouching state during landing recovery (standing-sized hurtbox for the first 3 frames); spike knockdown vs. airborne opponents (KD +6~14 near the opponent); leg hurtbox is projectile invuln on frame 19 until landing; useful corner escape tool (recovers far away from the opponent if not anti-aired)",
       "raw": {
         "source": "supercombo",
         "moveName": "j.2HP",
@@ -861,12 +910,13 @@
       "recovery": "23",
       "onBlock": "-",
       "onHit": "KD +28",
+      "onPunishCounter": "HKD +28",
       "category": "throw",
       "knockdown": {
         "type": "soft",
         "advantage": 28
       },
-      "notes": "No true throw loop without Drive Rush (can dash + LP Power Bomb, dash up into spaced normals, or use Drive Rush for better strike/throw oki); DR~5HK leaves Alex +7/+2 anywhere on screen and in range for a tick command grab (HP in corner, OD midscreen); midscreen, can also hold the DR~5 to throw off Perfect Parry timing or punish delay tech; a successful Throw Escape builds 1 Drive bar and 1000 Super gauge (10% bar); Throw Escape is awarded to a random player if input simultaneously",
+      "notes": "No true throw loop without Drive Rush (can dash + LP Power Bomb, dash up into spaced normals, or use Drive Rush for better strike/throw oki); DR~5HK leaves Alex +7/+2 anywhere on screen and in range for a tick command grab (HP in corner, OD midscreen); midscreen, can also hold the DR~5 to throw off Perfect Parry timing or punish delay tech; a successful Throw Escape builds 0.5 Drive bars for the defender; Throw Escape is awarded to a random player if input simultaneously",
       "raw": {
         "source": "supercombo",
         "moveName": "LPLK",
@@ -894,12 +944,13 @@
       "recovery": "23",
       "onBlock": "-",
       "onHit": "KD +16",
+      "onPunishCounter": "HKD +16",
       "category": "throw",
       "knockdown": {
         "type": "soft",
         "advantage": 16
       },
-      "notes": "Side switch; no real strike/throw oki in the corner but can pressure with Drive Rush normals; a successful Throw Escape builds 1 Drive bar and 1000 Super gauge (10% bar); Throw Escape is awarded to a random player if input simultaneously",
+      "notes": "Side switch; no real strike/throw oki in the corner but can pressure with Drive Rush normals; a successful Throw Escape builds 0.5 Drive bars for the defender; Throw Escape is awarded to a random player if input simultaneously",
       "raw": {
         "source": "supercombo",
         "moveName": "4LPLK",
@@ -927,12 +978,13 @@
       "recovery": "23",
       "onBlock": "-",
       "onHit": "KD +22",
+      "onPunishCounter": "HKD +22",
       "category": "throw",
       "knockdown": {
         "type": "soft",
         "advantage": 22
       },
-      "notes": "Leaves Alex at neutral advantage after forward dash for a pseudo-throw loop; Drive Rush allows real corner throw loops but gives weak midscreen oki; a successful Throw Escape builds 1 Drive bar and 1000 Super gauge (10% bar); Throw Escape is awarded to a random player if input simultaneously",
+      "notes": "Leaves Alex at neutral advantage after forward dash for a pseudo-throw loop; Drive Rush allows real corner throw loops but gives weak midscreen oki; a successful Throw Escape builds 0.5 Drive bars for the defender; Throw Escape is awarded to a random player if input simultaneously",
       "raw": {
         "source": "supercombo",
         "moveName": "2LPLK",
@@ -998,7 +1050,7 @@
         "type": "soft",
         "advantage": 23
       },
-      "notes": "Performed by holding 6HPHK on wakeup; 5f extra recovery on hit; does not have any screen freeze; 4f less hitstop on block compared to most Drive Reversals (changes the punish timing); see Drive Reversal.",
+      "notes": "Performed by inputting 6HPHK during blockstun; 5f extra recovery on hit; freezes the screen for 4f during startup; 4f less hitstop on block compared to most Drive Reversals (changes the punish timing); see Drive Reversal.",
       "raw": {
         "source": "supercombo",
         "moveName": "6HPHK",
@@ -1224,6 +1276,7 @@
       "recovery": "18",
       "onBlock": "-1",
       "onHit": "+3",
+      "onPunishCounter": "KD +56",
       "category": "special",
       "notes": "Button strength determines distance and startup (LP shortest/fastest, HP longest/slowest); exits Stance after use; high active frame count allows it to be spaced or used with meaty timing for better advantage; Counter-hit/Punish Counter puts opponent into a limited juggle state; puts airborne opponents into a limited juggle state; head and arm hurtbox are anti-air invuln on frames 8-15 (LP) / 11-18 (MP) / 14-21 (HP); maintains Low Profile on startup until 5f before active; maintains crouch state until the end of active frames (standing-sized hurtboxes after the Low Profile frames end); expands significantly on the 3rd active frame making it easier to space for advantage on block; causes a screen shake effect when blocked with frame advantage (3rd/4th active frames)",
       "raw": {
@@ -1291,6 +1344,7 @@
       "recovery": "17",
       "onBlock": "-6",
       "onHit": "KD +51",
+      "onPunishCounter": "HKD +22",
       "category": "special",
       "knockdown": {
         "type": "soft",
@@ -1349,7 +1403,7 @@
     },
     {
       "name": "2PP~",
-      "input": "2PP~",
+      "input": "2PP~[HP]",
       "damage": "1200",
       "startup": "21",
       "active": "3",
@@ -1357,11 +1411,11 @@
       "onBlock": "+5",
       "onHit": "+6",
       "category": "special",
-      "notes": "More damage and blockstun than uncharged version; puts airborne opponents into a limited juggle state; Counter-hit (+8) / Punish Counter (+10) puts grounded opponents into a Backturned state that can link to 4MK or MP/OD Power Drop (can whiff at long range); armor absorbs 2 hits as long as the button continues to be held (armor ends 5f before the attack hits); shorter range vs. crouching opponents; great pressure tool for depleting the opponent's Drive gauge; can be canceled into from Palm Jab but only combos on Punish Counter; can be spaced out to hit on later active frames for better advantage (up to +8/+7); button must be held 13f (early release ends the armor and results in uncharged version); maintains Low Profile on frames 1-16 and crouch state on frames 1-23 (standing-sized hurtbox on frames 20-23)",
+      "notes": "More damage and blockstun than uncharged version; puts airborne opponents into a limited juggle state; Counter-hit (+8) / Punish Counter (+10) puts grounded opponents into a Backturned state that can link to 4MK or MP/OD Power Drop (can whiff at long range); armor absorbs 2 hits as long as the button continues to be held (armor lasts until the end of active frames); shorter range vs. crouching opponents; great pressure tool for depleting the opponent's Drive gauge; can be canceled into from Palm Jab but only combos on Punish Counter; can be spaced out to hit on later active frames for better advantage (up to +8/+7); button must be held 13f (early release ends the armor and results in uncharged version); maintains Low Profile on frames 1-16 and crouch state on frames 1-23 (standing-sized hurtbox on frames 20-23)",
       "raw": {
         "source": "supercombo",
         "moveName": "2PP~",
-        "plnCmd": "2PP~",
+        "plnCmd": "2PP~[HP]",
         "startup": 21,
         "active": 3,
         "recovery": 19,
@@ -1374,7 +1428,7 @@
         "blockstun": 27,
         "hitstun": 28,
         "sourceName": "2PP~",
-        "sourceInput": "2PP~",
+        "sourceInput": "2PP~[HP]",
         "cancelText": "-"
       }
     },
@@ -1415,6 +1469,7 @@
       "recovery": "17",
       "onBlock": "+2",
       "onHit": "KD +28",
+      "onPunishCounter": "HKD +62",
       "category": "special",
       "knockdown": {
         "type": "soft",
@@ -1449,6 +1504,7 @@
       "recovery": "30",
       "onBlock": "-17",
       "onHit": "KD +29",
+      "onPunishCounter": "HKD +18",
       "category": "special",
       "cancels": [
         "Target Combo"
@@ -1486,6 +1542,7 @@
       "recovery": "33",
       "onBlock": "-20",
       "onHit": "KD +25",
+      "onPunishCounter": "HKD +18",
       "category": "special",
       "knockdown": {
         "type": "soft",
@@ -1520,12 +1577,13 @@
       "recovery": "23",
       "onBlock": "-",
       "onHit": "KD +32",
+      "onPunishCounter": "HKD +21",
       "category": "special",
       "knockdown": {
         "type": "soft",
         "advantage": 32
       },
-      "notes": "Acts like a normal throw with extra range (can be teched); turns into Death Valley Bomb on Punish Counter (different animation with separate KD advantage and higher damage/meter properties); leads to good oki anywhere on screen; immediately loses low profile state and exits stance upon activation but retains crouching state on frames 1-7 with standing-sized hurtboxes; cannot be canceled into from Palm Jab (only in throw range after 1 jab on hit or block)",
+      "notes": "Acts like a normal throw with extra range (can be teched); turns into Death Valley Bomb on Punish Counter (different animation with separate KD advantage and higher damage/meter properties); leads to good oki anywhere on screen; immediately loses low profile state and exits stance upon activation but retains crouching state on frames 1-7 with standing-sized hurtboxes; cannot be canceled into from Palm Jab (only in throw range after 1 jab on hit or block); a successful Throw Escape builds 0.5 Drive bars for the defender; Throw Escape is awarded to a random player if input simultaneously",
       "raw": {
         "source": "supercombo",
         "moveName": "2PP~LPLK",
@@ -1553,12 +1611,13 @@
       "recovery": "3+29 land",
       "onBlock": "-",
       "onHit": "HKD +21",
+      "onPunishCounter": "HKD +20",
       "category": "special",
       "knockdown": {
         "type": "hard",
         "advantage": 21
       },
-      "notes": "Turns into Spiral DDT on Punish Counter (different animation with separate KD advantage and higher damage/meter properties); can only hit standing opponents; regular version gets strong meterless corner oki or Drive Rush midscreen oki; Punish Counter version can walk for meterless oki anywhere on screen; immediately loses low profile state and exits stance upon activation but retains crouching state on frames 1-14 (standing-sized hurtboxes on frames 9-14); can be canceled into from Palm Jab for a more effective tick throw",
+      "notes": "Turns into Spiral DDT on Punish Counter (different animation with separate KD advantage and higher damage/meter properties); can only hit standing opponents; regular version gets strong meterless corner oki or Drive Rush midscreen oki; Punish Counter version can walk for meterless oki anywhere on screen; immediately loses low profile state and exits stance upon activation but retains crouching state on frames 1-14 (standing-sized hurtboxes on frames 9-14); can be canceled into from Palm Jab for a more effective tick throw; strong reaction counter to projectiles when already in stance (including invincible projectile Supers)",
       "raw": {
         "source": "supercombo",
         "moveName": "2PP~2LPLK",
@@ -1629,7 +1688,7 @@
         "type": "soft",
         "advantage": 39
       },
-      "notes": "Can transition into Prowler Stance on hit; important combo tool that is relatively safe if spaced out; extends a large vertical combo-only hitbox for juggle consistency; has both a strike hitbox and a separate 1-hit projectile clash box during the active frames; this allows Alex to hit the opponent even when clashing with higher-priority projectiles like Supers (though it doesn't dissipate any hits of the higher priority projectiles); can get midscreen oki with Drive Rush into a delayed button or throw; Prowler Stance cancel: KD +46 oH (variable on airborne opponents)",
+      "notes": "Can transition into Prowler Stance on hit; important combo tool that is relatively safe if spaced out; extends a large vertical combo-only hitbox for juggle consistency; has both a strike hitbox as well as a separate 1-hit projectile clash box on frames 16-20 (starting 1f before active); this allows Alex to hit the opponent even when clashing with higher-priority projectiles like Supers (though it doesn't dissipate any hits of the higher priority projectiles); can get midscreen oki with Drive Rush into a delayed button or throw; Prowler Stance cancel: KD +46 oH (variable on airborne opponents)",
       "raw": {
         "source": "supercombo",
         "moveName": "236MP",
@@ -1858,7 +1917,7 @@
     {
       "name": "63214LP",
       "input": "63214LP",
-      "damage": "2500 (2875)",
+      "damage": "2500",
       "startup": "9",
       "active": "3",
       "recovery": "50",
@@ -1869,7 +1928,7 @@
         "type": "hard",
         "advantage": 15
       },
-      "notes": "Longest range / slowest startup version; useful in some oki situations (e.g. corner throw + dash) but less useful in tick throw scenarios; turns into Power Drop on backturned opponent",
+      "notes": "Longest range / slowest startup version; useful in some oki situations (e.g. corner throw + dash) but less useful in tick throw scenarios; turns into Power Drop on backturned opponent; 2875 damage on Punish Counter",
       "raw": {
         "source": "supercombo",
         "moveName": "63214LP",
@@ -1891,7 +1950,7 @@
     {
       "name": "63214MP",
       "input": "63214MP",
-      "damage": "2500 (2875)",
+      "damage": "2500",
       "startup": "7",
       "active": "3",
       "recovery": "52",
@@ -1902,7 +1961,7 @@
         "type": "hard",
         "advantage": 15
       },
-      "notes": "Medium range / startup version; turns into Power Drop on backturned opponent; can be used in some tick throw situations especially out of Drive Rush normals",
+      "notes": "Medium range / startup version; turns into Power Drop on backturned opponent; can be used in some tick throw situations especially out of Drive Rush normals; 2875 damage on Punish Counter",
       "raw": {
         "source": "supercombo",
         "moveName": "63214MP",
@@ -1924,7 +1983,7 @@
     {
       "name": "63214HP",
       "input": "63214HP",
-      "damage": "2500 (2875)",
+      "damage": "2500",
       "startup": "5",
       "active": "3",
       "recovery": "54",
@@ -1935,7 +1994,7 @@
         "type": "hard",
         "advantage": 15
       },
-      "notes": "Shortest range / fastest startup version; turns into Power Drop on backturned opponent; most useful for tick throws when the range allows it; Alex's strongest meterless Drive Reversal punish (but can whiff when blocked at max range)",
+      "notes": "Shortest range / fastest startup version; turns into Power Drop on backturned opponent; most useful for tick throws when the range allows it (like after 4MK on block at point blank); Alex's strongest meterless Drive Reversal punish (but can whiff when blocked at max range); 2875 damage on Punish Counter",
       "raw": {
         "source": "supercombo",
         "moveName": "63214HP",
@@ -1957,7 +2016,7 @@
     {
       "name": "63214PP",
       "input": "63214PP",
-      "damage": "2900 (3335)",
+      "damage": "2900",
       "startup": "5",
       "active": "3",
       "recovery": "54",
@@ -1968,7 +2027,7 @@
         "type": "hard",
         "advantage": 15
       },
-      "notes": "Startup of HP version with range in between LP/MP versions; most useful overall in tick throw scenarios; turns into Power Drop on backturned opponent; more consistent and slightly more damaging as a Drive Reversal punish than HP version",
+      "notes": "Startup of HP version with range in between LP/MP versions; most useful overall in tick throw scenarios; turns into Power Drop on backturned opponent; more consistent and slightly more damaging as a Drive Reversal punish than HP version; 3335 damage on Punish Counter",
       "raw": {
         "source": "supercombo",
         "moveName": "63214PP",
@@ -1990,7 +2049,7 @@
     {
       "name": "63214P Backturn",
       "input": "63214P Backturn",
-      "damage": "2800 (3220)(2240 scaled)",
+      "damage": "2800(2240 scaled)",
       "startup": "5",
       "active": "3",
       "recovery": "54",
@@ -2001,7 +2060,7 @@
         "type": "hard",
         "advantage": 13
       },
-      "notes": "Switches sides with no real oki; no difference between strengths once the grab connects; the version that comes out after 236HP has more range than any standard version of Power Bomb (but can whiff at absolute max range vs. crouching opponents); () refers to Punish Counter damage, scaled damage refers to version canceled from 236HP combo starter; backturn connect can occur even without 236HP starter (e.g. after opponent jumps over Alex)",
+      "notes": "Switches sides with no real oki; no difference between strengths once the grab connects; the version that comes out after 236HP has more range than any standard version of Power Bomb (but can whiff at absolute max range vs. crouching opponents); () refers to Punish Counter damage, scaled damage refers to version canceled from 236HP combo starter; backturn connect can occur even without 236HP starter (e.g. after opponent jumps over Alex); 3220 damage on Punish Counter",
       "raw": {
         "source": "supercombo",
         "moveName": "63214P Backturn",
@@ -2023,7 +2082,7 @@
     {
       "name": "63214PP Backturn",
       "input": "63214PP Backturn",
-      "damage": "3000 (3450)(2550 scaled)",
+      "damage": "3000(2550 scaled)",
       "startup": "5",
       "active": "3",
       "recovery": "54",
@@ -2037,7 +2096,7 @@
         "type": "hard",
         "advantage": 38
       },
-      "notes": "Switches sides and leads to Drive Rush oki even midscreen; cancelable into Omega Wing Buster by inputting PP (cannot hold buttons for the entire animation, input during the 2nd body slam); () refers to Punish Counter damage, scaled damage refers to version canceled from 236HP combo starter; the version that comes out after 236HP has more range than any standard version of Power Bomb (but can whiff at absolute max range vs. crouching opponents); the starter scaling affects Omega Wing Buster damage when punishing with a raw OD Power Drop, while the combo scaling affects it when canceled from HP Flash Chop; backturn connect can occur even without 236HP starter (e.g. after opponent jumps over Alex)",
+      "notes": "Switches sides and leads to Drive Rush oki even midscreen; cancelable into Omega Wing Buster by inputting PP (cannot hold buttons for the entire animation, input during the 2nd body slam); () refers to Punish Counter damage, scaled damage refers to version canceled from 236HP combo starter; the version that comes out after 236HP has more range than any standard version of Power Bomb (but can whiff at absolute max range vs. crouching opponents); the starter scaling affects Omega Wing Buster damage when punishing with a raw OD Power Drop, while the combo scaling affects it when canceled from HP Flash Chop; backturn connect can occur even without 236HP starter (e.g. after opponent jumps over Alex); 3450 damage on Punish Counter",
       "raw": {
         "source": "supercombo",
         "moveName": "63214PP Backturn",
@@ -2059,7 +2118,7 @@
     {
       "name": "63214PP~6 Backturn",
       "input": "63214PP~6 Backturn",
-      "damage": "3200 (3680)(2620 Scaled)",
+      "damage": "3200(2620 Scaled)",
       "startup": "5",
       "active": "-",
       "recovery": "-",
@@ -2070,7 +2129,7 @@
         "type": "hard",
         "advantage": 42
       },
-      "notes": "Does not switch sides; sets up a safe jump or Drive Rush oki anywhere on the screen; cannot be canceled into Omega Wing Buster; () refers to Punish Counter damage, scaled damage refers to version canceled from 236HP combo starter; maintains the same damage scaling as the preceding OD Power Drop (does not count as a separate move for scaling); backturn connect can occur even without 236HP starter (e.g. after opponent jumps over Alex)",
+      "notes": "Does not switch sides; sets up a safe jump or Drive Rush oki anywhere on the screen; cannot be canceled into Omega Wing Buster; () refers to Punish Counter damage, scaled damage refers to version canceled from 236HP combo starter; maintains the same damage scaling as the preceding OD Power Drop (does not count as a separate move for scaling); backturn connect can occur even without 236HP starter (e.g. after opponent jumps over Alex); 3680 damage on Punish Counter",
       "raw": {
         "source": "supercombo",
         "moveName": "63214PP~6 Backturn",
@@ -2157,8 +2216,8 @@
       }
     },
     {
-      "name": "PP (SA2)",
-      "input": "PP (SA2)",
+      "name": "63214PP~PP",
+      "input": "63214PP~PP",
       "damage": "2800 (1680)",
       "startup": "2",
       "active": "-",
@@ -2173,8 +2232,8 @@
       "notes": "Can only be performed after OD Power Drop on a backturned opponent; 2800 damage refers to base damage without scaling (1680 is the most it can theoretically do at 60% scaling); fully invincible for the entire cinematic; pushes opponent a full screen away (no possible oki); PP input must be pressed rather than held for the entire throw cinematic (timing is around the 2nd body slam)",
       "raw": {
         "source": "supercombo",
-        "moveName": "PP (SA2)",
-        "plnCmd": "PP (SA2)",
+        "moveName": "63214PP~PP",
+        "plnCmd": "63214PP~PP",
         "startup": 2,
         "active": null,
         "recovery": null,
@@ -2182,10 +2241,9 @@
         "onHit": null,
         "dmg": 2800,
         "moveType": "super",
-        "cmnName": "Level 2",
         "section": "Supers",
-        "sourceName": "PP (SA2)",
-        "sourceInput": "PP (SA2)",
+        "sourceName": "63214PP~PP",
+        "sourceInput": "63214PP~PP",
         "cancelText": "-"
       }
     },
@@ -2203,7 +2261,7 @@
         "type": "hard",
         "advantage": 18
       },
-      "notes": "Available at 25% HP or below; cinematic time regenerates ~2.1 Drive bars for Alex; significantly less range than Alex's other Supers; better oki than standard SA3 (e.g. DR~Throw or DR~5HP into tick MP Power Bomb); has 2 different cinematics depending on whether it KOs the opponent",
+      "notes": "Cinematic time regenerates ~2 Drive bars for Alex; significantly less range than Alex's other Supers; poor oki after the cinematic (e.g. spaced DR~5MP or DR~2MK); has 2 different cinematics depending on whether it KOs the opponent",
       "raw": {
         "source": "supercombo",
         "moveName": "236236P",
@@ -2224,5 +2282,5 @@
       }
     }
   ],
-  "lastUpdated": "2026-04-01"
+  "lastUpdated": "2026-12-18"
 }

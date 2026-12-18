@@ -135,7 +135,7 @@
         "Super",
         "Drive Rush"
       ],
-      "notes": "Good range for 5f punishes and light conversions; extended hurtbox appears for 2f before active; special cancel is delayed until after active frames (prevents OD Spiral Arrow combo); DR cancel is delayed until after 2nd active frame",
+      "notes": "Good range for 5f punishes and light conversions; extended hurtbox appears for 2f before active; special/DI cancel is delayed until after active frames (prevents OD Spiral Arrow combo); DR cancel is delayed until after 2nd active frame",
       "raw": {
         "source": "supercombo",
         "moveName": "Stand LK",
@@ -198,8 +198,9 @@
       "recovery": "19(21)",
       "onBlock": "-3",
       "onHit": "+2",
+      "onPunishCounter": "KD +47",
       "category": "normal",
-      "notes": "2f extra recovery on whiff; great ranged poke; Punish Counter knockdown does not lead to follow-up combo, but gives great corner carry; extends a hurtbox 1f before active that is vulnerable to projectiles; crouch-sized hurtbox on frames 1-28; particularly vulnerable to Drive Impact in neutral; can anti-air some long range jump-ins; has high juggle potential (causes air reset when juggled into)",
+      "notes": "2f extra recovery on whiff; great ranged poke; Punish Counter knockdown gives great corner carry and can juggle into Cannon Spike in the corner (623MK is most consistent but can whiff at longer ranges); extends a hurtbox 1f before active that is vulnerable to projectiles; crouch-sized hurtbox on frames 1-28; particularly vulnerable to Drive Impact in neutral; can anti-air some long range jump-ins; has high juggle potential (causes air reset when juggled into)",
       "raw": {
         "source": "supercombo",
         "moveName": "Stand HK",
@@ -379,7 +380,7 @@
         "Super",
         "Drive Rush"
       ],
-      "notes": "Great ranged cancelable low poke; very useful when canceled to DR; extended hurtbox appears for 1f before active and remains 6f after active; special/DR cancel is delayed until after active frames; Range: 1.49",
+      "notes": "Great ranged cancelable low poke; very useful when canceled to DR; extended hurtbox appears for 1f before active and remains 6f after active; special/DR/DI cancel is delayed until after active frames",
       "raw": {
         "source": "supercombo",
         "moveName": "Crouch MK",
@@ -410,6 +411,7 @@
       "recovery": "24",
       "onBlock": "-10",
       "onHit": "KD +38",
+      "onPunishCounter": "HKD +43",
       "category": "normal",
       "knockdown": {
         "type": "soft",
@@ -640,7 +642,7 @@
       "startup": "5",
       "active": "5",
       "recovery": "12",
-      "onBlock": "-1",
+      "onBlock": "+1",
       "onHit": "+4",
       "category": "normal",
       "cancels": [
@@ -649,7 +651,7 @@
         "Target Combo",
         "Drive Rush"
       ],
-      "notes": "Forces stand (required for 4MP~HK TC); useful anti-air starting on frame 6 but can often trade or whiff against close jumps; extended arm hurtbox on active frames 3-5 is anti-air invulnerable; combos naturally from 5LP/2LP/5MP at close range",
+      "notes": "Forces stand (required for 4MP~HK TC); useful anti-air starting on frame 6 but can often trade or whiff against close jumps; extended arm hurtbox on active frames 3-5 is anti-air invulnerable; combos naturally from 5LP/2LP/5MP at close range; frame traps into 5LP/2LP for a CH confirm into 2MP; useful approach out of Drive Rush (sets up a microwalk throw on block or a link to 5HP); low pushback allows a 214PP cancel to cross-up anywhere on screen (even when starting with DR~4MP, 4MP); active frames 3-5 cannot hit crouching opponents (however, meaty setups timed to hit on the 3rd active frame can be crouch blocked for +3 advantage if the opponent does not input a reversal crouching normal)",
       "raw": {
         "source": "supercombo",
         "moveName": "Lift Uppercut",
@@ -657,13 +659,13 @@
         "startup": 5,
         "active": 5,
         "recovery": 12,
-        "onBlock": -1,
+        "onBlock": 1,
         "onHit": 4,
         "dmg": 500,
         "total": 21,
         "moveType": "normal",
         "section": "Normals and Target Combos",
-        "blockstun": 16,
+        "blockstun": 18,
         "hitstun": 21,
         "sourceName": "Lift Uppercut",
         "sourceInput": "4MP",
@@ -718,9 +720,9 @@
       "damage": "800",
       "startup": "18",
       "active": "3",
-      "recovery": "25",
+      "recovery": "20(25)",
       "onBlock": "-12",
-      "onHit": "KD +26",
+      "onHit": "KD +31",
       "category": "normal",
       "cancels": [
         "Special",
@@ -729,9 +731,9 @@
       ],
       "knockdown": {
         "type": "soft",
-        "advantage": 26
+        "advantage": 31
       },
-      "notes": "Pulls back hurtbox on frame 5-14 (auto-shimmy tool); low blockstun means that DR Cancel is the only way to make it safe; extended hurtbox remains for 9f after active frames; special cancel is delayed until after 2nd recovery frame; DR cancel is delayed until after active frames",
+      "notes": "5f extra recovery on whiff/block; pulls back hurtbox on frame 5-14 (auto-shimmy tool); low blockstun means that DR Cancel is the only way to make it safe; extended hurtbox remains for 9f after active frames; special/DI cancel is delayed until after 2nd recovery frame; DR cancel is delayed until after active frames; can juggle into DRC~5HP~HK on normal hit or 214LP on Punish Counter for strong juggle routes",
       "raw": {
         "source": "supercombo",
         "moveName": "Delayed Ripper",
@@ -745,7 +747,7 @@
         "total": 45,
         "moveType": "normal",
         "section": "Normals and Target Combos",
-        "blockstun": 16,
+        "blockstun": 11,
         "sourceName": "Delayed Ripper",
         "sourceInput": "6HK",
         "cancelText": "Sp SA"
@@ -759,7 +761,7 @@
       "startup": "9",
       "active": "3",
       "recovery": "23",
-      "onBlock": "-12(-19)",
+      "onBlock": "-12(-17)",
       "onHit": "KD +49",
       "category": "normal",
       "cancels": [
@@ -842,12 +844,13 @@
       "recovery": "23",
       "onBlock": "-",
       "onHit": "KD +17",
+      "onPunishCounter": "HKD +17",
       "category": "throw",
       "knockdown": {
         "type": "soft",
         "advantage": 17
       },
-      "notes": "Can walk for a manually-timed corner throw loop; a successful Throw Escape builds 1 Drive bar and 1000 Super gauge (10% bar); Throw Escape is awarded to a random player if input simultaneously",
+      "notes": "Can walk for a manually-timed corner throw loop; a successful Throw Escape builds 0.5 Drive bars for the defender; Throw Escape is awarded to a random player if input simultaneously",
       "raw": {
         "source": "supercombo",
         "moveName": "Rough Landing",
@@ -876,12 +879,13 @@
       "recovery": "23",
       "onBlock": "-",
       "onHit": "KD +14",
+      "onPunishCounter": "HKD +14",
       "category": "throw",
       "knockdown": {
         "type": "soft",
         "advantage": 14
       },
-      "notes": "No throw oki after corner side switch; can use Drive Rush 5MP (+3 oB, links to 5HP on hit), or Drive Rush 2MP to set up trade combo vs. reversal 4f normals; a successful Throw Escape builds 1 Drive bar and 1000 Super gauge (10% bar); Throw Escape is awarded to a random player if input simultaneously",
+      "notes": "No throw oki after corner side switch; can use Drive Rush 5MP (+3 oB, links to 5HP on hit), or Drive Rush 2MP to set up trade combo vs. reversal 4f normals; a successful Throw Escape builds 0.5 Drive bars for the defender; Throw Escape is awarded to a random player if input simultaneously",
       "raw": {
         "source": "supercombo",
         "moveName": "Delta Throw",
@@ -910,6 +914,7 @@
       "recovery": "3 land",
       "onBlock": "-",
       "onHit": "KD +22",
+      "onPunishCounter": "HKD +22",
       "category": "throw",
       "knockdown": {
         "type": "soft",
@@ -983,7 +988,7 @@
         "type": "soft",
         "advantage": 23
       },
-      "notes": "Performed by holding 6HPHK on wakeup; 5f extra recovery on hit; does not have any screen freeze; see Drive Reversal.",
+      "notes": "Performed by inputting 6HPHK during blockstun; 5f extra recovery on hit; freezes the screen for 4f during startup; see Drive Reversal.",
       "raw": {
         "source": "supercombo",
         "moveName": "Countersnipe (Block)",
@@ -1203,9 +1208,9 @@
     },
     {
       "name": "Spiral Arrow",
-      "input": "236",
+      "input": "236[HK]",
       "damage": "150x4,200",
-      "startup": "27(25)",
+      "startup": "25",
       "active": "3(1)12",
       "recovery": "20",
       "onBlock": "-14",
@@ -1219,23 +1224,23 @@
         "type": "soft",
         "advantage": 47
       },
-      "notes": "Switches sides on hit; puts opponent into limited juggle state; super cancel comes out on 4th hit; holding HK for 9-15f gives regular 236HK with slower startup; holding 16-17f results in a full charge 2f faster than normal (allows it to combo from CH 5HP or PC 2MP)",
+      "notes": "Switches sides on hit; puts opponent into limited juggle state; super cancel comes out on 4th hit; button must be held 16f for fully charged version; can combo from CH 5HP or PC 2MP; has a crouch-sized hurtboxes on frames 17-26 (but still considered standing)",
       "raw": {
         "source": "supercombo",
         "moveName": "Spiral Arrow",
-        "plnCmd": "236",
-        "startup": 27,
+        "plnCmd": "236[HK]",
+        "startup": 25,
         "active": 16,
         "recovery": 20,
         "onBlock": -14,
         "onHit": null,
         "dmg": null,
-        "total": 62,
+        "total": 60,
         "moveType": "special",
         "section": "Specials",
         "blockstun": 22,
         "sourceName": "Spiral Arrow",
-        "sourceInput": "236",
+        "sourceInput": "236[HK]",
         "cancelText": "SA3 (4th)"
       },
       "nameZh": "螺旋箭"
@@ -1395,9 +1400,9 @@
     },
     {
       "name": "Cannon Spike",
-      "input": "623",
+      "input": "623[HK]",
       "damage": "1100,100x4 (900)",
-      "startup": "24(22)",
+      "startup": "22",
       "active": "12",
       "recovery": "29+16 Land",
       "onBlock": "-40",
@@ -1410,23 +1415,23 @@
         "type": "soft",
         "advantage": 16
       },
-      "notes": "Long horizontal range (but can drop when canceled from 5HP outside close range); () refers to damage and juggle limit on active frames 5-12 (becomes 1 hit if these frames connect); switches sides on hit; first hit can successfully juggle to SA3; holding HK for 15-16f results in a full charge up to 2f faster (full invuln window shifts 2f earlier, and allows it to combo from CH 2MP); cannot anti-air cross-ups",
+      "notes": "Long horizontal range (but can drop when canceled from max range 5HP); () refers to damage and juggle limit on active frames 5-12 (becomes 1 hit if these frames connect); switches sides on hit; first hit can successfully juggle to SA3; button must be held 15f for fully charged version; can combo from CH 2MP; cannot anti-air cross-ups",
       "raw": {
         "source": "supercombo",
         "moveName": "Cannon Spike",
-        "plnCmd": "623",
-        "startup": 24,
+        "plnCmd": "623[HK]",
+        "startup": 22,
         "active": 12,
         "recovery": 45,
         "onBlock": -40,
         "onHit": null,
         "dmg": null,
-        "total": 80,
+        "total": 78,
         "moveType": "special",
         "section": "Specials",
         "blockstun": 17,
         "sourceName": "Cannon Spike",
-        "sourceInput": "623",
+        "sourceInput": "623[HK]",
         "cancelText": "SA3"
       },
       "nameZh": "加农尖刺"
@@ -1578,14 +1583,14 @@
       "startup": "25(28)",
       "active": "4",
       "recovery": "17",
-      "onBlock": "-2",
+      "onBlock": "+3(-2)",
       "onHit": "+7",
       "category": "special",
       "cancels": [
         "SA2",
         "SA3"
       ],
-      "notes": "No collision box on frames 1-10 (can cross-up from close range); puts airborne opponents into limited juggle state",
+      "notes": "No collision box on frames 1-10 (can cross-up from close range); cross-up version is 3f slower and 5f worse on block (no difference on hit); puts airborne opponents into limited juggle state",
       "raw": {
         "source": "supercombo",
         "moveName": "Quick Spin Knuckle",
@@ -1593,13 +1598,13 @@
         "startup": 25,
         "active": 4,
         "recovery": 17,
-        "onBlock": -2,
+        "onBlock": 3,
         "onHit": 7,
         "dmg": 800,
         "total": 45,
         "moveType": "special",
         "section": "Specials",
-        "blockstun": 19,
+        "blockstun": 24,
         "hitstun": 28,
         "sourceName": "Quick Spin Knuckle",
         "sourceInput": "214PP",
@@ -1614,10 +1619,10 @@
       "startup": "13",
       "active": "11 (until land)",
       "recovery": "12 land",
-      "onBlock": "-8(+3)",
-      "onHit": "-2(+9)",
+      "onBlock": "-8(+5)",
+      "onHit": "-2(+11)",
       "category": "special",
-      "notes": "Forward jump only; cancelable from j.MP; button strength affects dive trajectory (LK short, MK mid, HK far); spike knockdown vs. airborne opponents; HK version worst-case frame advantage is 1f better than LK/MK versions",
+      "notes": "Forward jump only; cancelable from j.MP; button strength affects dive trajectory (LK short, MK mid, HK far); spike knockdown vs. airborne opponents; HK version worst-case frame advantage is 1f better than LK/MK versions; 2f extra hitstun and blockstun if it connects on the final 2 active frames before landing (screen shake occurs, guaranteeing an advantage of at least +10/+4)",
       "raw": {
         "source": "supercombo",
         "moveName": "Cannon Strike",
@@ -1646,13 +1651,13 @@
       "startup": "13",
       "active": "12 (until land)",
       "recovery": "12 land",
-      "onBlock": "-2(+5)",
-      "onHit": "0(+9)",
+      "onBlock": "-2(+7)",
+      "onHit": "0(+11)",
       "category": "special",
       "cancels": [
         "SA2"
       ],
-      "notes": "Forward jump only; cancelable from j.MP; puts airborne opponents into limited juggle state; hitconfirm reaction time is longer the higher the divekick connects (cancelable until landing); frame advantage on hit/block is fixed when connecting on the first active frame (e.g. as a corner throw escape)",
+      "notes": "Forward jump only; cancelable from j.MP; puts airborne opponents into limited juggle state; hitconfirm reaction time is longer the higher the divekick connects (cancelable until landing); frame advantage on hit/block is fixed when connecting on the first active frame (e.g. as a corner throw escape); 2f extra hitstun and blockstun if it connects on the final 2 active frames before landing (screen shake occurs, guaranteeing an advantage of at least +10/+6)",
       "raw": {
         "source": "supercombo",
         "moveName": "Cannon Strike",
@@ -1702,6 +1707,35 @@
         "cancelText": "-"
       },
       "nameZh": "流氓连击"
+    },
+    {
+      "name": "Spiral Arrow",
+      "input": "236[HP]",
+      "damage": "-",
+      "startup": "38(58)",
+      "active": "-",
+      "recovery": "-",
+      "onBlock": "-",
+      "onHit": "-",
+      "category": "special",
+      "notes": "Startup refers to earliest/latest follow-up input timings; button must be held 18f for fully charged version; can cross over crouching opponents; follow-ups gain properties of OD versions (except for SA2 cancelability)",
+      "raw": {
+        "source": "supercombo",
+        "moveName": "Spiral Arrow",
+        "plnCmd": "236[HP]",
+        "startup": 38,
+        "active": null,
+        "recovery": null,
+        "onBlock": null,
+        "onHit": null,
+        "dmg": null,
+        "moveType": "special",
+        "section": "Specials",
+        "sourceName": "Spiral Arrow",
+        "sourceInput": "236[HP]",
+        "cancelText": "-"
+      },
+      "nameZh": "螺旋箭"
     },
     {
       "name": "Hooligan Combination",
@@ -1772,9 +1806,9 @@
     },
     {
       "name": "Razor's Edge Slicer",
-      "input": "236~No Input",
+      "input": "236[HP]~No Input",
       "damage": "800,400",
-      "startup": "70",
+      "startup": "68",
       "active": "9(10)5",
       "recovery": "17",
       "onBlock": "+2",
@@ -1787,23 +1821,23 @@
         "type": "soft",
         "advantage": 48
       },
-      "notes": "Puts opponent into limited juggle state on hit; low profile 70-98f; can be up to 2f faster if HP is held for only 18f; crouching state during recovery",
+      "notes": "Puts opponent into limited juggle state on hit; low profile 68-96f; crouching state during recovery",
       "raw": {
         "source": "supercombo",
         "moveName": "Razor's Edge Slicer",
-        "plnCmd": "236~No Input",
-        "startup": 70,
+        "plnCmd": "236[HP]~No Input",
+        "startup": 68,
         "active": 24,
         "recovery": 17,
         "onBlock": 2,
         "onHit": null,
         "dmg": 800,
-        "total": 110,
+        "total": 108,
         "moveType": "special",
         "section": "Specials",
         "blockstun": 43,
         "sourceName": "Razor's Edge Slicer",
-        "sourceInput": "236~No Input",
+        "sourceInput": "236[HP]~No Input",
         "cancelText": "SA3"
       },
       "nameZh": "剃刀边缘切割者"
@@ -1878,20 +1912,20 @@
     },
     {
       "name": "Hooligan Cannon Strike",
-      "input": "236~K",
+      "input": "236[HP]~K",
       "damage": "800",
-      "startup": "40+13",
+      "startup": "38+13",
       "active": "until land",
       "recovery": "12 land",
       "onBlock": "0(+5)",
       "onHit": "-1(+9)",
       "category": "special",
-      "notes": "Startup refers to earliest timing from Hooligan; button strength does not affect divekick trajectory; puts airborne opponents into limited juggle state; autocorrects toward opponent after crossing over; can be up to 2f faster if HP is held for only 18f",
+      "notes": "Startup refers to earliest timing from Hooligan; button strength does not affect divekick trajectory; puts airborne opponents into limited juggle state; autocorrects toward opponent after crossing over",
       "raw": {
         "source": "supercombo",
         "moveName": "Hooligan Cannon Strike",
-        "plnCmd": "236~K",
-        "startup": 40,
+        "plnCmd": "236[HP]~K",
+        "startup": 38,
         "active": null,
         "recovery": 12,
         "onBlock": 0,
@@ -1900,7 +1934,7 @@
         "moveType": "special",
         "section": "Specials",
         "sourceName": "Hooligan Cannon Strike",
-        "sourceInput": "236~K",
+        "sourceInput": "236[HP]~K",
         "cancelText": "-"
       },
       "nameZh": "流氓加农突击"
@@ -1971,32 +2005,32 @@
     },
     {
       "name": "Reverse Edge",
-      "input": "236~2K",
+      "input": "236[HP]~2K",
       "damage": "600x2",
-      "startup": "40+18",
+      "startup": "38+18",
       "active": "4(14)4",
       "recovery": "13 land",
       "onBlock": "-2",
       "onHit": "+8",
       "category": "special",
-      "notes": "2 hits; causes OTG bounce vs. airborne opponents that can juggle into 623MK/HK/KK or SA1/SA3 Super (low height juggle connect will not allow time for follow-up); does not autocorrect toward opponent after crossing over; crouching state during landing recovery; can be up to 2f faster if HP is held for only 18f",
+      "notes": "2 hits; causes OTG bounce vs. airborne opponents that can juggle into 623MK/HK/KK or SA1/SA3 Super (low height juggle connect will not allow time for follow-up); does not autocorrect toward opponent after crossing over; crouching state during landing recovery",
       "raw": {
         "source": "supercombo",
         "moveName": "Reverse Edge",
-        "plnCmd": "236~2K",
-        "startup": 40,
+        "plnCmd": "236[HP]~2K",
+        "startup": 38,
         "active": 22,
         "recovery": 13,
         "onBlock": -2,
         "onHit": 8,
         "dmg": null,
-        "total": 74,
+        "total": 72,
         "moveType": "special",
         "section": "Specials",
         "blockstun": 33,
         "hitstun": 43,
         "sourceName": "Reverse Edge",
-        "sourceInput": "236~2K",
+        "sourceInput": "236[HP]~2K",
         "cancelText": "-"
       },
       "nameZh": "反向边缘"
@@ -2039,7 +2073,7 @@
     {
       "name": "Fatal Leg Twister",
       "input": "236P~LPLK",
-      "damage": "1800 (2070)",
+      "damage": "1800",
       "startup": "20+10",
       "active": "3",
       "recovery": "30 land",
@@ -2050,7 +2084,7 @@
         "type": "hard",
         "advantage": 18
       },
-      "notes": "Throws standing opponents only; 15% damage increase on Punish Counter; up to 8f more total recovery before landing (depends on activation height); crouching state during landing recovery; extends a proximity guard box that immediately forces a crouch blocking opponent's hurtbox to reach its crouching height, preventing uncrouchable meaty setups (but can still throw opponents that hold straight down on wakeup)",
+      "notes": "Throws standing opponents only; 2070 damage on Punish Counter; up to 8f more total recovery before landing (depends on activation height); crouching state during landing recovery; extends a proximity guard box that immediately forces a crouch blocking opponent's hurtbox to reach its crouching height, preventing uncrouchable meaty setups (but can still throw opponents that hold straight down on wakeup)",
       "raw": {
         "source": "supercombo",
         "moveName": "Fatal Leg Twister",
@@ -2072,9 +2106,9 @@
     },
     {
       "name": "Fatal Leg Twister",
-      "input": "236~LPLK",
-      "damage": "1000 (1150)",
-      "startup": "40+10",
+      "input": "236[HP]~LPLK",
+      "damage": "1000",
+      "startup": "38+10",
       "active": "3",
       "recovery": "30 land",
       "onBlock": "-",
@@ -2084,22 +2118,22 @@
         "type": "hard",
         "advantage": 60
       },
-      "notes": "Throws standing opponents only; puts opponent into limited juggle state; 15% damage increase on Punish Counter; up to 2f more total recovery before landing (depends on activation height); crouching state during landing recovery; can be up to 2f faster if HP is held for only 18f; extends a proximity guard box that immediately forces a crouch blocking opponent's hurtbox to reach its crouching height, preventing uncrouchable meaty setups (but can still throw opponents that hold straight down on wakeup)",
+      "notes": "Throws standing opponents only; puts opponent into limited juggle state; 1150 damage on Punish Counter; up to 2f more total recovery before landing (depends on activation height); crouching state during landing recovery; extends a proximity guard box that immediately forces a crouch blocking opponent's hurtbox to reach its crouching height, preventing uncrouchable meaty setups (but can still throw opponents that hold straight down on wakeup)",
       "raw": {
         "source": "supercombo",
         "moveName": "Fatal Leg Twister",
-        "plnCmd": "236~LPLK",
-        "startup": 40,
+        "plnCmd": "236[HP]~LPLK",
+        "startup": 38,
         "active": 3,
         "recovery": 30,
         "onBlock": null,
         "onHit": null,
         "dmg": 1000,
-        "total": 72,
+        "total": 70,
         "moveType": "special",
         "section": "Specials",
         "sourceName": "Fatal Leg Twister",
-        "sourceInput": "236~LPLK",
+        "sourceInput": "236[HP]~LPLK",
         "cancelText": "-"
       },
       "nameZh": "致命腿部扭曲"
@@ -2107,7 +2141,7 @@
     {
       "name": "Fatal Leg Twister",
       "input": "236PP~LPLK",
-      "damage": "1000 (1150)",
+      "damage": "1000",
       "startup": "20+10",
       "active": "3",
       "recovery": "30 land",
@@ -2118,7 +2152,7 @@
         "type": "hard",
         "advantage": 60
       },
-      "notes": "Throws standing opponents only; puts opponent into limited juggle state; 15% damage increase on Punish Counter; up to 8f more recovery before landing (depends on activation height); crouching state during landing recovery; extends a proximity guard box that immediately forces a crouch blocking opponent's hurtbox to reach its crouching height, preventing uncrouchable meaty setups (but can still throw opponents that hold straight down on wakeup)",
+      "notes": "Throws standing opponents only; puts opponent into limited juggle state; 1150 damage on Punish Counter; up to 8f more recovery before landing (depends on activation height); crouching state during landing recovery; extends a proximity guard box that immediately forces a crouch blocking opponent's hurtbox to reach its crouching height, preventing uncrouchable meaty setups (but can still throw opponents that hold straight down on wakeup)",
       "raw": {
         "source": "supercombo",
         "moveName": "Fatal Leg Twister",
@@ -2169,20 +2203,20 @@
     },
     {
       "name": "Silent Step",
-      "input": "236~P",
+      "input": "236[HP]~P",
       "damage": "-",
-      "startup": "40~",
+      "startup": "38~",
       "active": "-",
       "recovery": "4(7)+10 land",
       "onBlock": "-",
       "onHit": "-",
       "category": "special",
-      "notes": "Stops forward trajectory; recovery before landing depends on activation height; Cammy is in crouching state during recovery; useful for baiting reversals in setups where throw/overhead/divekick could hit meaty; can be up to 2f faster if HP is held for only 18f",
+      "notes": "Stops forward trajectory; recovery before landing depends on activation height; Cammy is in crouching state during recovery; useful for baiting reversals in setups where throw/overhead/divekick could hit meaty",
       "raw": {
         "source": "supercombo",
         "moveName": "Silent Step",
-        "plnCmd": "236~P",
-        "startup": 40,
+        "plnCmd": "236[HP]~P",
+        "startup": 38,
         "active": null,
         "recovery": 7,
         "onBlock": null,
@@ -2191,7 +2225,7 @@
         "moveType": "special",
         "section": "Specials",
         "sourceName": "Silent Step",
-        "sourceInput": "236~P",
+        "sourceInput": "236[HP]~P",
         "cancelText": "-"
       },
       "nameZh": "无声步"
@@ -2230,7 +2264,7 @@
       "input": "236236K",
       "damage": "2000",
       "startup": "9",
-      "active": "3(1)12",
+      "active": "4,3,3,3,3",
       "recovery": "38",
       "onBlock": "-24(-22)",
       "onHit": "KD +10",
@@ -2342,7 +2376,7 @@
         "type": "hard",
         "advantage": 17
       },
-      "notes": "Full screen anti-projectile move (can lose to slow projectiles at max range); combos from charged 623, 214P, or 236HK 1st hit when canceled into; available at 25% HP or below; cinematic time regenerates ~1.9 Drive bars for Cammy; only deals 500 damage on the first hit if it trades (only the first 5 active frames are invincible)",
+      "notes": "Full screen anti-projectile move (can lose to slow projectiles at max range); combos from charged 623, 214P, or 236HK 1st hit when canceled into; cinematic time regenerates ~1.9 Drive bars for Cammy; only deals 500 damage on the first hit if it trades (only the first 5 active frames are invincible)",
       "raw": {
         "source": "supercombo",
         "moveName": "Delta Red Assault",
@@ -2364,5 +2398,5 @@
       "nameZh": "红色三角突击"
     }
   ],
-  "lastUpdated": "2026-03-19"
+  "lastUpdated": "2026-12-18"
 }

@@ -287,7 +287,7 @@
         "Super",
         "Drive Rush"
       ],
-      "notes": "Functions like a 2MK for most characters (with below-average range); DR cancel is delayed until after active frames; has an extended hurtbox on whiff until the end of recovery; Range: 1.41; Kill Rush (Forward/Back) cancel advantage: -8/-16",
+      "notes": "Functions like a 2MK for most characters (with below-average range); DR cancel is delayed until after active frames; has an extended hurtbox on whiff until the end of recovery; Kill Rush (Forward/Back) cancel advantage: -8/-16",
       "raw": {
         "source": "supercombo",
         "moveName": "Crouch MP",
@@ -318,6 +318,7 @@
       "recovery": "24",
       "onBlock": "-12",
       "onHit": "KD +30",
+      "onPunishCounter": "HKD +47",
       "category": "normal",
       "knockdown": {
         "type": "soft",
@@ -359,7 +360,7 @@
         "Super",
         "Drive Rush"
       ],
-      "notes": "Excellent range for a light normal (functions like a 5LK for most characters); special/DR cancel is delayed until after active frames; extends a strike-only hurtbox 2f before active and a wider hurtbox until the end of recovery; Kill Rush (Forward/Back) cancel advantage: -17/-24; topmost hurtbox on frames 1-6 is vulnerable only to aerial strikes (preventing its use as an anti-air)",
+      "notes": "Excellent range for a light normal (functions like a 5LK for most characters); special/DR/DI cancel is delayed until after active frames; extends a strike-only hurtbox 2f before active and a wider hurtbox until the end of recovery; Kill Rush (Forward/Back) cancel advantage: -17/-24; topmost hurtbox on frames 1-6 is vulnerable only to aerial strikes (preventing its use as an anti-air)",
       "raw": {
         "source": "supercombo",
         "moveName": "Crouch LK",
@@ -387,7 +388,7 @@
       "damage": "600",
       "startup": "9",
       "active": "2",
-      "recovery": "16(17)",
+      "recovery": "16(19)",
       "onBlock": "-1",
       "onHit": "+8",
       "category": "normal",
@@ -396,18 +397,18 @@
         "Super",
         "Drive Rush"
       ],
-      "notes": "Forces stand; whiffs vs. crouching opponents at longer ranges unless they extend a vertical hurtbox; 1f extra recovery on whiff and extends a wide hurtbox until the 15th recovery frame; good range for combos and buffers; situational anti-air but loses or trades with stronger jump-ins; Kill Rush (Forward/Back) cancel advantage: -6/-15",
+      "notes": "Forces stand; whiffs vs. crouching opponents at longer ranges unless they extend a vertical hurtbox; 3f extra recovery on whiff and extends a wide hurtbox until the end of recovery; good range for combos and buffers; situational anti-air but loses or trades with stronger jump-ins; Kill Rush (Forward/Back) cancel advantage: -6/-15",
       "raw": {
         "source": "supercombo",
         "moveName": "Crouch MK",
         "plnCmd": "2MK",
         "startup": 9,
         "active": 2,
-        "recovery": 17,
+        "recovery": 19,
         "onBlock": -1,
         "onHit": 8,
         "dmg": 600,
-        "total": 27,
+        "total": 29,
         "moveType": "normal",
         "section": "Normals and Target Combos",
         "blockstun": 17,
@@ -424,9 +425,9 @@
       "damage": "800",
       "startup": "12",
       "active": "2",
-      "recovery": "17",
-      "onBlock": "-4",
-      "onHit": "+1",
+      "recovery": "19(21)",
+      "onBlock": "-6",
+      "onHit": "-1",
       "category": "normal",
       "cancels": [
         "Special",
@@ -434,18 +435,18 @@
         "Target Combo",
         "Drive Rush"
       ],
-      "notes": "Good range buffer tool with a hitconfirmable Target Combo follow-up; Kill Rush (Forward/Back) cancel advantage: -12/-17",
+      "notes": "2f extra recovery on whiff; good range buffer tool with a hitconfirmable Target Combo follow-up; Kill Rush (Forward/Back) cancel advantage: -12/-17",
       "raw": {
         "source": "supercombo",
         "moveName": "Crouch HK",
         "plnCmd": "2HK",
         "startup": 12,
         "active": 2,
-        "recovery": 17,
-        "onBlock": -4,
-        "onHit": 1,
+        "recovery": 21,
+        "onBlock": -6,
+        "onHit": -1,
         "dmg": 800,
-        "total": 30,
+        "total": 34,
         "moveType": "normal",
         "section": "Normals and Target Combos",
         "blockstun": 15,
@@ -650,7 +651,7 @@
     },
     {
       "name": "Psycho Knuckle (Lv.1)",
-      "input": "5",
+      "input": "5[HP]",
       "damage": "800",
       "startup": "30+9",
       "active": "1~15",
@@ -666,11 +667,11 @@
         "type": "soft",
         "advantage": 76
       },
-      "notes": "Requires 60f of charge time; has 1 hit of meterless projectile durability during active frames (8f hitstop when clashing); side switch on hit/block unless opponent is cornered; crumples opponent on hit; 4f extra grounded advantage on Punish Counter; charging animation is cancelable only into Kill Rush Forward (5/6KK or 66) on frames 9-60; transitions from active to recovery if Ed crosses behind the opponent; extended foot hurtbox from frame 7 onward; Recovery: 29 on hit/block, 32 on whiff, 35 on corner whiff if all 15 active frames play out",
+      "notes": "Requires 30f of charge time; side switch on hit/block unless opponent is cornered (4f better block advantage in corner); crumples opponent on hit; 4f extra grounded advantage on Punish Counter; charging animation is cancelable only into Kill Rush Forward (5/6KK or 66) on frames 9-30; transitions from active to recovery if Ed crosses behind the opponent; extended foot hurtbox from frame 7 onward; Recovery: 29 on hit/block (25 on corner block only), 32 on whiff, 35 on corner whiff if all 15 active frames play out; POSSIBLE BUG: if attack connects on active frame 10-15 (only possible in meaty oki scenarios), Ed will not switch sides on block and will incur 35f recovery, making it punishable (-13 to -8)",
       "raw": {
         "source": "supercombo",
         "moveName": "Psycho Knuckle (Lv.1)",
-        "plnCmd": "5",
+        "plnCmd": "5[HP]",
         "startup": 30,
         "active": 1,
         "recovery": 25,
@@ -682,7 +683,7 @@
         "section": "Normals and Target Combos",
         "blockstun": 24,
         "sourceName": "Psycho Knuckle (Lv.1)",
-        "sourceInput": "5",
+        "sourceInput": "5[HP]",
         "cancelText": "6KK*"
       },
       "nameZh": "精神指节(lv.1)"
@@ -806,7 +807,7 @@
         "type": "soft",
         "advantage": 38
       },
-      "notes": "Puts opponent into limited juggle state; cancelable into any special/super except 4KK; 2nd hit can whiff at max range (much more unsafe on block); always a true blockstring from 5MP; special/DR cancel is delayed until after active frames; Kill Rush (Forward) cancel advantage: KD +30 / -16",
+      "notes": "Puts opponent into limited juggle state; cancelable into any special/super except 4KK; 2nd hit can whiff at max range (much more unsafe on block); always a true blockstring from 5MP; special/DR/DI cancel is delayed until after active frames; Kill Rush (Forward) cancel advantage: KD +30 / -16",
       "raw": {
         "source": "supercombo",
         "moveName": "Body Blow Combination",
@@ -902,38 +903,39 @@
       "name": "Low Smash Combination",
       "input": "2HK~HP",
       "damage": "700",
-      "startup": "12",
+      "startup": "10",
       "active": "5",
       "recovery": "19",
       "onBlock": "-8",
-      "onHit": "KD +34",
+      "onHit": "KD +38",
       "category": "normal",
       "cancels": [
+        "Sp*",
         "Super",
         "Drive Rush"
       ],
       "knockdown": {
         "type": "soft",
-        "advantage": 34
+        "advantage": 38
       },
-      "notes": "Puts opponent into limited juggle state; can leave up to 2f blockstring gap if delayed; super cancel is delayed until after 2nd active frame",
+      "notes": "Puts opponent into limited juggle state; true blockstring even at max delay; cancelable into Kill Rush (6KK/4KK) on hit only; Super/Kill Rush cancel is delayed until after 2nd active frame",
       "raw": {
         "source": "supercombo",
         "moveName": "Low Smash Combination",
         "plnCmd": "2HK~HP",
-        "startup": 12,
+        "startup": 10,
         "active": 5,
         "recovery": 19,
         "onBlock": -8,
         "onHit": null,
         "dmg": 700,
-        "total": 35,
+        "total": 33,
         "moveType": "normal",
         "section": "Normals and Target Combos",
         "blockstun": 16,
         "sourceName": "Low Smash Combination",
         "sourceInput": "2HK~HP",
-        "cancelText": "SA"
+        "cancelText": "Sp* SA"
       },
       "nameZh": "下段粉碎连击"
     },
@@ -946,12 +948,13 @@
       "recovery": "23",
       "onBlock": "-",
       "onHit": "KD +24",
+      "onPunishCounter": "HKD +24",
       "category": "throw",
       "knockdown": {
         "type": "soft",
         "advantage": 24
       },
-      "notes": "Can Drive Rush for a corner throw loop with 4f timing against standard characters; against Zangief, can walk forward for a frame-perfect corner throw loop; can reach the opponent's wakeup with immediate 236KK, or 236 (2f timing window to catch jumps) for frame advantage (both are susceptible to Perfect Parry, but beat reversal SA1 and outspace OD reversals); can also feint this by charging 236 to more easily catch a jumping opponent a successful Throw Escape builds 1 Drive bar and 1000 Super gauge (10% bar); Throw Escape is awarded to a random player if input simultaneously",
+      "notes": "Can Drive Rush for a corner throw loop with 4f timing against standard characters; against Zangief, can walk forward for a frame-perfect corner throw loop; can reach the opponent's wakeup with immediate 236KK, or 236 (2f timing window to catch jumps) for frame advantage (both are susceptible to Perfect Parry, but beat reversal SA1 and outspace OD reversals); can also feint this by charging 236 to more easily catch a jumping opponent; a successful Throw Escape builds 0.5 Drive bars for the defender; Throw Escape is awarded to a random player if input simultaneously",
       "raw": {
         "source": "supercombo",
         "moveName": "Face Buster",
@@ -979,13 +982,14 @@
       "active": "3",
       "recovery": "23",
       "onBlock": "-",
-      "onHit": "KD +24",
+      "onHit": "KD +17",
+      "onPunishCounter": "HKD +17",
       "category": "throw",
       "knockdown": {
         "type": "soft",
-        "advantage": 24
+        "advantage": 17
       },
-      "notes": "Side switch; after throwing opponent into corner, can dash to become +5 outside throw range (can microwalk to throw Blanka, E.Honda, and Zangief); a successful Throw Escape builds 1 Drive bar and 1000 Super gauge (10% bar); Throw Escape is awarded to a random player if input simultaneously",
+      "notes": "Side switch; after throwing opponent into corner, Ed can Drive Rush to pressure with buttons like 5MP/2MK/5HP but cannot get into throw range quickly enough for a true strike/throw mixup and cannot block 6f reversals; can also use 6HP or 236MK for basic meterless pressure; a successful Throw Escape builds 0.5 Drive bars for the defender; Throw Escape is awarded to a random player if input simultaneously",
       "raw": {
         "source": "supercombo",
         "moveName": "Rib Crusher",
@@ -1053,7 +1057,7 @@
         "type": "soft",
         "advantage": 23
       },
-      "notes": "Performed by holding 6HPHK on wakeup; 5f extra recovery on hit; does not have any screen freeze; see Drive Reversal.",
+      "notes": "Performed by inputting 6HPHK during blockstun; 5f extra recovery on hit; freezes the screen for 4f during startup; see Drive Reversal.",
       "raw": {
         "source": "supercombo",
         "moveName": "Hammer Blow (Block)",
@@ -1469,7 +1473,7 @@
       "cancels": [
         "SA3"
       ],
-      "notes": "3 hits; leaves opponent grounded; counter-hit/Punish Counter advantage carries through all hits; puts airborne opponents into limited juggle state",
+      "notes": "3 hits; leaves opponent grounded; counter-hit/Punish Counter advantage carries through all hits; puts airborne opponents into limited juggle state; can frame trap when canceled from light normals (only leads to a heavily scaled light combo while being punishable on block)",
       "raw": {
         "source": "supercombo",
         "moveName": "Psycho Blitz",
@@ -1644,7 +1648,7 @@
     },
     {
       "name": "Psycho Flicker (Hold)",
-      "input": "236",
+      "input": "236[LK]",
       "damage": "800,200",
       "startup": "26+5",
       "active": "5",
@@ -1660,11 +1664,11 @@
         "type": "soft",
         "advantage": 61
       },
-      "notes": "2-hit projectile hitbox (causes screen freeze on Perfect Parry); can grab opponent through 1-hit non-OD projectile or dissipate 2-hit non-OD projectile; pulls opponent in for a strike/throw mixup on block (pulled in half as far when Parried); launches opponent upward on grounded hit; slams opponent down into limited juggle OTG bounce on airborne hit; recovery refers to whiffed version; great oki tool (especially useful after corner throw); cancelable into Kill Rush (forward or back) on frames 16-115; automatically releases attack after 115f charge time; extends a forward hurtbox on frame 1 until the end of recovery (this hurtbox is projectile invuln until the first active frame)",
+      "notes": "2-hit projectile hitbox (causes screen freeze on Perfect Parry); can grab opponent through 1-hit non-OD projectile or dissipate 2-hit non-OD projectile; pulls opponent a short distance toward Ed for a strike/throw mixup on block (pulled in half as far when Parried); launches opponent upward on grounded hit; slams opponent down into limited juggle OTG bounce on airborne hit; recovery refers to whiffed version; great oki tool (especially useful after corner throw); cancelable into Kill Rush (forward or back) on frames 16-115; automatically releases attack after 115f charge time; extends a forward hurtbox on frame 1 until the end of recovery (this hurtbox is projectile invuln until the first active frame)",
       "raw": {
         "source": "supercombo",
         "moveName": "Psycho Flicker (Hold)",
-        "plnCmd": "236",
+        "plnCmd": "236[LK]",
         "startup": 26,
         "active": 5,
         "recovery": 24,
@@ -1676,7 +1680,7 @@
         "section": "Specials",
         "blockstun": 33,
         "sourceName": "Psycho Flicker (Hold)",
-        "sourceInput": "236",
+        "sourceInput": "236[LK]",
         "cancelText": "SA3 (1st)"
       },
       "nameZh": "精神闪烁(蓄力)"
@@ -1718,6 +1722,45 @@
       "nameZh": "精神闪烁"
     },
     {
+      "name": "Psycho Flicker (Hold)",
+      "input": "236[MK]",
+      "damage": "800,200",
+      "startup": "30+5",
+      "active": "5",
+      "recovery": "24",
+      "onBlock": "+4",
+      "onHit": "KD +61",
+      "category": "special",
+      "cancels": [
+        "SA3",
+        "(1st)"
+      ],
+      "knockdown": {
+        "type": "soft",
+        "advantage": 61
+      },
+      "notes": "2-hit projectile hitbox (causes screen freeze on Perfect Parry); can grab opponent through 1-hit non-OD projectile or dissipate 2-hit non-OD projectile; pulls opponent a short distance toward Ed for a strike/throw mixup on block (pulled in half as far when Parried); launches opponent upward on grounded hit; slams opponent down into limited juggle OTG bounce on airborne hit; recovery refers to whiffed version; great oki tool; cancelable into Kill Rush (forward or back) on frames 16-115; automatically releases attack after 115f charge time; extends a forward hurtbox on frame 1 until the end of recovery (this hurtbox is projectile invuln until the first active frame)",
+      "raw": {
+        "source": "supercombo",
+        "moveName": "Psycho Flicker (Hold)",
+        "plnCmd": "236[MK]",
+        "startup": 30,
+        "active": 5,
+        "recovery": 24,
+        "onBlock": 4,
+        "onHit": null,
+        "dmg": 800,
+        "total": 58,
+        "moveType": "special",
+        "section": "Specials",
+        "blockstun": 33,
+        "sourceName": "Psycho Flicker (Hold)",
+        "sourceInput": "236[MK]",
+        "cancelText": "SA3 (1st)"
+      },
+      "nameZh": "精神闪烁(蓄力)"
+    },
+    {
       "name": "Psycho Flicker",
       "input": "236HK",
       "damage": "800",
@@ -1754,6 +1797,44 @@
         "cancelText": "SA3 Sp*"
       },
       "nameZh": "精神闪烁"
+    },
+    {
+      "name": "Psycho Flicker (Hold)",
+      "input": "236[HK]",
+      "damage": "800,200",
+      "startup": "30+5",
+      "active": "10",
+      "recovery": "19",
+      "onBlock": "-",
+      "onHit": "KD +56(68)",
+      "category": "special",
+      "cancels": [
+        "SA3",
+        "(1st)"
+      ],
+      "knockdown": {
+        "type": "soft",
+        "advantage": 56
+      },
+      "notes": "2-hit projectile hitbox; can only hit airborne opponents; slams opponent down into a limited juggle OTG bounce on hit; KD advantage varies based on height; can hold button for a maximum of 115+5 startup; recovery refers to whiffed version; KD advantage varies based on height; cancelable into Kill Rush (forward or back) on frames 16-115; automatically releases attack after 115f charge time; extends a forward hurtbox on frame 1 until the end of recovery (this hurtbox is projectile invuln until the first active frame)",
+      "raw": {
+        "source": "supercombo",
+        "moveName": "Psycho Flicker (Hold)",
+        "plnCmd": "236[HK]",
+        "startup": 30,
+        "active": 10,
+        "recovery": 19,
+        "onBlock": null,
+        "onHit": null,
+        "dmg": 800,
+        "total": 58,
+        "moveType": "special",
+        "section": "Specials",
+        "sourceName": "Psycho Flicker (Hold)",
+        "sourceInput": "236[HK]",
+        "cancelText": "SA3 (1st)"
+      },
+      "nameZh": "精神闪烁(蓄力)"
     },
     {
       "name": "Psycho Flicker",
@@ -1837,7 +1918,7 @@
       "cancels": [
         "6P*"
       ],
-      "notes": "Can be performed while charging 5 or 236 (dash can be input as 66 when charging attack, or 6K during 236 only); useful for baiting Parry or Drive Impact and dashing in for a punish; cancelable into 6P launching follow-up (11-12f into Kill Switch Break, 13-24f into Kill Switch Chaser); counter-hit state for entire animation; head hurtbox disappears on frames 3-26",
+      "notes": "Can be performed while charging 5 or 236 (dash can be input as 66 when charging attack, or 6K during 236 only); useful for baiting Parry or Drive Impact and dashing in for a punish; cancelable into 6P launching follow-up (11-12f into Kill Switch Break, 13-24f into Kill Switch Chaser); counter-hit state for entire animation; head hurtbox disappears on frames 3-26; Distance: 2.24 (up to 2.69 if nothing is input during the first 17 post-recovery frames)",
       "raw": {
         "source": "supercombo",
         "moveName": "Kill Rush (Forward)",
@@ -1981,7 +2062,7 @@
         "type": "soft",
         "advantage": 115
       },
-      "notes": "7-hit Super-priority projectile; button strength determines projectile speed (LP slow, MP mid, HP fast); first 6 hits keep the opponent grounded and do not increase the juggle count; last hit puts opponent into a limited juggle state; if last hit occurs simultaneously with another strike, opponent remains grounded for follow-up combo; KD advantage varies based on range and juggle height; low damage on its own, but fantastic for combos, mixups, pressure, and corner carry; LP version allows extended juggles for huge damage, corner carry, and Drive meter regeneration (on hit, deals all Drive Damage on the final hit to prevent huge swings in Drive meter)",
+      "notes": "7-hit Super-priority projectile; button strength determines projectile speed (LP slow, MP mid, HP fast); Modern Controls: hold direction during Super freeze to determine projectile speed (back / neutral / forward); first 6 hits keep the opponent grounded and do not increase the juggle count; last hit puts opponent into a limited juggle state; if last hit occurs simultaneously with another strike, opponent remains grounded for follow-up combo; KD advantage varies based on range and juggle height; low damage on its own, but fantastic for combos, mixups, pressure, and corner carry; LP version allows extended juggles for huge damage, corner carry, and Drive meter regeneration (on hit, deals all Drive Damage on the final hit to prevent huge swings in Drive meter); scales all Super meter build by 50% until the end of the combo",
       "raw": {
         "source": "supercombo",
         "moveName": "Psycho Cannon",
@@ -2014,7 +2095,7 @@
         "type": "hard",
         "advantage": 24
       },
-      "notes": "Available at 25% HP or below; cinematic time regenerates ~2.2 Drive bars for Ed; only deals 500 damage on the first hit if it trades (only the first 5 active frames are invincible)",
+      "notes": "Cinematic time regenerates ~2.2 Drive bars for Ed; only deals 500 damage on the first hit if it trades (only the first 5 active frames are invincible)",
       "raw": {
         "source": "supercombo",
         "moveName": "Psycho Chamber",
@@ -2036,5 +2117,5 @@
       "nameZh": "精神密室"
     }
   ],
-  "lastUpdated": "2026-03-19"
+  "lastUpdated": "2026-12-18"
 }
