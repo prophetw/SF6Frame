@@ -3582,6 +3582,22 @@ function formatTolerance(val: number | undefined): string {
 function formatFrameDelta(val: number): string {
   return `${val >= 0 ? '+' : ''}${val}F`;
 }
+
+function getPrefixColorClass(prefix: string | undefined): string {
+  if (!prefix) return '';
+  if (prefix.includes('退构') || prefix.includes('2PP~8')) return 'prefix-stance-exit';
+  if (prefix.includes('进构(2PP)')) return 'prefix-stance-enter';
+  if (prefix.includes('构前垫步') || prefix.includes('构后垫步') || prefix.includes('2PP~')) return 'prefix-stance';
+  return '';
+}
+
+function getOkiTagColorClass(tag: string): string {
+  if (tag === '退构') return 'oki-tag-pill tag-stance-exit';
+  if (tag === '构模式') return 'oki-tag-pill tag-stance';
+  if (tag === '裸进构') return 'oki-tag-pill tag-stance-enter';
+  if (tag === '留构') return 'oki-tag-pill tag-stance-stay';
+  return '';
+}
 </script>
 
 <template>
@@ -4228,14 +4244,14 @@ function formatFrameDelta(val: number): string {
             <span v-if="result.isTrade" class="trade-badge">相杀</span>
             <span v-if="result.isWhiffAdvantage" class="tag-badge">空挥</span>
             <span v-if="result.isBaitOnly" class="tag-badge bait-tag">骗招</span>
-              <span v-if="result.prefix" class="combo-prefix">{{ result.prefix }}</span>
+              <span v-if="result.prefix" :class="['combo-prefix', getPrefixColorClass(result.prefix)]">{{ result.prefix }}</span>
               <span v-if="result.prefix">+</span>
               <span>{{ getMoveDisplayName(result.move) }}</span>
               <span class="move-input">{{ result.move.input }}</span>
               </div>
               <div v-if="result.isChainCancel || result.tags?.length" class="oki-combo-secondary">
                 <span v-if="result.isChainCancel">连锁取消</span>
-                <span v-for="tag in result.tags" :key="tag">{{ tag }}</span>
+                <span v-for="tag in result.tags" :key="tag" :class="getOkiTagColorClass(tag)">{{ tag }}</span>
               </div>
             </div>
             <span class="oki-hit-timing">
@@ -4569,14 +4585,14 @@ function formatFrameDelta(val: number): string {
                 <span v-if="result.isTrade" class="badge-mini trade">相杀</span>
                 <span v-if="result.isWhiffAdvantage" class="badge-mini">空挥</span>
                 <span v-if="result.isBaitOnly" class="badge-mini bait-tag">骗招</span>
-                <span v-if="result.prefix" class="mob-prefix">{{ result.prefix }}</span>
+                <span v-if="result.prefix" :class="['mob-prefix', getPrefixColorClass(result.prefix)]">{{ result.prefix }}</span>
                 <span v-if="result.prefix" class="mob-plus">+</span>
                 <span class="mob-move-name">{{ getMoveDisplayName(result.move) }}</span>
                 <span class="mob-move-input">({{ result.move.input }})</span>
                 </div>
                 <div v-if="result.isChainCancel || result.tags?.length" class="oki-combo-secondary">
                   <span v-if="result.isChainCancel">连锁取消</span>
-                  <span v-for="tag in result.tags" :key="tag">{{ tag }}</span>
+                  <span v-for="tag in result.tags" :key="tag" :class="getOkiTagColorClass(tag)">{{ tag }}</span>
                 </div>
               </div>
               <span class="mob-expand-chevron" :class="{ rotated: selectedResultKey === result.key }">▼</span>
@@ -4901,7 +4917,7 @@ function formatFrameDelta(val: number): string {
             :class="['result-row-auto', 'throw-row', { expanded: selectedThrowResultKey === result.key }]"
             @click="toggleThrowResultDetail(result.key)">
             <div class="result-combo">
-              <span v-if="result.prefix" class="combo-prefix">{{ result.prefix }}</span>
+              <span v-if="result.prefix" :class="['combo-prefix', getPrefixColorClass(result.prefix)]">{{ result.prefix }}</span>
               <span v-if="result.prefix">+</span>
               <span v-if="result.fillerName !== '直接投'">{{ result.fillerName }}</span>
               <span v-if="result.filler && result.fillerName !== '直接投'" class="move-input">({{ result.filler.input }})</span>
@@ -5010,7 +5026,7 @@ function formatFrameDelta(val: number): string {
           >
             <div class="card-header">
               <div class="card-combo-title">
-                <span v-if="result.prefix" class="mob-prefix">{{ result.prefix }}</span>
+                <span v-if="result.prefix" :class="['mob-prefix', getPrefixColorClass(result.prefix)]">{{ result.prefix }}</span>
                 <span v-if="result.prefix" class="mob-plus">+</span>
                 <span v-if="result.fillerName !== '直接投'" class="mob-move-name">{{ result.fillerName }}</span>
                 <span v-if="result.filler && result.fillerName !== '直接投'" class="mob-move-input">({{ result.filler.input }})</span>
@@ -9546,5 +9562,65 @@ function formatFrameDelta(val: number): string {
 .alex-context-entry {
   font-size: var(--font-size-xs);
   color: var(--color-text-secondary);
+}
+
+/* Stance-differentiated prefix & tag color coding */
+.combo-prefix.prefix-stance,
+.mob-prefix.prefix-stance {
+  background: rgba(245, 158, 11, 0.18);
+  color: #fbbf24;
+  border: 1px solid rgba(245, 158, 11, 0.42);
+}
+
+.combo-prefix.prefix-stance-exit,
+.mob-prefix.prefix-stance-exit {
+  background: rgba(244, 63, 94, 0.18);
+  color: #fb7185;
+  border: 1px solid rgba(244, 63, 94, 0.45);
+}
+
+.combo-prefix.prefix-stance-enter,
+.mob-prefix.prefix-stance-enter {
+  background: rgba(20, 184, 166, 0.18);
+  color: #2dd4bf;
+  border: 1px solid rgba(20, 184, 166, 0.42);
+}
+
+.oki-combo-secondary {
+  align-items: center;
+}
+
+.oki-tag-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 5px;
+  border-radius: 3px;
+  font-size: 11px;
+  line-height: 1.45;
+  font-weight: 500;
+}
+
+.oki-tag-pill.tag-stance {
+  color: #fcd34d;
+  background: rgba(245, 158, 11, 0.14);
+  border: 1px solid rgba(245, 158, 11, 0.34);
+}
+
+.oki-tag-pill.tag-stance-exit {
+  color: #fda4af;
+  background: rgba(244, 63, 94, 0.15);
+  border: 1px solid rgba(244, 63, 94, 0.36);
+}
+
+.oki-tag-pill.tag-stance-enter {
+  color: #5eead4;
+  background: rgba(20, 184, 166, 0.14);
+  border: 1px solid rgba(20, 184, 166, 0.34);
+}
+
+.oki-tag-pill.tag-stance-stay {
+  color: #fdba74;
+  background: rgba(249, 115, 22, 0.14);
+  border: 1px solid rgba(249, 115, 22, 0.35);
 }
 </style>
