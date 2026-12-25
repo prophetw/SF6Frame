@@ -55,6 +55,22 @@ import {
   isRyuHadokenOkiMove,
   type RyuHadokenOkiGuardCalculation,
 } from '../utils/projectileOki';
+import {
+  ALEX_PROWLER_BACKDASH_FRAMES,
+  ALEX_PROWLER_DASH_FRAMES,
+  ALEX_PROWLER_ENTRY_FRAMES,
+  ALEX_PROWLER_EXIT_FRAMES,
+  ALEX_PROWLER_EXIT_FROM_RAW_FRAMES,
+  buildAlexStancePrefixes,
+  doesAlexStanceMoveStayInStance,
+  getAlexStanceEntryGuide,
+  getAlexStanceFollowUpMoves,
+  getAlexStanceNormalThrow,
+  isAlexStanceAdvancingMove,
+  isAlexStanceFollowUpInput,
+  isAlexStanceThrowMove,
+  resolveAlexDashCancelOptions,
+} from '../utils/alexStanceOki';
 import { getMoveDisplayName } from '../i18n';
 
 const route = useRoute();
@@ -122,6 +138,18 @@ const newPreferredMoveNote = ref('');
 const onlyShowPreferred = ref(false);
 const onlyShowSafeBait = ref(false);
 const excludeCornerResults = ref(false);
+const isAlexAttacker = computed(() => attackerCharId.value === 'alex');
+const inProwlerStance = ref(false);
+const alexStanceMoves = computed<Move[]>(() => {
+  if (!isAlexAttacker.value || !attackerFrameData.value) return [];
+  return getAlexStanceFollowUpMoves(attackerFrameData.value.moves);
+});
+const alexStanceEntryGuide = computed(() => {
+  if (!isAlexAttacker.value || !attackerFrameData.value) return [];
+  return getAlexStanceEntryGuide(attackerFrameData.value.moves);
+});
+const alexCancelEntries = computed(() => alexStanceEntryGuide.value.filter(item => item.category === 'cancel'));
+const alexStayEntries = computed(() => alexStanceEntryGuide.value.filter(item => item.category === 'stay'));
 const loopPosition = ref<OkiLoopPosition>('corner');
 const loopModes = ref<Record<OkiLoopPosition, OkiLoopMode>>({ corner: 'unrestricted', midscreen: 'unrestricted' });
 const loopMode = computed({
@@ -297,11 +325,17 @@ function getFilteredMovesForDropdown(query: string) {
   if (!query) return [];
   const q = query.toLowerCase();
   
-  const moves = attackerFrameData.value?.moves.filter(m => {
+  const sourceMoves = [
+    ...(attackerFrameData.value?.moves ?? []),
+    ...alexStanceMoves.value.filter(
+      stanceMove => !(attackerFrameData.value?.moves ?? []).some(m => m.input === stanceMove.input)
+    ),
+  ];
+  const moves = sourceMoves.filter(m => {
     return (m.input || '').toLowerCase().includes(q) || 
            (m.name || '').toLowerCase().includes(q) || 
            (m.nameZh || '').toLowerCase().includes(q);
-  }) || [];
+  });
   
   const results = moves.map(m => ({
     name: m.name,
@@ -630,10 +664,11 @@ const defenderMoves = computed<Move[]>(() => {
 // Filtered moves for search (Attacker)
 const filteredMoves = computed<Move[]>(() => {
   if (!attackerFrameData.value) return [];
+  const pool = isAlexAttacker.value ? [...allMoves.value, ...alexStanceMoves.value] : allMoves.value;
   const queryRaw = moveSearchQuery.value.trim();
   const queryLower = queryRaw.toLowerCase();
-  if (!queryRaw) return allMoves.value.slice(0, 15);
-  return allMoves.value.filter((m: Move) =>
+  if (!queryRaw) return pool.slice(0, 15);
+  return pool.filter((m: Move) =>
     m.name.toLowerCase().includes(queryLower) ||
     (m.nameZh && m.nameZh.includes(queryRaw)) ||
     m.input.toLowerCase().includes(queryLower)
@@ -945,6 +980,8 @@ interface ExtendedOkiResult {
   chainCancelMoveInputs?: string[];    // sequence of move inputs e.g. ["2LP","5LP","2LP"]
   chainCancelStepFrames?: number[];    // per-step frame contributions [totalFirst, ...offsets]
   isPreferred?: boolean;
+  staysInStance?: boolean;
+  manualTiming?: boolean;
 }
 
 function parseFrameAdvantage(adv: string | number | undefined): number | null {
@@ -1121,99 +1158,126 @@ const allOkiResults = computed<ExtendedOkiResult[]>(() => {
   });
 
   // Default prefixes (Dashes)
-  const prefixes: { name: string; frames: number; input?: string; notation?: string; isCorner?: boolean; isForwardDash?: boolean }[] = [
-    { name: '', frames: 0, isCorner: false },
-    { name: '前冲', frames: stats.value.forwardDash, isForwardDash: true },
-    { name: '前冲x2', frames: stats.value.forwardDash * 2, isForwardDash: true },
-  ];
+  type OkiPrefix = {
+    name: string;
+    frames: number;
+    input?: string;
+    notation?: string;
+    isCorner?: boolean;
+    isForwardDash?: boolean;
+    hasApproach?: boolean;
+    tags?: string[];
+    manualTiming?: boolean;
+    _isChainCancel?: boolean;
+    _chainCancelSteps?: number;
+    _chainCancelOffset?: number;
+    _chainCancelMoveTotalFrames?: number;
+    _chainCancelMoveInputs?: string[];
+    _chainCancelStepFrames?: number[];
+    _chainCancelSeq?: string;
+    _chainCancelMoveName?: string;
+  };
 
-  if (attackerCharId.value === 'ken') {
-    prefixes.push({ name: 'KK~LK', frames: 27, input: 'KK~LK', isCorner: false });
-    if (stats.value.forwardDash + 27 < effectiveKnockdownAdv.value) {
-      prefixes.push({ name: '前冲 + KK~LK', frames: stats.value.forwardDash + 27, input: 'KK~LK', isCorner: false });
+  const alexInStance = isAlexAttacker.value && inProwlerStance.value;
+  const alexStancePrefixes = isAlexAttacker.value
+    ? buildAlexStancePrefixes({
+        inStance: alexInStance,
+        knockdownAdv: effectiveKnockdownAdv.value,
+        forwardDash: stats.value.forwardDash,
+        stanceMoves: alexStanceMoves.value,
+        normalFrameKills: validFrameKills,
+      })
+    : [];
+
+  const prefixes: OkiPrefix[] = alexInStance
+    ? alexStancePrefixes
+        .filter(p => p.resultMode === 'normal')
+        .map(p => ({
+          name: p.name,
+          frames: p.frames,
+          input: p.input,
+          notation: p.notation,
+          isCorner: p.isCorner,
+          isForwardDash: p.isForwardDash,
+          hasApproach: p.hasApproach,
+          tags: p.tags,
+        }))
+    : [
+        { name: '', frames: 0, isCorner: false },
+        { name: '前冲', frames: stats.value.forwardDash, isForwardDash: true },
+        { name: '前冲x2', frames: stats.value.forwardDash * 2, isForwardDash: true },
+      ];
+
+  if (!alexInStance) {
+    if (attackerCharId.value === 'ken') {
+      prefixes.push({ name: 'KK~LK', frames: 27, input: 'KK~LK', isCorner: false });
+      if (stats.value.forwardDash + 27 < effectiveKnockdownAdv.value) {
+        prefixes.push({ name: '前冲 + KK~LK', frames: stats.value.forwardDash + 27, input: 'KK~LK', isCorner: false });
+      }
     }
-  }
 
-  // Add Frame Kill Moves (Single Move)
-  for (const kill of validFrameKills) {
-    const total = getMoveTotalFrames(kill);
-    prefixes.push({
-      name: kill.name,
-      frames: total,
-      input: kill.input,
-      notation: kill.input,
-      isCorner: true
-    });
-
-    // Add Dash + Move (Common setup)
-    const dashTotal = stats.value.forwardDash + total;
-    if (dashTotal < effectiveKnockdownAdv.value) {
+    // Add Frame Kill Moves (Single Move)
+    for (const kill of validFrameKills) {
+      const total = getMoveTotalFrames(kill);
       prefixes.push({
-        name: `前冲 + ${kill.name}`,
-        frames: dashTotal,
+        name: kill.name,
+        frames: total,
         input: kill.input,
-        notation: `前冲 + ${kill.input || kill.name}`,
+        notation: kill.input,
         isCorner: true
       });
-    }
-  }
 
-  // --- Chain Cancel Prefixes ---
-  // Chain Cancel requires ≥2 chained moves (e.g. 5LP → 5LP).
-  // Frame accounting:
-  //   First move: totalFrames = startup + active - 1 + recovery
-  //   Each additional step: chainOffset = active + recovery - 1  (LP moves)
-  //                            chainOffset = active + recovery      (LK moves, no -1)
-  //
-  // Ryu examples:
-  //   5LP (total=13, offset=3+6=9):    ×2=22  ×3=31
-  //   2LP (total=14, offset=2+8=10):   ×2=24  ×3=34
-  //   2LK (total=16, offset=2+10=12):  ×2=28  ×3=40  (LK uses full recovery)
-  const chainCancelMoves = allMoves.value.filter(m => {
-    if (!m.cancels) return false;
-    return m.cancels.some(c => c.toUpperCase() === 'CHAIN' || c.toUpperCase() === 'CHN');
-  });
-
-  for (const chainMove of chainCancelMoves) {
-    const tf = getMoveTotalFrames(chainMove);
-    const active = parseActiveWindowFrames(chainMove.active);
-    const recovery = parseTotalRecoveryFrames(chainMove.recovery);
-    // LK moves use full recovery in chain cancel (no -1 truncation)
-    const isLK = (chainMove.input || '').toUpperCase().includes('LK');
-    const chainOffset = active + Math.max(0, isLK ? recovery : recovery - 1);
-    if (tf <= 0 || chainOffset <= 0) continue;
-
-    for (let steps = 2; steps <= 3; steps++) {
-      const prefixFrames = tf + (steps - 1) * chainOffset;
-      if (prefixFrames >= effectiveKnockdownAdv.value) continue;
-      const seqLabel = `${chainMove.input}×${steps} (Chain Cancel)`;
-      const notation = `${chainMove.input}×${steps}（连锁取消）`;
-      const moveInputs = Array(steps).fill(chainMove.input) as string[];
-      const stepFrames = [tf, ...Array(steps - 1).fill(chainOffset)] as number[];
-
-      prefixes.push({
-        name: seqLabel,
-        frames: prefixFrames,
-        input: chainMove.input,
-        notation,
-        isCorner: false,
-        _isChainCancel: true,
-        _chainCancelSteps: steps,
-        _chainCancelOffset: chainOffset,
-        _chainCancelMoveTotalFrames: tf,
-        _chainCancelMoveInputs: moveInputs,
-        _chainCancelStepFrames: stepFrames,
-        _chainCancelSeq: seqLabel,
-        _chainCancelMoveName: chainMove.input,
-      } as any);
-
-      const dashTotal = stats.value.forwardDash + prefixFrames;
+      // Add Dash + Move (Common setup)
+      const dashTotal = stats.value.forwardDash + total;
       if (dashTotal < effectiveKnockdownAdv.value) {
         prefixes.push({
-          name: `前冲 + ${seqLabel}`,
+          name: `前冲 + ${kill.name}`,
           frames: dashTotal,
+          input: kill.input,
+          notation: `前冲 + ${kill.input || kill.name}`,
+          isCorner: true
+        });
+      }
+    }
+
+    // --- Chain Cancel Prefixes ---
+    // Chain Cancel requires ≥2 chained moves (e.g. 5LP → 5LP).
+    // Frame accounting:
+    //   First move: totalFrames = startup + active - 1 + recovery
+    //   Each additional step: chainOffset = active + recovery - 1  (LP moves)
+    //                            chainOffset = active + recovery      (LK moves, no -1)
+    //
+    // Ryu examples:
+    //   5LP (total=13, offset=3+6=9):    ×2=22  ×3=31
+    //   2LP (total=14, offset=2+8=10):   ×2=24  ×3=34
+    //   2LK (total=16, offset=2+10=12):  ×2=28  ×3=40  (LK uses full recovery)
+    const chainCancelMoves = allMoves.value.filter(m => {
+      if (!m.cancels) return false;
+      return m.cancels.some(c => c.toUpperCase() === 'CHAIN' || c.toUpperCase() === 'CHN');
+    });
+
+    for (const chainMove of chainCancelMoves) {
+      const tf = getMoveTotalFrames(chainMove);
+      const active = parseActiveWindowFrames(chainMove.active);
+      const recovery = parseTotalRecoveryFrames(chainMove.recovery);
+      // LK moves use full recovery in chain cancel (no -1 truncation)
+      const isLK = (chainMove.input || '').toUpperCase().includes('LK');
+      const chainOffset = active + Math.max(0, isLK ? recovery : recovery - 1);
+      if (tf <= 0 || chainOffset <= 0) continue;
+
+      for (let steps = 2; steps <= 3; steps++) {
+        const prefixFrames = tf + (steps - 1) * chainOffset;
+        if (prefixFrames >= effectiveKnockdownAdv.value) continue;
+        const seqLabel = `${chainMove.input}×${steps} (Chain Cancel)`;
+        const notation = `${chainMove.input}×${steps}（连锁取消）`;
+        const moveInputs = Array(steps).fill(chainMove.input) as string[];
+        const stepFrames = [tf, ...Array(steps - 1).fill(chainOffset)] as number[];
+
+        prefixes.push({
+          name: seqLabel,
+          frames: prefixFrames,
           input: chainMove.input,
-          notation: `前冲 + ${notation}`,
+          notation,
           isCorner: false,
           _isChainCancel: true,
           _chainCancelSteps: steps,
@@ -1223,200 +1287,237 @@ const allOkiResults = computed<ExtendedOkiResult[]>(() => {
           _chainCancelStepFrames: stepFrames,
           _chainCancelSeq: seqLabel,
           _chainCancelMoveName: chainMove.input,
-        } as any);
+        });
+
+        const dashTotal = stats.value.forwardDash + prefixFrames;
+        if (dashTotal < effectiveKnockdownAdv.value) {
+          prefixes.push({
+            name: `前冲 + ${seqLabel}`,
+            frames: dashTotal,
+            input: chainMove.input,
+            notation: `前冲 + ${notation}`,
+            isCorner: false,
+            _isChainCancel: true,
+            _chainCancelSteps: steps,
+            _chainCancelOffset: chainOffset,
+            _chainCancelMoveTotalFrames: tf,
+            _chainCancelMoveInputs: moveInputs,
+            _chainCancelStepFrames: stepFrames,
+            _chainCancelSeq: seqLabel,
+            _chainCancelMoveName: chainMove.input,
+          });
+        }
       }
+    }
+  }
+
+  function evaluateMoveWithPrefix(prefix: OkiPrefix, move: Move, isStanceFollowUp = false) {
+    if (!isStanceFollowUp && isComboSequenceMove(move)) return;
+    if (attackerCharId.value === 'alex' && move.input === '2PP') return;
+    if (prefix._isChainCancel && isChainCancelableMove(move)) return;
+    const startup = parseStartup(move.startup);
+    const activeInfo = parseActiveSegments(move.active);
+    const activeHasGap = activeInfo.gaps.length > 0;
+    const activeHasMultipleSegments = activeInfo.segments.length > 1;
+    const activeHitTotal = parseTotalActiveFrames(move.active);
+    const activeDisplayStartOffset = activeHasGap ? activeInfo.lastSegmentStartOffset : 0;
+    const activeDisplayLength = activeHasGap ? activeInfo.lastSegmentLength : activeHitTotal;
+    const meatyStartOffset = activeHasMultipleSegments ? activeInfo.lastSegmentStartOffset : 0;
+    const meatyLength = activeHasMultipleSegments ? activeInfo.lastSegmentLength : activeHitTotal;
+    if (startup <= 0) return;
+
+    const normalOurStart = prefix.frames + startup + activeDisplayStartOffset;
+    const normalOurEnd = normalOurStart + activeDisplayLength - 1;
+    const isRyuHadoken = isRyuHadokenOkiMove(attackerCharId.value, move);
+    const projectileOkiCandidate = calculateRyuHadokenCornerOkiGuardAdvantage({
+      characterId: attackerCharId.value,
+      move,
+      blockFrameFromInput: oppWindowStart - prefix.frames,
+    });
+    const projectileOki = projectileOkiCandidate && projectileOkiCandidate.contactDelayAfterStartup >= 0
+      ? projectileOkiCandidate
+      : null;
+    if (isRyuHadoken && !projectileOki) return;
+    const ourStart = projectileOki ? oppWindowStart : normalOurStart;
+    const ourEnd = projectileOki ? oppWindowStart : normalOurEnd;
+    const safePressureRange = getSafePressureWakeupRange({
+      activeStart: ourStart,
+      activeEnd: ourEnd,
+      opponentStartup: normalizedOpponentReversalStartup.value,
+      projectileContactRange: projectileOki?.contactWindow ? {
+        start: prefix.frames + Math.max(projectileOki.startup, projectileOki.contactWindow.minBlockFrameFromInput),
+        end: prefix.frames + projectileOki.contactWindow.maxBlockFrameFromInput,
+      } : undefined,
+    });
+
+    const overlapsPreActive =
+      hasPreActiveWindow && ourEnd >= oppWindowStart && ourStart <= oppWindowEnd;
+    const overlapsOppFirst = ourStart <= oppFirst && ourEnd >= oppFirst;
+
+    const isSuccessMatch = overlapsPreActive;
+    const isTradeMatch = overlapsOppFirst && !overlapsPreActive;
+    const toleranceFrames = isSuccessMatch ? Math.max(0, oppWindowEnd - ourStart) : undefined;
+    const recoveryTiming = projectileOki
+      ? getBodyTotalRecoveryTiming(prefix.frames, projectileOki.totalFrames)
+      : getMoveRecoveryTiming(prefix.frames, move, startup);
+    const staysInStance = isStanceFollowUp && doesAlexStanceMoveStayInStance(move);
+    const blockRecoverFrame = staysInStance
+      ? recoveryTiming.recoverFrame + ALEX_PROWLER_EXIT_FRAMES
+      : recoveryTiming.recoverFrame;
+    const safeAgainstWakeupDriveReversal = staysInStance
+      ? canBlockWakeupDriveReversal({
+          recoverFrame: blockRecoverFrame,
+          opponentWakeupFrame: opponentWakeupFrame.value,
+        })
+      : recoveryTiming.safeAgainstWakeupDriveReversal;
+    const driveReversalSafetyMargin = wakeupDriveReversalImpactFrame.value - blockRecoverFrame;
+    const moveBodyTotal = projectileOki?.totalFrames
+      ?? (staysInStance
+        ? (() => {
+            const base = calculateUnifiedMoveTotalFrames(move);
+            return base !== null ? base + ALEX_PROWLER_EXIT_FRAMES : undefined;
+          })()
+        : undefined);
+    const whiffAdvantage = !projectileOki && normalOurEnd < oppWindowStart
+      ? oppWindowStart - recoveryTiming.recoverFrame
+      : undefined;
+    const isWhiffAdvantageMatch = whiffAdvantage !== undefined
+      && whiffAdvantage >= WHIFF_ADVANTAGE_MIN
+      && whiffAdvantage <= WHIFF_ADVANTAGE_MAX;
+
+    if (isSuccessMatch || isTradeMatch || isWhiffAdvantageMatch) {
+      const isWhiffAdvantage = isWhiffAdvantageMatch;
+      const meatyStartFrame = projectileOki
+        ? prefix.frames + projectileOki.startup
+        : prefix.frames + startup + meatyStartOffset;
+      const effectiveHitFrame = projectileOki
+        ? oppWindowStart
+        : Math.max(meatyStartFrame, oppWindowStart);
+      const canApplyMeaty = !move.noMeaty;
+      const meatyBonus = isWhiffAdvantage
+        ? 0
+        : projectileOki
+        ? projectileOki.contactDelayAfterStartup
+        : canApplyMeaty ? (effectiveHitFrame - meatyStartFrame) : 0;
+
+      let calcBlock: number | string | undefined;
+      let calcHit: number | string | undefined;
+      let tradeAdv: number | undefined;
+      let tradeDet: string | undefined;
+      let tradeExpl = '';
+
+      if (!isWhiffAdvantage) {
+        const baseBlock = parseFrameAdvantage(move.onBlock);
+        if (projectileOki) {
+          calcBlock = projectileOki.guardAdvantage;
+        } else if (baseBlock !== null) {
+          calcBlock = baseBlock + meatyBonus;
+        } else {
+          calcBlock = move.onBlock;
+        }
+
+        const baseHit = parseFrameAdvantage(move.onHit);
+        if (baseHit !== null) {
+          const chBonus = (isSuccessMatch) ? 2 : 0;
+          calcHit = baseHit + meatyBonus + chBonus;
+        } else {
+          calcHit = move.onHit;
+        }
+      }
+
+      if (isTradeMatch) {
+        if (selectedDefenderMove.value && move.raw && selectedDefenderMove.value.raw) {
+          const adv = calculateTradeAdvantage(move.raw, selectedDefenderMove.value.raw);
+          tradeAdv = adv;
+          tradeDet = `${adv > 0 ? '+' : ''}${adv}`;
+
+          const effA = getEffectiveHitstun(move.raw);
+          const effB = getEffectiveHitstun(selectedDefenderMove.value.raw);
+
+          const labelA = effA.type === 'blockstun' ? `(Blockstun ${parseHitstun(move.raw.blockstun)} + 2CH)` : `(Hitstun ${parseHitstun(move.raw.hitstun)} + 2CH)`;
+          const labelB = effB.type === 'blockstun' ? `(Blockstun ${parseHitstun(selectedDefenderMove.value.raw.blockstun)} + 2CH)` : `(Hitstun ${parseHitstun(selectedDefenderMove.value.raw.hitstun)} + 2CH)`;
+
+          tradeExpl = `${getMoveDisplayName(move)} ${labelA} - ${getMoveDisplayName(selectedDefenderMove.value)} ${labelB} = ${adv}`;
+        } else {
+          tradeDet = '需选择招式';
+        }
+      }
+
+      const baseKey = buildOkiResultKeyBase({
+        prefixName: prefix.name,
+        prefixFrames: prefix.frames,
+        prefixInput: prefix.input,
+        moveName: move.name,
+        moveInput: move.input,
+        ourActiveStart: ourStart,
+        ourActiveEnd: ourEnd
+      });
+      const key = getUniqueOkiResultKey(baseKey, keyCounts);
+      const extraTags = [
+        ...(prefix.tags ?? []),
+        ...(staysInStance ? ['留构'] : []),
+      ];
+
+      results.push({
+        key,
+        move,
+        prefix: prefix.name,
+        prefixNotation: prefix.notation || prefix.name,
+        prefixInput: prefix.input,
+        prefixFrames: prefix.frames,
+        ourActiveStart: ourStart,
+        ourActiveEnd: ourEnd,
+        safePressureRange,
+        driveImpactGuard: getMoveDriveImpactGuard(move, blockRecoverFrame, !!projectileOki),
+        invincibleGuard: getMoveInvincibleGuard(move, prefix.frames, moveBodyTotal),
+        activeDisplayStartOffset,
+        activeDisplayLength,
+        activeHasGap,
+        activeHasMultipleSegments,
+        activeHitTotal,
+        meatyStartFrame,
+        meatyStartOffset,
+        meatyLength,
+        activeWindowFrames: recoveryTiming.activeWindowFrames,
+        recoveryFrames: recoveryTiming.recoveryFrames,
+        recoverFrame: recoveryTiming.recoverFrame,
+        safeAgainstWakeupDriveReversal,
+        driveReversalSafetyMargin,
+        toleranceFrames,
+        coversOpponent: isSuccessMatch,
+        hasApproach: Boolean(prefix.isForwardDash || prefix.hasApproach || (isStanceFollowUp && isAlexStanceAdvancingMove(move))),
+        isTrade: isTradeMatch,
+        calculatedOnBlock: calcBlock,
+        calculatedOnHit: calcHit,
+        isWhiffAdvantage: isWhiffAdvantage || undefined,
+        whiffAdvantage: isWhiffAdvantage ? whiffAdvantage : undefined,
+        meatyBonus,
+        effectiveHitFrame: isWhiffAdvantage ? undefined : effectiveHitFrame,
+        projectileOki: projectileOki ?? undefined,
+        tradeAdvantage: tradeAdv,
+        tradeDetail: tradeDet,
+        tradeExplanation: tradeExpl,
+        tags: [
+          ...extraTags,
+          ...(prefix.isCorner || projectileOki ? [CORNER_ROUTE_TAG] : []),
+          ...(projectileOki ? ['波动拳公式'] : []),
+        ],
+        isChainCancel: !!prefix._isChainCancel,
+        chainCancelSequence: prefix._chainCancelSeq,
+        chainCancelOffset: prefix._chainCancelOffset,
+        chainCancelSteps: prefix._chainCancelSteps,
+        chainCancelMoveTotalFrames: prefix._chainCancelMoveTotalFrames,
+        chainCancelMoveInputs: prefix._chainCancelMoveInputs,
+        chainCancelStepFrames: prefix._chainCancelStepFrames,
+        staysInStance: staysInStance || undefined,
+        manualTiming: prefix.manualTiming || undefined,
+      });
     }
   }
 
   for (const prefix of prefixes) {
     for (const move of allMoves.value) {
-      if (isComboSequenceMove(move)) continue;
-      // After a chain cancel prefix, skip chain-cancelable oki moves.
-      // Chain cancel prefixes already represent the optimal frame-kill sequence;
-      // pairing them with another chain-cancelable move would double-count startup
-      // (e.g. 2LP×2 + 2LP should just be 2LP×3 which is already a prefix).
-      if ((prefix as any)._isChainCancel && isChainCancelableMove(move)) continue;
-      const startup = parseStartup(move.startup);
-      const activeInfo = parseActiveSegments(move.active);
-      const activeHasGap = activeInfo.gaps.length > 0;
-      const activeHasMultipleSegments = activeInfo.segments.length > 1;
-      const activeHitTotal = parseTotalActiveFrames(move.active);
-      const activeDisplayStartOffset = activeHasGap ? activeInfo.lastSegmentStartOffset : 0;
-      const activeDisplayLength = activeHasGap ? activeInfo.lastSegmentLength : activeHitTotal;
-      const meatyStartOffset = activeHasMultipleSegments ? activeInfo.lastSegmentStartOffset : 0;
-      const meatyLength = activeHasMultipleSegments ? activeInfo.lastSegmentLength : activeHitTotal;
-      if (startup <= 0) continue;
-
-      // Display/overlap window:
-      // - If there is a gap, only show the last segment as the effective window.
-      // - If no gap (e.g. "2,3"), treat as continuous 5F window.
-      const normalOurStart = prefix.frames + startup + activeDisplayStartOffset;
-      const normalOurEnd = normalOurStart + activeDisplayLength - 1;
-      const isRyuHadoken = isRyuHadokenOkiMove(attackerCharId.value, move);
-      const projectileOkiCandidate = calculateRyuHadokenCornerOkiGuardAdvantage({
-        characterId: attackerCharId.value,
-        move,
-        blockFrameFromInput: oppWindowStart - prefix.frames,
-      });
-      const projectileOki = projectileOkiCandidate && projectileOkiCandidate.contactDelayAfterStartup >= 0
-        ? projectileOkiCandidate
-        : null;
-      if (isRyuHadoken && !projectileOki) continue;
-      const ourStart = projectileOki ? oppWindowStart : normalOurStart;
-      const ourEnd = projectileOki ? oppWindowStart : normalOurEnd;
-      const safePressureRange = getSafePressureWakeupRange({
-        activeStart: ourStart,
-        activeEnd: ourEnd,
-        opponentStartup: normalizedOpponentReversalStartup.value,
-        projectileContactRange: projectileOki?.contactWindow ? {
-          start: prefix.frames + Math.max(projectileOki.startup, projectileOki.contactWindow.minBlockFrameFromInput),
-          end: prefix.frames + projectileOki.contactWindow.maxBlockFrameFromInput,
-        } : undefined,
-      });
-
-      // Success: our active window overlaps opponent's vulnerable startup window
-      const overlapsPreActive =
-        hasPreActiveWindow && ourEnd >= oppWindowStart && ourStart <= oppWindowEnd;
-      const overlapsOppFirst = ourStart <= oppFirst && ourEnd >= oppFirst;
-
-      const isSuccessMatch = overlapsPreActive;
-      const isTradeMatch = overlapsOppFirst && !overlapsPreActive;
-      const toleranceFrames = isSuccessMatch ? Math.max(0, oppWindowEnd - ourStart) : undefined;
-      const recoveryTiming = projectileOki
-        ? getBodyTotalRecoveryTiming(prefix.frames, projectileOki.totalFrames)
-        : getMoveRecoveryTiming(prefix.frames, move, startup);
-      const whiffAdvantage = !projectileOki && normalOurEnd < oppWindowStart
-        ? oppWindowStart - recoveryTiming.recoverFrame
-        : undefined;
-      const isWhiffAdvantageMatch = whiffAdvantage !== undefined
-        && whiffAdvantage >= WHIFF_ADVANTAGE_MIN
-        && whiffAdvantage <= WHIFF_ADVANTAGE_MAX;
-
-      if (isSuccessMatch || isTradeMatch || isWhiffAdvantageMatch) {
-        const isWhiffAdvantage = isWhiffAdvantageMatch;
-        // Calculate Meaty Bonus
-        const meatyStartFrame = projectileOki
-          ? prefix.frames + projectileOki.startup
-          : prefix.frames + startup + meatyStartOffset;
-        const effectiveHitFrame = projectileOki
-          ? oppWindowStart
-          : Math.max(meatyStartFrame, oppWindowStart);
-        const canApplyMeaty = !move.noMeaty;
-        const meatyBonus = isWhiffAdvantage
-          ? 0
-          : projectileOki
-          ? projectileOki.contactDelayAfterStartup
-          : canApplyMeaty ? (effectiveHitFrame - meatyStartFrame) : 0;
-
-        let calcBlock: number | string | undefined;
-        let calcHit: number | string | undefined;
-        let tradeAdv: number | undefined;
-        let tradeDet: string | undefined;
-        let tradeExpl = '';
-
-        if (!isWhiffAdvantage) {
-          const baseBlock = parseFrameAdvantage(move.onBlock);
-          if (projectileOki) {
-            calcBlock = projectileOki.guardAdvantage;
-          } else if (baseBlock !== null) {
-            calcBlock = baseBlock + meatyBonus;
-          } else {
-            calcBlock = move.onBlock;
-          }
-
-          const baseHit = parseFrameAdvantage(move.onHit);
-          if (baseHit !== null) {
-            // User requested: "Successful pressure is basically Counter Hit".
-            // So we add 2 frames for Counter Hit (since SF6 usually gives +2 for CH).
-            const chBonus = (isSuccessMatch) ? 2 : 0;
-            calcHit = baseHit + meatyBonus + chBonus;
-          } else {
-            calcHit = move.onHit;
-          }
-        }
-
-        // Calculate Trade Advantage
-        if (isTradeMatch) {
-          if (selectedDefenderMove.value && move.raw && selectedDefenderMove.value.raw) {
-            const adv = calculateTradeAdvantage(move.raw, selectedDefenderMove.value.raw);
-            tradeAdv = adv;
-            tradeDet = `${adv > 0 ? '+' : ''}${adv}`;
-
-            const effA = getEffectiveHitstun(move.raw);
-            const effB = getEffectiveHitstun(selectedDefenderMove.value.raw);
-
-            const labelA = effA.type === 'blockstun' ? `(Blockstun ${parseHitstun(move.raw.blockstun)} + 2CH)` : `(Hitstun ${parseHitstun(move.raw.hitstun)} + 2CH)`;
-            const labelB = effB.type === 'blockstun' ? `(Blockstun ${parseHitstun(selectedDefenderMove.value.raw.blockstun)} + 2CH)` : `(Hitstun ${parseHitstun(selectedDefenderMove.value.raw.hitstun)} + 2CH)`;
-
-            tradeExpl = `${getMoveDisplayName(move)} ${labelA} - ${getMoveDisplayName(selectedDefenderMove.value)} ${labelB} = ${adv}`;
-          } else {
-            tradeDet = '需选择招式';
-          }
-        }
-
-        const baseKey = buildOkiResultKeyBase({
-          prefixName: prefix.name,
-          prefixFrames: prefix.frames,
-          prefixInput: prefix.input,
-          moveName: move.name,
-          moveInput: move.input,
-          ourActiveStart: ourStart,
-          ourActiveEnd: ourEnd
-        });
-        const key = getUniqueOkiResultKey(baseKey, keyCounts);
-
-        results.push({
-          key,
-          move,
-          prefix: prefix.name,
-          prefixNotation: prefix.notation || prefix.name,
-          prefixInput: prefix.input,
-          prefixFrames: prefix.frames,
-          ourActiveStart: ourStart,
-          ourActiveEnd: ourEnd,
-          safePressureRange,
-          driveImpactGuard: getMoveDriveImpactGuard(move, recoveryTiming.recoverFrame, !!projectileOki),
-          invincibleGuard: getMoveInvincibleGuard(move, prefix.frames, projectileOki?.totalFrames),
-          activeDisplayStartOffset,
-          activeDisplayLength,
-          activeHasGap,
-          activeHasMultipleSegments,
-          activeHitTotal,
-          meatyStartFrame,
-          meatyStartOffset,
-          meatyLength,
-          activeWindowFrames: recoveryTiming.activeWindowFrames,
-          recoveryFrames: recoveryTiming.recoveryFrames,
-          recoverFrame: recoveryTiming.recoverFrame,
-          safeAgainstWakeupDriveReversal: recoveryTiming.safeAgainstWakeupDriveReversal,
-          driveReversalSafetyMargin: recoveryTiming.driveReversalSafetyMargin,
-          toleranceFrames,
-          coversOpponent: isSuccessMatch,
-          hasApproach: prefix.isForwardDash,
-          isTrade: isTradeMatch,
-          calculatedOnBlock: calcBlock,
-          calculatedOnHit: calcHit,
-          isWhiffAdvantage: isWhiffAdvantage || undefined,
-          whiffAdvantage: isWhiffAdvantage ? whiffAdvantage : undefined,
-          meatyBonus,
-          effectiveHitFrame: isWhiffAdvantage ? undefined : effectiveHitFrame,
-          projectileOki: projectileOki ?? undefined,
-          tradeAdvantage: tradeAdv,
-          tradeDetail: tradeDet,
-          tradeExplanation: tradeExpl,
-          tags: [
-            ...(prefix.isCorner || projectileOki ? [CORNER_ROUTE_TAG] : []),
-            ...(projectileOki ? ['波动拳公式'] : []),
-          ],
-          isChainCancel: !!(prefix as any)._isChainCancel,
-          chainCancelSequence: (prefix as any)._chainCancelSeq,
-          chainCancelOffset: (prefix as any)._chainCancelOffset,
-          chainCancelSteps: (prefix as any)._chainCancelSteps,
-          chainCancelMoveTotalFrames: (prefix as any)._chainCancelMoveTotalFrames,
-          chainCancelMoveInputs: (prefix as any)._chainCancelMoveInputs,
-          chainCancelStepFrames: (prefix as any)._chainCancelStepFrames,
-        });
-      }
+      evaluateMoveWithPrefix(prefix, move, false);
     }
 
     for (const move of driveRushFollowUpMoves.value) {
@@ -1556,7 +1657,7 @@ const allOkiResults = computed<ExtendedOkiResult[]>(() => {
           driveReversalSafetyMargin: recoveryTiming.driveReversalSafetyMargin,
           toleranceFrames,
           coversOpponent: isSuccessMatch,
-          hasApproach: !prefix.name || prefix.isForwardDash,
+          hasApproach: !prefix.name || prefix.isForwardDash || prefix.hasApproach || prefix.input === '2PP~8',
           isTrade: isTradeMatch,
           calculatedOnBlock: calcBlock,
           calculatedOnHit: calcHit,
@@ -1567,7 +1668,10 @@ const allOkiResults = computed<ExtendedOkiResult[]>(() => {
           tradeAdvantage: tradeAdv,
           tradeDetail: tradeDet,
           tradeExplanation: tradeExpl,
-          tags: prefix.isCorner ? [CORNER_ROUTE_TAG] : [],
+          tags: [
+            ...(prefix.tags ?? []),
+            ...(prefix.isCorner ? [CORNER_ROUTE_TAG] : []),
+          ],
           isDriveRush: true,
           driveRushStartFrame: prefix.frames,
           driveRushAttackStartFrame: timing.attackStartFrame,
@@ -1576,6 +1680,69 @@ const allOkiResults = computed<ExtendedOkiResult[]>(() => {
           sourcePrefixName: prefix.name,
           sourcePrefixFrames: prefix.frames,
         });
+      }
+    }
+  }
+
+  // Evaluate Alex Prowler Stance routes (both in-stance and raw 2PP entry from regular knockdowns).
+  if (isAlexAttacker.value && alexStanceMoves.value.length > 0) {
+    for (const stancePrefix of alexStancePrefixes) {
+      if (stancePrefix.resultMode !== 'stance') continue;
+
+      for (const move of alexStanceMoves.value) {
+        if (stancePrefix.dashCancelBaseFrames !== undefined) {
+          const startup = parseStartup(move.startup);
+          if (startup <= 0) continue;
+          const activeInfo = parseActiveSegments(move.active);
+          const activeHasGap = activeInfo.gaps.length > 0;
+          const activeHitTotal = parseTotalActiveFrames(move.active);
+          const activeDisplayStartOffset = activeHasGap ? activeInfo.lastSegmentStartOffset : 0;
+          const activeDisplayLength = activeHasGap ? activeInfo.lastSegmentLength : activeHitTotal;
+
+          const cancelOptions = resolveAlexDashCancelOptions({
+            move,
+            baseFrames: stancePrefix.dashCancelBaseFrames,
+            startup,
+            activeDisplayStartOffset,
+            activeDisplayLength,
+            oppWindowStart,
+            oppWindowEnd,
+          });
+
+          for (const option of cancelOptions) {
+            const resolvedPrefix: OkiPrefix = {
+              name: `${stancePrefix.dashCancelBaseLabel}${option.labelSuffix}`,
+              notation: `${stancePrefix.dashCancelBaseNotation}${option.notationSuffix}`,
+              input: stancePrefix.dashCancelBaseInput,
+              frames: stancePrefix.dashCancelBaseFrames + option.dashFrames,
+              isCorner: stancePrefix.isCorner,
+              hasApproach: stancePrefix.hasApproach,
+              tags: stancePrefix.tags,
+              manualTiming: option.manualTiming,
+            };
+            evaluateMoveWithPrefix(resolvedPrefix, move, true);
+          }
+          continue;
+        }
+
+        const resolvedPrefix: OkiPrefix = {
+          name: stancePrefix.name,
+          notation: stancePrefix.notation,
+          input: stancePrefix.input,
+          frames: stancePrefix.frames,
+          isCorner: stancePrefix.isCorner,
+          isForwardDash: stancePrefix.isForwardDash,
+          hasApproach: stancePrefix.hasApproach,
+          tags: stancePrefix.tags,
+          _isChainCancel: stancePrefix.isChainCancel,
+          _chainCancelSteps: stancePrefix.chainCancelSteps,
+          _chainCancelOffset: stancePrefix.chainCancelOffset,
+          _chainCancelMoveTotalFrames: stancePrefix.chainCancelMoveTotalFrames,
+          _chainCancelMoveInputs: stancePrefix.chainCancelMoveInputs,
+          _chainCancelStepFrames: stancePrefix.chainCancelStepFrames,
+          _chainCancelSeq: stancePrefix.chainCancelSequence,
+        };
+        evaluateMoveWithPrefix(resolvedPrefix, move, true);
       }
     }
   }
@@ -1636,21 +1803,27 @@ const loopRecommendations = computed(() => {
   const directDash = mode === 'directDash';
   const wakeupFrame = opponentWakeupFrame.value;
   const exclusions = excludedMoves.value.filter(move => move.characterId === data.character.id);
+  const alexInStance = data.character.id === 'alex' && inProwlerStance.value;
   const candidates = allOkiResults.value.filter(result => !isExcludedOkiResult(result, exclusions)
     && result.move.category !== 'throw' && result.move.category !== 'super'
+    && !isAlexStanceThrowMove(result.move)
     && (!(midscreen || directDash) || result.hasApproach)
     && (!meterless || (!result.isDriveRush && getOkiMoveResources(result.move).length === 0))
     && (!(midscreen || excludeCornerResults.value) || !result.tags?.includes(CORNER_ROUTE_TAG)));
   const normalThrow = getOkiNormalThrow(data.moves);
-  const normalThrowStartup = normalThrow ? parseStartup(normalThrow.startup) : 0;
-  const normalThrowActive = parseKnownActiveWindowFrames(normalThrow?.active) ?? 0;
-  const earliestThrowInput = earliestThrowableFrame.value - normalThrowActive + 1 - normalThrowStartup;
-  function getThrowSetup(prefix: string, prefixFrames: number): string | undefined {
-    if (!normalThrow || normalThrowStartup <= 0 || normalThrowActive <= 0) return;
-    const throwDelay = Math.max(0, earliestThrowInput - prefixFrames);
-    const throwFrame = prefixFrames + throwDelay + normalThrowStartup;
+  const stanceThrow = data.character.id === 'alex' ? getAlexStanceNormalThrow(data.moves) : undefined;
+  function getThrowSetupForMove(prefix: string, prefixFrames: number, throwMove: Move | undefined): string | undefined {
+    const startup = throwMove ? parseStartup(throwMove.startup) : 0;
+    const active = parseKnownActiveWindowFrames(throwMove?.active) ?? 0;
+    if (!throwMove || startup <= 0 || active <= 0) return;
+    const earliestInput = earliestThrowableFrame.value - active + 1 - startup;
+    const throwDelay = Math.max(0, earliestInput - prefixFrames);
+    const throwFrame = prefixFrames + throwDelay + startup;
     if (throwDelay > (directDash ? 0 : 3) || Math.max(throwFrame, earliestThrowableFrame.value) >= opponentFirstActiveFrame.value) return;
-    return [prefix, throwDelay ? `等 ${throwDelay}F` : '', `投 ${normalThrow.input}`].filter(Boolean).join(' → ');
+    return [prefix, throwDelay ? `等 ${throwDelay}F` : '', `投 ${throwMove.input}`].filter(Boolean).join(' → ');
+  }
+  function getThrowSetup(prefix: string, prefixFrames: number): string | undefined {
+    return getThrowSetupForMove(prefix, prefixFrames, normalThrow);
   }
 
   const strikes: OkiLoopStrike[] = [];
@@ -1659,6 +1832,9 @@ const loopRecommendations = computed(() => {
       ? getOkiLoopTrade(result) : undefined;
     if (!result.coversOpponent && !trade) continue;
 
+    const isStanceStrike = data.character.id === 'alex' && isAlexStanceFollowUpInput(result.move.input);
+    const matchingThrow = isStanceStrike ? stanceThrow : normalThrow;
+
     // Use the strike's prefix for both inputs. A throw cannot use the DR attack cancel frame.
     strikes.push({
       move: result.move,
@@ -1666,20 +1842,24 @@ const loopRecommendations = computed(() => {
       prefixInput: result.prefixInput,
       driveRush: Boolean(result.isDriveRush),
       cornerOnly: Boolean(result.tags?.includes(CORNER_ROUTE_TAG)),
+      manualTiming: result.manualTiming,
       hitFrame: trade?.frame ?? Math.max(wakeupFrame, result.ourActiveStart),
       meatyBonus: result.meatyBonus ?? 0,
       onBlock: parseFrameAdvantage(result.calculatedOnBlock),
       trade,
-      throwSetup: result.coversOpponent && !result.isDriveRush ? getThrowSetup(result.prefixNotation, result.prefixFrames) : undefined,
+      throwSetup: result.coversOpponent && !result.isDriveRush && !result.manualTiming
+        ? getThrowSetupForMove(result.prefixNotation, result.prefixFrames, matchingThrow)
+        : undefined,
+      throwMove: matchingThrow,
     });
   }
 
-  const dashPrefixes = midscreen || directDash ? getAltPrefixes().reverse().filter(prefix =>
+  const dashPrefixes = (!alexInStance && (midscreen || directDash)) ? getAltPrefixes().reverse().filter(prefix =>
     (prefix.name === '前冲' || prefix.name === '前冲x2') && prefix.frames > 0
     && !isExcludedOkiResult({ prefix: prefix.name }, exclusions)) : [];
 
   // Use spare frames after a dash to keep approaching before a simple grounded attack.
-  if (midscreen && mode === 'meterless' && dashPrefixes.length && opponentPreActiveWindowValid.value) {
+  if (!alexInStance && midscreen && mode === 'meterless' && dashPrefixes.length && opponentPreActiveWindowValid.value) {
     const existingMoves = new Set(strikes.filter(strike => !strike.trade).map(strike => strike.move));
     for (const move of allMoves.value) {
       if (existingMoves.has(move) || !isDriveRushAdvantageMove(move) || !/^[1-9][LMH][PK]$/.test(move.input)
@@ -1707,7 +1887,7 @@ const loopRecommendations = computed(() => {
   }
 
   // When the fastest green-rush overhead would whiff early, delay the rush to align it.
-  for (const move of meterless ? [] : driveRushFollowUpMoves.value) {
+  for (const move of (meterless || alexInStance) ? [] : driveRushFollowUpMoves.value) {
     if (!isOkiGroundOverhead(data.character.id, move) || !isDriveRushAdvantageMove(move)
       || isExcludedOkiResult({ move, prefix: '绿冲', isDriveRush: true }, exclusions)
       || !opponentPreActiveWindowValid.value
@@ -1737,31 +1917,63 @@ const loopRecommendations = computed(() => {
     };
   }
 
-  const dashGuard = dashPrefixes.map(prefix => ({
-    prefix,
-    guard: calculateWakeupInvincibleGuard({
-      opponentWakeupFrame: wakeupFrame,
-      invincibleStartup: normalizedInvincibleStartup.value,
-      totalFrames: prefix.frames,
-    }),
-  })).find(({ guard }) => guard.canBlock);
+  let baits: {
+    setup: string;
+    cornerOnly: boolean;
+    timing?: { wakeupLead: number; guardMargin: number };
+    action?: Pick<OkiLoopStrike, 'move' | 'driveRush' | 'prefixInput'>;
+  }[];
 
-  const baits = dashGuard ? [{
-    setup: `${dashGuard.prefix.name} → 按住后防御`,
-    cornerOnly: false,
-    timing: getBaitTiming(dashGuard.guard),
-  }]
-    : (directDash ? [] : candidates).filter(result => result.ourActiveEnd < wakeupFrame
-      && result.invincibleGuard.isRecommendedBait && result.invincibleGuard.canBlock)
-      .sort((a, b) => Number(Boolean(a.tags?.includes(CORNER_ROUTE_TAG))) - Number(Boolean(b.tags?.includes(CORNER_ROUTE_TAG)))
-        || Number(Boolean(a.isDriveRush)) - Number(Boolean(b.isDriveRush))
-        || (b.invincibleGuard.safetyMargin ?? 0) - (a.invincibleGuard.safetyMargin ?? 0))
-      .map(result => ({
-        setup: `${getOkiRouteLabel(result)}（挥空） → 按住后防御`,
-        cornerOnly: Boolean(result.tags?.includes(CORNER_ROUTE_TAG)),
-        timing: getBaitTiming(result.invincibleGuard),
-        action: { move: result.move, driveRush: Boolean(result.isDriveRush), prefixInput: result.prefixInput },
+  if (alexInStance) {
+    // In Prowler Stance Alex cannot block until completing 2PP~8 (25F).
+    const stanceExitCandidates = [
+      ...(midscreen && stats.value
+        ? [{ setup: '2PP~8（退构） → 前冲 → 按住后防御', totalFrames: ALEX_PROWLER_EXIT_FRAMES + stats.value.forwardDash }]
+        : []),
+      { setup: '2PP~8（退构） → 按住后防御', totalFrames: ALEX_PROWLER_EXIT_FRAMES },
+    ];
+    baits = stanceExitCandidates
+      .map(candidate => ({
+        ...candidate,
+        guard: calculateWakeupInvincibleGuard({
+          opponentWakeupFrame: wakeupFrame,
+          invincibleStartup: normalizedInvincibleStartup.value,
+          totalFrames: candidate.totalFrames,
+        }),
+      }))
+      .filter(({ guard }) => guard.canBlock)
+      .map(({ setup, guard }) => ({
+        setup,
+        cornerOnly: false,
+        timing: getBaitTiming(guard),
       }));
+  } else {
+    const dashGuard = dashPrefixes.map(prefix => ({
+      prefix,
+      guard: calculateWakeupInvincibleGuard({
+        opponentWakeupFrame: wakeupFrame,
+        invincibleStartup: normalizedInvincibleStartup.value,
+        totalFrames: prefix.frames,
+      }),
+    })).find(({ guard }) => guard.canBlock);
+
+    baits = dashGuard ? [{
+      setup: `${dashGuard.prefix.name} → 按住后防御`,
+      cornerOnly: false,
+      timing: getBaitTiming(dashGuard.guard),
+    }]
+      : (directDash ? [] : candidates).filter(result => result.ourActiveEnd < wakeupFrame
+        && result.invincibleGuard.isRecommendedBait && result.invincibleGuard.canBlock)
+        .sort((a, b) => Number(Boolean(a.tags?.includes(CORNER_ROUTE_TAG))) - Number(Boolean(b.tags?.includes(CORNER_ROUTE_TAG)))
+          || Number(Boolean(a.isDriveRush)) - Number(Boolean(b.isDriveRush))
+          || (b.invincibleGuard.safetyMargin ?? 0) - (a.invincibleGuard.safetyMargin ?? 0))
+        .map(result => ({
+          setup: `${getOkiRouteLabel(result)}（挥空） → 按住后防御`,
+          cornerOnly: Boolean(result.tags?.includes(CORNER_ROUTE_TAG)),
+          timing: getBaitTiming(result.invincibleGuard),
+          action: { move: result.move, driveRush: Boolean(result.isDriveRush), prefixInput: result.prefixInput },
+        }));
+  }
 
   return getOkiLoopRecommendations({
     characterId: data.character.id,
@@ -1773,6 +1985,8 @@ const loopRecommendations = computed(() => {
     mode,
     currentKnockdown: selectedKnockdownMove.value,
     wakeupFrame,
+    throwMove: alexInStance ? (stanceThrow ?? normalThrow) : normalThrow,
+    allowStandingGuardBait: !alexInStance,
   });
 });
 
@@ -1853,6 +2067,7 @@ const okiResults = computed<ExtendedOkiResult[]>(() => {
       const fields = [
         result.prefix,
         result.prefixInput,
+        ...(result.tags ?? []),
         result.move.name,
         result.move.nameZh,
         result.move.input,
@@ -1982,7 +2197,24 @@ const allThrowResults = computed<ThrowComboResult[]>(() => {
   if (effectiveKnockdownAdv.value <= 0 || !stats.value) return [];
   if (throwDelayMax.value < 0) return [];
 
-  const prefixes = getAltPrefixes();
+  const alexInStance = isAlexAttacker.value && inProwlerStance.value;
+  const prefixes = alexInStance
+    ? [
+        { name: '', frames: 0, mode: 'stance' as const },
+        { name: '构前垫步(2PP~6)', frames: ALEX_PROWLER_DASH_FRAMES, mode: 'stance' as const },
+        { name: '构后垫步(2PP~4)', frames: ALEX_PROWLER_BACKDASH_FRAMES, mode: 'stance' as const },
+        { name: '退构(2PP~8)', frames: ALEX_PROWLER_EXIT_FRAMES, mode: 'normal' as const },
+      ]
+    : [
+        ...getAltPrefixes().map(p => ({ ...p, mode: 'normal' as const })),
+        ...(isAlexAttacker.value && ALEX_PROWLER_ENTRY_FRAMES < effectiveKnockdownAdv.value
+          ? [{ name: '进构(2PP)', frames: ALEX_PROWLER_ENTRY_FRAMES, mode: 'stance' as const }]
+          : []),
+      ];
+
+  const stanceFillers = isAlexAttacker.value
+    ? alexStanceMoves.value.filter(m => doesAlexStanceMoveStayInStance(m))
+    : [];
 
   const results: ThrowComboResult[] = [];
   const minDelay = throwDelayMinClamped.value;
@@ -1991,15 +2223,16 @@ const allThrowResults = computed<ThrowComboResult[]>(() => {
   const extraDelay = normalizedThrowExtraDelay.value;
 
   for (const prefix of prefixes) {
+    const directLabel = prefix.mode === 'stance' ? '直接构站投(2PP~LPLK)' : '直接投';
     const baseDelay = prefix.frames;
     const actualDelay = baseDelay + extraDelay;
     if (actualDelay >= minDelay && actualDelay <= maxDelay) {
-      const key = `${prefix.name}|direct|${prefix.frames}`;
+      const key = `${prefix.name}|direct|${prefix.frames}|${prefix.mode}`;
       results.push({
         key,
         prefix: prefix.name,
         prefixFrames: prefix.frames,
-        fillerName: '直接投',
+        fillerName: directLabel,
         fillerFrames: 0,
         baseDelay,
         extraDelayFrames: extraDelay,
@@ -2009,24 +2242,25 @@ const allThrowResults = computed<ThrowComboResult[]>(() => {
       });
     }
 
-    for (const move of throwFillerMoves.value) {
+    const fillers = prefix.mode === 'stance' ? stanceFillers : throwFillerMoves.value;
+    for (const move of fillers) {
       const fillerStartup = parseStartup(move.startup);
       const fillerActive = parseActiveWindowFrames(move.active);
       const fillerRecovery = parseTotalRecoveryFrames(move.recovery);
       // Use helper for correct total (handles raw.total and startup-1 logic)
-      const fillerFrames = getMoveTotalFrames(move); 
+      const fillerFrames = getMoveTotalFrames(move);
       const baseDelay = prefix.frames + fillerFrames;
       const delay = baseDelay + extraDelay;
 
       if (delay < minDelay || delay > maxDelay) continue;
 
-      const key = `${prefix.name}|${prefix.frames}|${move.name}|${move.input}|${fillerFrames}`;
+      const key = `${prefix.name}|${prefix.frames}|${move.name}|${move.input}|${fillerFrames}|${prefix.mode}`;
       results.push({
         key,
         prefix: prefix.name,
         prefixFrames: prefix.frames,
         filler: move,
-        fillerName: getMoveDisplayName(move),
+        fillerName: prefix.mode === 'stance' ? `${getMoveDisplayName(move)} → 2PP~LPLK` : getMoveDisplayName(move),
         fillerFrames,
         fillerStartup,
         fillerActive,
@@ -2850,6 +3084,7 @@ watch(attackerCharId, (newVal) => {
   attackerComboGuide.value = null;
   selectedKnockdownMove.value = null;
   useCustomKnockdown.value = false;
+  inProwlerStance.value = false;
   comboChain.value = [];
   knockdownSearchQuery.value = '';
   loadCharacterData('attacker', newVal);
@@ -2907,6 +3142,24 @@ function selectKnockdownMove(move: OkiKnockdownPreset) {
   selectedKnockdownMove.value = move;
   selectedPresetAdvantage.value = move.advantages[0];
   useCustomKnockdown.value = false;
+  inProwlerStance.value = Boolean(move.inStance);
+}
+
+function selectAlexStanceEntry(presetInput: string, presetName: string) {
+  const match = knockdownMoves.value.find(
+    preset => preset.input === presetInput && preset.name === presetName
+  ) ?? knockdownMoves.value.find(preset => preset.input === presetInput && preset.inStance);
+  if (match) {
+    selectKnockdownMove(match);
+  }
+}
+
+function addAlexStanceFilter(name: string, frames: number) {
+  comboChain.value.push({
+    type: 'dash',
+    name,
+    frames,
+  });
 }
 
 function selectLoopKnockdown(move: OkiKnockdownPreset) {
@@ -3418,6 +3671,83 @@ function formatFrameDelta(val: number): string {
         </div>
       </div>
 
+      <div v-if="isAlexAttacker" class="alex-stance-panel">
+        <div class="alex-stance-header">
+          <div class="alex-stance-title-group">
+            <h3 class="alex-stance-title">Alex 构模式 (Prowler Stance · 2PP) · 怎么进构</h3>
+            <span :class="['alex-stance-status-badge', { active: inProwlerStance }]">
+              {{ inProwlerStance ? '当前：已在构内（直接出构招 / 2PP~6 垫步 / 2PP~8 退构）' : `当前：常规站姿（含裸 2PP ${ALEX_PROWLER_ENTRY_FRAMES}F 进构路线）` }}
+            </span>
+          </div>
+          <button
+            type="button"
+            class="alex-stance-toggle-btn"
+            :aria-pressed="inProwlerStance"
+            @click="inProwlerStance = !inProwlerStance"
+          >
+            {{ inProwlerStance ? '切换为常规站姿' : '切换为已在构内' }}
+          </button>
+        </div>
+
+        <div class="alex-stance-ways">
+          <div class="alex-stance-way">
+            <div class="alex-stance-way-title">
+              <strong>① 击倒命中取消进构</strong>
+              <span>（推荐，省去 {{ ALEX_PROWLER_ENTRY_FRAMES }}F 裸进构起手；点击直接选中）</span>
+            </div>
+            <div class="alex-stance-entry-grid">
+              <button
+                v-for="item in alexCancelEntries"
+                :key="`${item.presetInput}-${item.presetName}`"
+                type="button"
+                :class="['alex-stance-entry-chip', { active: isSelectedKnockdown({ name: item.presetName, input: item.presetInput }) }]"
+                :title="item.detail"
+                @click="selectAlexStanceEntry(item.presetInput, item.presetName)"
+              >
+                <span class="entry-command">{{ item.command }}</span>
+                <span class="entry-frames">{{ item.baseFrames }} → <strong>+{{ item.stanceFrames }}F</strong></span>
+              </button>
+            </div>
+          </div>
+
+          <div class="alex-stance-way">
+            <div class="alex-stance-way-title">
+              <strong>② 构内招式命中留构</strong>
+              <span>（普通命中收招后留在构内；PC 转摔会退构）</span>
+            </div>
+            <div class="alex-stance-entry-grid">
+              <button
+                v-for="item in alexStayEntries"
+                :key="`${item.presetInput}-${item.presetName}`"
+                type="button"
+                :class="['alex-stance-entry-chip', { active: isSelectedKnockdown({ name: item.presetName, input: item.presetInput }) }]"
+                :title="item.detail"
+                @click="selectAlexStanceEntry(item.presetInput, item.presetName)"
+              >
+                <span class="entry-command">{{ item.title }}</span>
+                <span class="entry-frames">留构 <strong>+{{ item.stanceFrames }}F</strong></span>
+              </button>
+            </div>
+          </div>
+
+          <div class="alex-stance-way alex-stance-raw-note">
+            <strong>③ 任意常规击倒后裸按 <code>2PP</code> 进构：</strong>
+            裸进构需 <strong>{{ ALEX_PROWLER_ENTRY_FRAMES }}F</strong> 才能派生构招（第 {{ ALEX_PROWLER_EXIT_FROM_RAW_FRAMES }}F 起可按 <code>8</code> 退构，裸进构+退构共 {{ ALEX_PROWLER_EXIT_FROM_RAW_FRAMES + ALEX_PROWLER_EXIT_FRAMES }}F）。
+            在「常规站姿」下选择任意常规击倒，下方自动匹配会直接给出带 <code>裸进构</code> 标记的 <code>2PP + 构招</code> 压起身路线。
+          </div>
+        </div>
+
+        <details class="alex-stance-details">
+          <summary>构内移动 / 退构规则 &amp; 非击倒连携进构要点</summary>
+          <ul>
+            <li><strong>构内防御规则：</strong>构内无法直接防御且全程处于打康状态；按 <code>2PP~8</code>（<strong>{{ ALEX_PROWLER_EXIT_FRAMES }}F</strong>）退构后才能格挡（长按 <code>8</code> 可最速缓存退构）。</li>
+            <li><strong>构前垫步 <code>2PP~6</code>：</strong>跑满 <strong>{{ ALEX_PROWLER_DASH_FRAMES }}F</strong> 仍留构；第 <strong>18F</strong> 起可取消 <code>2PP~LK/MK</code>，第 <strong>21F</strong> 起可取消其他构派生，第 <strong>1~14F</strong> 可提前取消 <code>2PP~6P</code> 突进肘；<code>2PP~4</code> 构后垫步 <strong>{{ ALEX_PROWLER_BACKDASH_FRAMES }}F</strong> 仍留构。</li>
+            <li><strong>留构派生：</strong><code>2PP~LP</code>（掌刺，4F，被防 +1F）与 <code>2PP~HK</code>（构扫腿，11F）结束后仍留在构内；其余构派生（<code>2PP~MP/HP/[HP]/6P/MK/LPLK/2LPLK</code>）出完自动退构。</li>
+            <li><strong>非击倒压制进构：</strong><code>2HP → 2PP</code>（命中 +7F / 被防 +4F）、<code>5[HP] → 2PP</code>（命中 +9F / 被防 +6F）、<code>5[HK] → 2PP</code>（被防 +4F / 命中 KD +42F）。</li>
+          </ul>
+        </details>
+      </div>
+
       <div class="section-divider">
         <span>预设数据 (Presets)</span>
       </div>
@@ -3447,16 +3777,23 @@ function formatFrameDelta(val: number): string {
           <span>击倒帧:</span>
           <input type="number" v-model.number="customKnockdownAdv" min="1" max="100" />
           <span>F</span>
+          <label v-if="isAlexAttacker" class="alex-custom-stance-toggle">
+            <input type="checkbox" v-model="inProwlerStance" />
+            已在构内 (2PP)
+          </label>
         </div>
       </div>
 
       <div class="knockdown-grid">
         <button v-for="move in visibleKnockdownMoves" :key="`${move.name}-${move.input}`" type="button"
-          :class="['knockdown-card', { active: isSelectedKnockdown(move) }]"
+          :class="['knockdown-card', { active: isSelectedKnockdown(move), 'stance-card': move.inStance }]"
           :aria-pressed="isSelectedKnockdown(move)"
-          :title="move.notes"
+          :title="move.stanceEntry || move.notes"
           @click="selectKnockdownMove(move)">
-          <span class="move-name">{{ getMoveDisplayName(move) }}</span>
+          <span class="move-name">
+            <span v-if="move.inStance" class="stance-mini-badge">构</span>
+            {{ getMoveDisplayName(move) }}
+          </span>
           <span class="move-input">{{ move.input }}</span>
           <span class="move-advantage">{{ formatOkiKnockdownAdvantages(move.advantages) }}</span>
         </button>
@@ -3576,6 +3913,17 @@ function formatFrameDelta(val: number): string {
           <button class="action-btn dash-btn" @click="addDriveRush">
             + 绿冲 ({{ PARRY_DRIVE_RUSH_ATTACK_CANCEL_FRAME }}F)
           </button>
+          <template v-if="isAlexAttacker">
+            <button class="action-btn dash-btn" @click="addAlexStanceFilter('2PP', ALEX_PROWLER_ENTRY_FRAMES)">
+              + 进构 (2PP · {{ ALEX_PROWLER_ENTRY_FRAMES }}F)
+            </button>
+            <button class="action-btn dash-btn" @click="addAlexStanceFilter('2PP~6', ALEX_PROWLER_DASH_FRAMES)">
+              + 构前垫步 (2PP~6 · {{ ALEX_PROWLER_DASH_FRAMES }}F)
+            </button>
+            <button class="action-btn dash-btn" @click="addAlexStanceFilter('2PP~8', ALEX_PROWLER_EXIT_FRAMES)">
+              + 退构 (2PP~8 · {{ ALEX_PROWLER_EXIT_FRAMES }}F)
+            </button>
+          </template>
           <div class="move-search">
             <input type="text" v-model="moveSearchQuery" placeholder="搜索招式..." class="move-search-input" />
             <div v-if="moveSearchQuery" class="move-dropdown">
@@ -3793,6 +4141,12 @@ function formatFrameDelta(val: number): string {
         <div class="oki-context-summary">
           <span>起身 <strong>{{ opponentWakeupFrame }}F</strong></span>
           <span>对 <strong>{{ normalizedOpponentReversalStartup }}F</strong> 抢招</span>
+          <span v-if="isAlexAttacker" :class="['alex-context-stance', { active: inProwlerStance }]">
+            {{ inProwlerStance ? `构模式（退构 2PP~8 需 ${ALEX_PROWLER_EXIT_FRAMES}F）` : `常规站姿（含裸 2PP ${ALEX_PROWLER_ENTRY_FRAMES}F 进构）` }}
+          </span>
+          <span v-if="selectedKnockdownMove?.stanceEntry" class="alex-context-entry">
+            进构方式：{{ selectedKnockdownMove.stanceEntry }}
+          </span>
           <label class="invincible-startup-setting">
             无敌启动
             <input v-model.number="invincibleStartup" class="invincible-startup-input" type="number" min="1" step="1" aria-label="无敌启动帧" />F
@@ -4050,6 +4404,10 @@ function formatFrameDelta(val: number): string {
               <div class="detail-row calc invincible-guard-detail">
                 <span class="detail-label">防 {{ normalizedInvincibleStartup }}F 无敌:</span>
                 <span>{{ getInvincibleGuardDescription(result.invincibleGuard) }}</span>
+              </div>
+              <div v-if="result.staysInStance" class="detail-row">
+                <span class="detail-label">构态说明:</span>
+                <span>招式结束后仍留在构内（构内无法直接防御），防斗反 / 防 DI / 防无敌已额外计入退构 <code>2PP~8</code>（+{{ ALEX_PROWLER_EXIT_FRAMES }}F）。</span>
               </div>
               <div v-if="!result.isWhiffAdvantage && !result.isBaitOnly" class="detail-row calc">
                 <span class="detail-label">被防计算:</span>
@@ -8988,5 +9346,205 @@ function formatFrameDelta(val: number): string {
 .mobile-result-card.preferred-card {
   border-left: 3px solid #fbbf24 !important;
   background: rgba(251, 191, 36, 0.03) !important;
+}
+
+/* Alex Prowler Stance Guide & Badges */
+.alex-stance-panel {
+  margin-top: var(--space-md);
+  padding: var(--space-md);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  border-radius: var(--radius-md);
+  background: rgba(245, 158, 11, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.alex-stance-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+}
+
+.alex-stance-title-group {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+}
+
+.alex-stance-title {
+  margin: 0;
+  font-size: var(--font-size-md);
+  color: var(--color-text-primary);
+}
+
+.alex-stance-status-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-xs);
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-secondary);
+}
+
+.alex-stance-status-badge.active {
+  background: rgba(245, 158, 11, 0.2);
+  border-color: rgba(245, 158, 11, 0.55);
+  color: #fbbf24;
+  font-weight: 600;
+}
+
+.alex-stance-toggle-btn {
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(245, 158, 11, 0.5);
+  background: var(--color-bg-card);
+  color: var(--color-text-primary);
+  font-size: var(--font-size-xs);
+  cursor: pointer;
+}
+
+.alex-stance-toggle-btn:hover {
+  border-color: #fbbf24;
+}
+
+.alex-stance-ways {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.alex-stance-way-title {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-xs);
+}
+
+.alex-stance-way-title strong {
+  color: var(--color-text-primary);
+}
+
+.alex-stance-entry-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+
+.alex-stance-entry-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+  background: var(--color-bg-card);
+  color: var(--color-text-primary);
+  font-size: var(--font-size-xs);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.alex-stance-entry-chip:hover {
+  border-color: rgba(245, 158, 11, 0.6);
+}
+
+.alex-stance-entry-chip.active {
+  border-color: #fbbf24;
+  background: rgba(245, 158, 11, 0.18);
+}
+
+.alex-stance-entry-chip .entry-command {
+  font-weight: 600;
+}
+
+.alex-stance-entry-chip .entry-frames {
+  color: var(--color-text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.alex-stance-entry-chip .entry-frames strong {
+  color: var(--color-positive);
+}
+
+.alex-stance-raw-note {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-secondary);
+  line-height: 1.5;
+}
+
+.alex-stance-raw-note strong {
+  color: var(--color-text-primary);
+}
+
+.alex-stance-details {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-secondary);
+  border-top: 1px dashed var(--color-border);
+  padding-top: var(--space-xs);
+}
+
+.alex-stance-details summary {
+  cursor: pointer;
+  color: var(--color-accent-hover);
+  font-weight: 500;
+}
+
+.alex-stance-details ul {
+  margin: var(--space-xs) 0 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  line-height: 1.5;
+}
+
+.alex-custom-stance-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: var(--space-sm);
+  font-size: var(--font-size-xs);
+  color: var(--color-text-primary);
+  cursor: pointer;
+}
+
+.stance-mini-badge {
+  display: inline-block;
+  margin-right: 4px;
+  padding: 0 4px;
+  border-radius: 3px;
+  font-size: 10px;
+  font-weight: 700;
+  background: rgba(245, 158, 11, 0.22);
+  color: #fbbf24;
+  border: 1px solid rgba(245, 158, 11, 0.45);
+  vertical-align: middle;
+}
+
+.knockdown-card.stance-card {
+  border-color: rgba(245, 158, 11, 0.35);
+}
+
+.alex-context-stance {
+  padding: 1px 6px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+  font-size: var(--font-size-xs);
+}
+
+.alex-context-stance.active {
+  border-color: rgba(245, 158, 11, 0.5);
+  background: rgba(245, 158, 11, 0.14);
+  color: #fbbf24;
+}
+
+.alex-context-entry {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-secondary);
 }
 </style>

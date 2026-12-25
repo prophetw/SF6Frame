@@ -1,7 +1,10 @@
 import type { Move } from '../types';
+import { getAlexStanceKnockdownVariants, isAlexStanceBaseKnockdown } from './alexStanceOki';
 
 export interface OkiKnockdownPreset extends Pick<Move, 'name' | 'nameZh' | 'input' | 'notes'> {
   advantages: [number, ...number[]];
+  inStance?: boolean;
+  stanceEntry?: string;
 }
 
 function parseCounterKnockdown(value: string): OkiKnockdownPreset['advantages'] | undefined {
@@ -27,15 +30,39 @@ export function getOkiKnockdownPresets(move: Move): OkiKnockdownPreset[] {
   const { name, nameZh, input, knockdown, onHit, onCounterHit, onPunishCounter } = move;
   const presets: OkiKnockdownPreset[] = [];
 
-  function add(advantages: OkiKnockdownPreset['advantages'], condition?: string, notes?: string) {
+  function add(
+    advantages: OkiKnockdownPreset['advantages'],
+    condition?: string,
+    notes?: string,
+    extra?: Pick<OkiKnockdownPreset, 'inStance' | 'stanceEntry'>,
+  ) {
     const suffix = condition ? ` (${condition})` : '';
-    presets.push({ name: name + suffix, nameZh: nameZh ? nameZh + suffix : undefined, input, advantages, notes });
+    presets.push({
+      name: name + suffix,
+      nameZh: nameZh ? nameZh + suffix : undefined,
+      input,
+      advantages,
+      notes,
+      ...extra,
+    });
   }
 
   if (knockdown && knockdown.type !== 'none') {
     const hitAdvantage = Number(String(onHit ?? '').match(/(?:KD|Crumple)\s*([+-]?\d+)/i)?.[1] ?? 0);
-    add([knockdown.advantage || hitAdvantage]);
+    const staysInStance = isAlexStanceBaseKnockdown(move);
+    add(
+      [knockdown.advantage || hitAdvantage],
+      undefined,
+      move.notes,
+      staysInStance
+        ? { inStance: true, stanceEntry: `${input} 普通命中收招后留在构内（PC 转摔退构）` }
+        : undefined,
+    );
     for (const alt of knockdown.alternativeAdvantages ?? []) add([alt.advantage || hitAdvantage], alt.condition);
+  }
+
+  for (const variant of getAlexStanceKnockdownVariants(move)) {
+    presets.push(variant);
   }
 
   const counters = onCounterHit === onPunishCounter

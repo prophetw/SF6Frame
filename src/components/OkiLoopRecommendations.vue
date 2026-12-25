@@ -25,7 +25,7 @@ const modeLabels = { unrestricted: '不限资源', meterless: '不耗资源', di
 const labels = {
   strikeThrow: { title: '打投二择', when: '贴身时，同一前置接打或投', empty: '暂无被防至少 -3F 的打投组合。' },
   checkMash: { title: '打乱动', when: '抢先截住起身普通技', empty: '暂无能截住抢招且被防至少 -3F 的路线。' },
-  baitReversal: { title: '防凹', when: '挡住可格挡的起身无敌技再确反', empty: '' },
+  baitReversal: { title: '防凹', when: '挡住可格挡的起身无敌技再确反', empty: '当前状态来不及防御或退构挡住起身无敌技。' },
   overhead: { title: '打中段', when: '抓习惯起身蹲防的对手', empty: '暂无满足时机且被防至少 -3F 的中段。' },
 };
 
@@ -85,6 +85,7 @@ function toggleAlternatives(kind: OkiLoopKind, event: Event) {
           :invincible-startup="invincibleStartup"
           @select-knockdown="$emit('selectKnockdown', $event)"
         />
+        <p v-else-if="card.kind === 'baitReversal'" class="loop-description">{{ labels[card.kind].empty }}</p>
         <p v-else-if="mode === 'directDash'" class="loop-description">暂无帧数达标的前冲直出路线。</p>
         <p v-else-if="mode === 'meterless'" class="loop-description">暂无帧数达标的不耗资源路线。</p>
         <p v-else-if="position === 'corner'" class="loop-description">{{ labels[card.kind].empty }}</p>
