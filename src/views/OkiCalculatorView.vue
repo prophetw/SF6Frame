@@ -3741,9 +3741,9 @@ function formatFrameDelta(val: number): string {
           <summary>构内移动 / 退构规则 &amp; 非击倒连携进构要点</summary>
           <ul>
             <li><strong>构内防御规则：</strong>构内无法直接防御且全程处于打康状态；按 <code>2PP~8</code>（<strong>{{ ALEX_PROWLER_EXIT_FRAMES }}F</strong>）退构后才能格挡（长按 <code>8</code> 可最速缓存退构）。</li>
-            <li><strong>构前垫步 <code>2PP~6</code>：</strong>跑满 <strong>{{ ALEX_PROWLER_DASH_FRAMES }}F</strong> 仍留构；第 <strong>18F</strong> 起可取消 <code>2PP~LK/MK</code>，第 <strong>21F</strong> 起可取消其他构派生，第 <strong>1~14F</strong> 可提前取消 <code>2PP~6P</code> 突进肘；<code>2PP~4</code> 构后垫步 <strong>{{ ALEX_PROWLER_BACKDASH_FRAMES }}F</strong> 仍留构。</li>
+            <li><strong>构前垫步 <code>2PP~6</code>：</strong>全体 <strong>{{ ALEX_PROWLER_DASH_FRAMES }}F</strong> 仍留构；第 <strong>18F</strong> 起可取消 <code>2PP~LK/MK</code>，第 <strong>20F</strong> 起可取消其他构派生，第 <strong>1~14F</strong> 可提前取消 <code>2PP~6P</code> 突进肘。<strong>注意：</strong>垫步期间直接提前按/按住派生键（如蓄力 <code>HP</code>）会在最速第 20F（踩踏 18F）自动取消；若路线标明「延迟 +NF / 跑满 28F」，必须等对应帧数后再按，否则会提前取消挥空。<code>2PP~4</code> 构后垫步 <strong>{{ ALEX_PROWLER_BACKDASH_FRAMES }}F</strong> 仍留构。</li>
             <li><strong>留构派生：</strong><code>2PP~LP</code>（掌刺，4F，被防 +1F）与 <code>2PP~HK</code>（构扫腿，11F）结束后仍留在构内；其余构派生（<code>2PP~MP/HP/[HP]/6P/MK/LPLK/2LPLK</code>）出完自动退构。</li>
-            <li><strong>非击倒压制进构：</strong><code>2HP → 2PP</code>（命中 +7F / 被防 +4F）、<code>5[HP] → 2PP</code>（命中 +9F / 被防 +6F）、<code>5[HK] → 2PP</code>（被防 +4F / 命中 KD +42F）。</li>
+            <li><strong>非击倒压制进构：</strong><code>2HP → 2PP</code>（命中 +7F / 被防 +4F）、<code>5[HP] → 2PP</code>（命中 +9F / 被防 +6F）、<code>5[HK] → 2PP</code>（被防 +5F / 命中 KD +42F）。</li>
           </ul>
         </details>
       </div>

@@ -5,7 +5,7 @@ export const ALEX_PROWLER_ENTRY_FRAMES = 18;
 export const ALEX_PROWLER_EXIT_FROM_RAW_FRAMES = 17;
 export const ALEX_PROWLER_EXIT_FRAMES = 25;
 export const ALEX_PROWLER_DASH_FRAMES = 28;
-export const ALEX_PROWLER_DASH_CANCEL_MIN_FRAMES = 21;
+export const ALEX_PROWLER_DASH_CANCEL_MIN_FRAMES = 20;
 export const ALEX_PROWLER_DASH_CANCEL_MK_MIN_FRAMES = 18;
 export const ALEX_PROWLER_BACKDASH_FRAMES = 31;
 
@@ -237,9 +237,11 @@ export function getAlexDashCancelMinFrames(move: Pick<Move, 'input'>): number {
 }
 
 /**
- * Resolves practical 2PP~6 dash cancel frame timings for a specific stance follow-up.
- * Always includes full 28F dash (no manual cancel timing), and optionally adds the
- * earliest cancel or optimal wakeup-aligned cancel inside [minCancel, 27].
+ * Resolves practical 2PP~6 (Low Rush) cancel frame timings for a specific stance follow-up.
+ *
+ * In SF6, buffering/holding a follow-up during 2PP~6 automatically cancels at the earliest
+ * window (18F for 2PP~MK, 20F for other stance follow-ups). Running further into 2PP~6
+ * (including full 28F) requires manually delaying the follow-up input.
  */
 export function resolveAlexDashCancelOptions(params: {
   move: Pick<Move, 'input'>;
@@ -257,52 +259,47 @@ export function resolveAlexDashCancelOptions(params: {
     activeDisplayStartOffset,
     activeDisplayLength,
     oppWindowStart,
-    oppWindowEnd,
   } = params;
 
   const minCancel = getAlexDashCancelMinFrames(move);
+  const fullDelay = ALEX_PROWLER_DASH_FRAMES - minCancel;
   const options: { dashFrames: number; labelSuffix: string; notationSuffix: string; manualTiming: boolean }[] = [
-    { dashFrames: ALEX_PROWLER_DASH_FRAMES, labelSuffix: '', notationSuffix: '', manualTiming: false },
+    {
+      dashFrames: minCancel,
+      labelSuffix: `(最速${minCancel}F取消)`,
+      notationSuffix: `(最速${minCancel}F取消)`,
+      manualTiming: false,
+    },
+    {
+      dashFrames: ALEX_PROWLER_DASH_FRAMES,
+      labelSuffix: `(跑满28F·晚按+${fullDelay}F)`,
+      notationSuffix: `(跑满28F·晚按+${fullDelay}F)`,
+      manualTiming: true,
+    },
   ];
 
-  // Try earliest bufferable cancel first (e.g. 21F for 2PP~[HP] on +42F, 18F for 2PP~MK on +46F).
+  // Check if earliest buffered cancel already hits wakeup frame 1 cleanly.
   const minActiveStart = baseFrames + minCancel + startup + activeDisplayStartOffset;
   const minActiveEnd = minActiveStart + activeDisplayLength - 1;
-  const minMatches = minActiveEnd >= oppWindowStart && minActiveStart <= oppWindowEnd + 1;
+  const minHitsWakeupFrame1 = minActiveStart <= oppWindowStart && minActiveEnd >= oppWindowStart;
 
-  // Prefer a meaty cancel (hitting wakeup on 2nd active frame if active >= 2) or exact wakeup frame 1.
-  const meatyTarget = oppWindowStart - baseFrames - startup - activeDisplayStartOffset - (activeDisplayLength >= 2 ? 1 : 0);
-  const exactTarget = oppWindowStart - baseFrames - startup - activeDisplayStartOffset;
+  if (!minHitsWakeupFrame1) {
+    // Prefer a meaty cancel (hitting wakeup on 2nd active frame if active >= 2) or exact wakeup frame 1.
+    const meatyTarget = oppWindowStart - baseFrames - startup - activeDisplayStartOffset - (activeDisplayLength >= 2 ? 1 : 0);
+    const exactTarget = oppWindowStart - baseFrames - startup - activeDisplayStartOffset;
 
-  const chosenEarly = new Set<number>();
+    const optimal = meatyTarget > minCancel && meatyTarget < ALEX_PROWLER_DASH_FRAMES
+      ? meatyTarget
+      : exactTarget > minCancel && exactTarget < ALEX_PROWLER_DASH_FRAMES
+        ? exactTarget
+        : null;
 
-  if (minMatches) {
-    chosenEarly.add(minCancel);
-    options.push({
-      dashFrames: minCancel,
-      labelSuffix: `(第${minCancel}F取消)`,
-      notationSuffix: `(第${minCancel}F取消)`,
-      manualTiming: false,
-    });
-  }
-
-  const optimal = meatyTarget >= minCancel && meatyTarget < ALEX_PROWLER_DASH_FRAMES
-    ? meatyTarget
-    : exactTarget >= minCancel && exactTarget < ALEX_PROWLER_DASH_FRAMES
-      ? exactTarget
-      : null;
-
-  if (optimal !== null && !chosenEarly.has(optimal)) {
-    // Only add a manual mid-dash cancel if full 28F does not already hit frame 1 of wakeup cleanly.
-    const fullStart = baseFrames + ALEX_PROWLER_DASH_FRAMES + startup + activeDisplayStartOffset;
-    const fullEnd = fullStart + activeDisplayLength - 1;
-    const fullHitsWakeupFrame1 = fullStart <= oppWindowStart && fullEnd >= oppWindowStart;
-    if (!fullHitsWakeupFrame1) {
-      chosenEarly.add(optimal);
-      options.push({
+    if (optimal !== null) {
+      const delay = optimal - minCancel;
+      options.splice(1, 0, {
         dashFrames: optimal,
-        labelSuffix: `(第${optimal}F取消)`,
-        notationSuffix: `(第${optimal}F取消)`,
+        labelSuffix: `(延迟+${delay}F·第${optimal}F取消)`,
+        notationSuffix: `(延迟+${delay}F·第${optimal}F取消)`,
         manualTiming: true,
       });
     }

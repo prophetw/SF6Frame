@@ -83,8 +83,9 @@ describe('Alex Prowler Stance follow-ups and dash cancels', () => {
     expect(doesAlexStanceMoveStayInStance({ input: '2PP~6HP' })).toBe(false);
   });
 
-  it('resolves exact 2PP~6 early cancel frames for 236MP→2PP (+46F) and 5[HK]→2PP (+42F)', () => {
+  it('resolves exact 2PP~6 cancel frames with 20F earliest cancel and manual delay labeling', () => {
     // 236MP → 2PP (+46F): wakeup = 47F, window = 47..49F vs 4F reversal
+    // Earliest buffered cancel is 20F (41..43F whiffs early); 25F (+5F delay) hits 46..48F; 28F (+8F delay) hits 49..51F.
     const on46ChargedHp = resolveAlexDashCancelOptions({
       move: { input: '2PP~[HP]' },
       baseFrames: 0,
@@ -94,10 +95,13 @@ describe('Alex Prowler Stance follow-ups and dash cancels', () => {
       oppWindowStart: 47,
       oppWindowEnd: 49,
     });
-    expect(on46ChargedHp.map(o => o.dashFrames)).toContain(ALEX_PROWLER_DASH_FRAMES);
-    expect(on46ChargedHp.map(o => o.dashFrames)).toContain(25);
+    expect(on46ChargedHp).toEqual([
+      { dashFrames: 20, labelSuffix: '(最速20F取消)', notationSuffix: '(最速20F取消)', manualTiming: false },
+      { dashFrames: 25, labelSuffix: '(延迟+5F·第25F取消)', notationSuffix: '(延迟+5F·第25F取消)', manualTiming: true },
+      { dashFrames: ALEX_PROWLER_DASH_FRAMES, labelSuffix: '(跑满28F·晚按+8F)', notationSuffix: '(跑满28F·晚按+8F)', manualTiming: true },
+    ]);
 
-    // 236MP → 2PP (+46F): 2PP~6 earliest cancel 18F -> 2PP~MK (30F) = 48~49F
+    // 236MP → 2PP (+46F): 2PP~6 earliest cancel 18F -> 2PP~MK (30F) = 48~49F (zero manual delay!)
     const on46Stampede = resolveAlexDashCancelOptions({
       move: { input: '2PP~MK' },
       baseFrames: 0,
@@ -107,9 +111,9 @@ describe('Alex Prowler Stance follow-ups and dash cancels', () => {
       oppWindowStart: 47,
       oppWindowEnd: 49,
     });
-    expect(on46Stampede.map(o => o.dashFrames)).toContain(18);
+    expect(on46Stampede[0]).toMatchObject({ dashFrames: 18, manualTiming: false });
 
-    // 5[HK] → 2PP (+42F): wakeup = 43F -> 2PP~6 earliest cancel 21F + 2PP~[HP] (21F) = 42~44F
+    // 5[HK] → 2PP (+42F): wakeup = 43F -> 2PP~6 earliest buffered cancel 20F + 2PP~[HP] (21F) = 41~43F (hits 43F on 3rd active frame!)
     const on42ChargedHp = resolveAlexDashCancelOptions({
       move: { input: '2PP~[HP]' },
       baseFrames: 0,
@@ -119,7 +123,7 @@ describe('Alex Prowler Stance follow-ups and dash cancels', () => {
       oppWindowStart: 43,
       oppWindowEnd: 45,
     });
-    expect(on42ChargedHp.map(o => o.dashFrames)).toContain(21);
+    expect(on42ChargedHp[0]).toMatchObject({ dashFrames: 20, manualTiming: false });
   });
 
   it('generates in-stance prefixes including 2PP~6 and 2PP~8 exit, and raw 2PP prefixes outside stance', () => {

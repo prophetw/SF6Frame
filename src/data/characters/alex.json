@@ -263,7 +263,7 @@
       "startup": "25",
       "active": "3",
       "recovery": "20",
-      "onBlock": "+2",
+      "onBlock": "+3",
       "onHit": "KD +40",
       "onPunishCounter": "KD +69",
       "category": "normal",
@@ -275,7 +275,7 @@
         "type": "soft",
         "advantage": 40
       },
-      "notes": "Button must be held 16f (early release results in uncharged version); more damage, range, and juggle potential than uncharged version; stops forward momentum when used out of Drive Rush (good for baiting DR checks); Punish Counter (ground/air) puts opponent into a free juggle state; puts airborne opponents into a limited juggle state on normal hit; startup frames 17-24 extend a small leg hurtbox (more easily counter-poked by standing buttons); extends a wide leg hurtbox on the first 10 recovery frames; Prowler Stance cancel: KD +42 oH / +4 oB (KD advantage varies on airborne opponents)",
+      "notes": "Button must be held 16f (early release results in uncharged version); more damage, range, and juggle potential than uncharged version; stops forward momentum when used out of Drive Rush (good for baiting DR checks); Punish Counter (ground/air) puts opponent into a free juggle state; puts airborne opponents into a limited juggle state on normal hit; startup frames 23-24 extend a small leg hurtbox; extends a wide leg hurtbox on the first 10 recovery frames; Prowler Stance cancel: KD +42 oH / +5 oB (KD advantage varies on airborne opponents)",
       "raw": {
         "source": "supercombo",
         "moveName": "5",
@@ -283,7 +283,7 @@
         "startup": 25,
         "active": 3,
         "recovery": 20,
-        "onBlock": 2,
+        "onBlock": 3,
         "onHit": null,
         "dmg": 1000,
         "total": 47,
